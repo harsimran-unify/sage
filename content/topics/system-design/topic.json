@@ -1,0 +1,26 @@
+{
+  "id": "system-design",
+  "title": "System Design",
+  "subtitle": "How the pieces of a large system talk, scale, and survive failure.",
+  "domain": "system-design",
+  "accent": "blue",
+  "icon": "server",
+  "modules": [
+    {
+      "id": "foundations",
+      "title": "Foundations",
+      "lessons": ["request-lifecycle", "latency-throughput"]
+    },
+    {
+      "id": "scaling",
+      "title": "Scaling",
+      "lessons": ["load-balancing", "caching"]
+    },
+    {
+      "id": "data-reliability",
+      "title": "Data & Reliability",
+      "lessons": ["replication-sharding", "queues-retries"]
+    }
+  ],
+  "atlas": { "x": 0.5, "y": 0.22, "weight": 1.15 }
+}

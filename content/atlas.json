@@ -1,0 +1,63 @@
+{
+  "width": 1600,
+  "height": 900,
+  "disciplines": [
+    {
+      "key": "technology",
+      "title": "Technology",
+      "x": 0.5,
+      "y": 0.28,
+      "r": 200,
+      "seed": 5000,
+      "color": "#5f9fe0",
+      "topics": [
+        {
+          "id": "system-design",
+          "x": 0.5,
+          "y": 0.31778,
+          "r": 105,
+          "seed": 5101,
+          "color": "#5f9fe0"
+        }
+      ]
+    },
+    {
+      "key": "linguistics",
+      "title": "Linguistics",
+      "x": 0.3,
+      "y": 0.7,
+      "r": 200,
+      "seed": 12919,
+      "color": "#58b078",
+      "topics": [
+        {
+          "id": "german",
+          "x": 0.3,
+          "y": 0.73778,
+          "r": 105,
+          "seed": 13020,
+          "color": "#58b078"
+        }
+      ]
+    },
+    {
+      "key": "humanities",
+      "title": "Humanities",
+      "x": 0.7,
+      "y": 0.7,
+      "r": 200,
+      "seed": 20838,
+      "color": "#8f79d6",
+      "topics": [
+        {
+          "id": "philosophy",
+          "x": 0.7,
+          "y": 0.73778,
+          "r": 105,
+          "seed": 20939,
+          "color": "#8f79d6"
+        }
+      ]
+    }
+  ]
+}

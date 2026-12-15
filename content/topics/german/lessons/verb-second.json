@@ -1,0 +1,975 @@
+{
+  "id": "verb-second",
+  "title": "The Verb Comes Second",
+  "summary": "German main clauses reserve slot two for the verb, even when the subject or a time word takes slot one.",
+  "minutes": 10,
+  "level": "beginner",
+  "metrics": [
+    {
+      "key": "verbs",
+      "label": "Verbs",
+      "fmt": "count"
+    },
+    {
+      "key": "position",
+      "label": "Verb position",
+      "fmt": "text"
+    },
+    {
+      "key": "accuracy",
+      "label": "Accuracy",
+      "fmt": "pct"
+    }
+  ],
+  "goals": [
+    {
+      "text": "Put the verb in slot two",
+      "step": 1
+    },
+    {
+      "text": "Spot the Heute ich trinke mistake",
+      "step": 2
+    },
+    {
+      "text": "Keep the verb second after a time word",
+      "step": 3
+    },
+    {
+      "text": "See that slot one carries emphasis",
+      "step": 5
+    },
+    {
+      "text": "Handle a multi-word first slot",
+      "step": 6
+    }
+  ],
+  "steps": [
+    {
+      "short": "Slot two",
+      "chapter": "setup",
+      "title": "A sentence has slots",
+      "body": [
+        "A German statement is a row of slots. The verb takes slot two; whatever else appears fills the other slots. <em>Ich trinke Kaffee</em> shows the pattern: subject, verb, object.",
+        "The verb is the fixed point; the other words can move around it."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "The verb is the hinge of the sentence; everything else can swing around it."
+      },
+      "changes": [
+        "+ Sentence tree",
+        "+ Slot timeline"
+      ],
+      "metrics": {
+        "verbs": 1,
+        "position": "verb 2nd",
+        "accuracy": 20
+      },
+      "scene": {
+        "entities": {
+          "sentence": {
+            "type": "tree",
+            "x": -10.71,
+            "y": 10.71,
+            "nodes": [
+              "Ich",
+              "trinke",
+              "Kaffee"
+            ],
+            "label": "subject · verb · object"
+          },
+          "slots": {
+            "type": "timeline",
+            "x": 15.71,
+            "y": -15.71,
+            "items": [
+              "1",
+              "2",
+              "3"
+            ],
+            "label": "verb slot = 2"
+          }
+        },
+        "links": {
+          "s": {
+            "from": "sentence",
+            "to": "slots",
+            "heads": "end",
+            "label": "order",
+            "style": "dashed",
+            "labelAt": 0.3
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Subject first",
+      "chapter": "technique",
+      "title": "Subject in slot one",
+      "body": [
+        "Start with the subject in slot one: <b>Ich kaufe Brot</b>. The verb <b>kaufe</b> stays in slot two, and the object waits behind it.",
+        "This is the plain, neutral order — the one English speakers find easy. Nothing special happens yet. Keep it in mind."
+      ],
+      "callout": {
+        "kind": "tip",
+        "text": "Subject, verb, object is your home base; you will leave it often and return to it."
+      },
+      "changes": [
+        "~ New sentence in the tree",
+        "+ Rule pill"
+      ],
+      "metrics": {
+        "verbs": 1,
+        "position": "subject first",
+        "accuracy": 35
+      },
+      "scene": {
+        "entities": {
+          "sentence": {
+            "type": "tree",
+            "x": -10.71,
+            "y": 10.71,
+            "nodes": [
+              "Ich",
+              "kaufe",
+              "Brot"
+            ],
+            "label": "subject · verb · object"
+          },
+          "slots": {
+            "type": "timeline",
+            "x": 15.71,
+            "y": -15.71,
+            "items": [
+              "1",
+              "2",
+              "3"
+            ],
+            "label": "verb slot = 2"
+          },
+          "rule": {
+            "type": "term",
+            "x": 0,
+            "y": 0,
+            "label": "Verb → slot 2"
+          }
+        },
+        "links": {
+          "s": {
+            "from": "sentence",
+            "to": "slots",
+            "heads": "end",
+            "label": "order",
+            "style": "dashed",
+            "labelAt": 0.3
+          },
+          "r": {
+            "from": "rule",
+            "to": "slots",
+            "heads": "end",
+            "style": "dashed"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "The mistake",
+      "chapter": "problem",
+      "title": "Heute ich trinke?",
+      "body": [
+        "Now put a time word first: <em>Heute ich trinke Kaffee</em>. It sounds reasonable, but German rejects it. English keeps the subject before the verb, so the habit is hard to break.",
+        "In German the verb must still sit in slot two."
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "Heute ich trinke puts the verb third; the correct order is Heute trinke ich."
+      },
+      "changes": [
+        "~ Tree shows the wrong order",
+        "+ Wrong-order pill"
+      ],
+      "metrics": {
+        "verbs": 1,
+        "position": "verb 3rd ✗",
+        "accuracy": 25
+      },
+      "scene": {
+        "entities": {
+          "sentence": {
+            "type": "tree",
+            "x": -10.71,
+            "y": 10.71,
+            "nodes": [
+              "Heute",
+              "ich",
+              "trinke",
+              "Kaffee"
+            ],
+            "label": "time · subject · verb · object"
+          },
+          "slots": {
+            "type": "timeline",
+            "x": 15.71,
+            "y": -15.71,
+            "items": [
+              "1",
+              "2",
+              "3"
+            ],
+            "label": "verb slot = 2"
+          },
+          "rule": {
+            "type": "term",
+            "x": 0,
+            "y": 0,
+            "label": "Verb → slot 2"
+          },
+          "wrong": {
+            "type": "term",
+            "x": -4.29,
+            "y": -7.14,
+            "label": "✗ Heute ich trinke"
+          }
+        },
+        "links": {
+          "s": {
+            "from": "sentence",
+            "to": "slots",
+            "heads": "end",
+            "label": "order",
+            "style": "dashed",
+            "labelAt": 0.3
+          },
+          "r": {
+            "from": "rule",
+            "to": "slots",
+            "heads": "end",
+            "style": "dashed"
+          },
+          "x": {
+            "from": "wrong",
+            "to": "sentence",
+            "heads": "end",
+            "label": "wrong",
+            "style": "dashed",
+            "labelAt": 0.2
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "The repair",
+      "chapter": "solution",
+      "title": "Move the verb, not the subject",
+      "body": [
+        "The repair is mechanical. Find the verb, put it in slot two, then let the subject follow: <b>Heute trinke ich Kaffee</b>.",
+        "The time word keeps slot one, the verb keeps slot two, and the subject slides behind it. Nothing else changes."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "When slot one changes, the subject moves; the verb does not."
+      },
+      "changes": [
+        "~ Tree shows the fix",
+        "~ Wrong pill becomes the fix"
+      ],
+      "metrics": {
+        "verbs": 1,
+        "position": "verb 2nd ✓",
+        "accuracy": 50
+      },
+      "scene": {
+        "entities": {
+          "sentence": {
+            "type": "tree",
+            "x": -10.71,
+            "y": 10.71,
+            "nodes": [
+              "Heute",
+              "trinke",
+              "ich",
+              "Kaffee"
+            ],
+            "label": "time · verb · subject · object"
+          },
+          "slots": {
+            "type": "timeline",
+            "x": 15.71,
+            "y": -15.71,
+            "items": [
+              "1",
+              "2",
+              "3"
+            ],
+            "label": "verb slot = 2"
+          },
+          "rule": {
+            "type": "term",
+            "x": 0,
+            "y": 0,
+            "label": "Verb → slot 2"
+          },
+          "wrong": {
+            "type": "term",
+            "x": -4.29,
+            "y": -7.14,
+            "label": "✓ Heute trinke ich"
+          }
+        },
+        "links": {
+          "s": {
+            "from": "sentence",
+            "to": "slots",
+            "heads": "end",
+            "label": "order",
+            "style": "dashed",
+            "labelAt": 0.3
+          },
+          "r": {
+            "from": "rule",
+            "to": "slots",
+            "heads": "end",
+            "style": "dashed"
+          },
+          "x": {
+            "from": "wrong",
+            "to": "sentence",
+            "heads": "end",
+            "label": "fixed",
+            "style": "dashed",
+            "labelAt": 0.2
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Another verb",
+      "chapter": "technique",
+      "title": "The pattern travels",
+      "body": [
+        "Try another verb: <b>Morgen gehe ich ins Kino</b>. <b>gehe</b> is the verb, so it holds slot two; <b>ich</b> moves after it.",
+        "The pattern survives every new sentence because slot two belongs to the verb. Ins Kino means to the cinema."
+      ],
+      "callout": {
+        "kind": "tip",
+        "text": "Ask not what comes first, but where the verb goes: slot two."
+      },
+      "changes": [
+        "~ New sentence in the tree",
+        "+ gehen pill"
+      ],
+      "metrics": {
+        "verbs": 2,
+        "position": "verb 2nd",
+        "accuracy": 65
+      },
+      "scene": {
+        "entities": {
+          "sentence": {
+            "type": "tree",
+            "x": -10.71,
+            "y": 10.71,
+            "nodes": [
+              "Morgen",
+              "gehe",
+              "ich",
+              "ins Kino"
+            ],
+            "label": "time · verb · subject · place"
+          },
+          "slots": {
+            "type": "timeline",
+            "x": 15.71,
+            "y": -15.71,
+            "items": [
+              "1",
+              "2",
+              "3"
+            ],
+            "label": "verb slot = 2"
+          },
+          "rule": {
+            "type": "term",
+            "x": 0,
+            "y": 0,
+            "label": "Verb → slot 2"
+          },
+          "wrong": {
+            "type": "term",
+            "x": -4.29,
+            "y": -7.14,
+            "label": "✓ Heute trinke ich"
+          },
+          "gehen": {
+            "type": "term",
+            "x": 4,
+            "y": 0,
+            "label": "gehen"
+          }
+        },
+        "links": {
+          "s": {
+            "from": "sentence",
+            "to": "slots",
+            "heads": "end",
+            "label": "order",
+            "style": "dashed",
+            "labelAt": 0.3
+          },
+          "r": {
+            "from": "rule",
+            "to": "slots",
+            "heads": "end",
+            "style": "dashed"
+          },
+          "x": {
+            "from": "wrong",
+            "to": "sentence",
+            "heads": "end",
+            "label": "fixed",
+            "style": "dashed",
+            "labelAt": 0.2
+          },
+          "g": {
+            "from": "gehen",
+            "to": "sentence",
+            "heads": "end",
+            "label": "verb",
+            "style": "dashed",
+            "labelAt": 0.25
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Emphasis",
+      "chapter": "tradeoff",
+      "title": "Slot one sets the topic",
+      "body": [
+        "Slot one is the topic, so it carries emphasis. <em>Heute trinke ich Kaffee</em> stresses today; <em>Ich trinke heute Kaffee</em> keeps today quiet after the verb.",
+        "The verb sits in slot two either way. Word order is how German shows what the sentence is about."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "Moving a word to slot one changes the emphasis, not the grammar."
+      },
+      "changes": [
+        "+ Emphasis card"
+      ],
+      "metrics": {
+        "verbs": 2,
+        "position": "topic first",
+        "accuracy": 75
+      },
+      "scene": {
+        "entities": {
+          "sentence": {
+            "type": "tree",
+            "x": -10.71,
+            "y": 10.71,
+            "nodes": [
+              "Morgen",
+              "gehe",
+              "ich",
+              "ins Kino"
+            ],
+            "label": "time · verb · subject · place"
+          },
+          "slots": {
+            "type": "timeline",
+            "x": 15.71,
+            "y": -15.71,
+            "items": [
+              "1",
+              "2",
+              "3"
+            ],
+            "label": "verb slot = 2"
+          },
+          "rule": {
+            "type": "term",
+            "x": 0,
+            "y": 0,
+            "label": "Verb → slot 2"
+          },
+          "wrong": {
+            "type": "term",
+            "x": -4.29,
+            "y": -7.14,
+            "label": "✓ Heute trinke ich"
+          },
+          "gehen": {
+            "type": "term",
+            "x": 4,
+            "y": 0,
+            "label": "gehen"
+          },
+          "emphasis": {
+            "type": "card",
+            "x": 3.57,
+            "y": 17.86,
+            "title": "Slot 1 = topic",
+            "glyph": "idea",
+            "color": "amber",
+            "lines": [
+              "Heute trinke ich Kaffee — today",
+              "Ich trinke heute Kaffee — neutral",
+              "The verb stays in slot 2"
+            ]
+          }
+        },
+        "links": {
+          "s": {
+            "from": "sentence",
+            "to": "slots",
+            "heads": "end",
+            "label": "order",
+            "style": "dashed",
+            "labelAt": 0.3
+          },
+          "r": {
+            "from": "rule",
+            "to": "slots",
+            "heads": "end",
+            "style": "dashed"
+          },
+          "x": {
+            "from": "wrong",
+            "to": "sentence",
+            "heads": "end",
+            "label": "fixed",
+            "style": "dashed",
+            "labelAt": 0.2
+          },
+          "g": {
+            "from": "gehen",
+            "to": "sentence",
+            "heads": "end",
+            "label": "verb",
+            "style": "dashed",
+            "labelAt": 0.25
+          },
+          "e": {
+            "from": "emphasis",
+            "to": "slots",
+            "heads": "end",
+            "label": "topic",
+            "style": "dashed",
+            "labelAt": 0.7
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Long opening",
+      "chapter": "problem",
+      "title": "A phrase counts as one slot",
+      "body": [
+        "A longer first slot changes nothing: <b>Am Montag kauft Anna Brot</b>. <b>Am Montag</b> is one idea in slot one, <b>kauft</b> is the verb in slot two, and the subject waits in slot three.",
+        "A whole phrase can occupy a single slot."
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "Do not count words; count slots. Am Montag is one slot, not two."
+      },
+      "changes": [
+        "~ New sentence in the tree",
+        "+ Verb-stays zone"
+      ],
+      "metrics": {
+        "verbs": 3,
+        "position": "phrase first",
+        "accuracy": 85
+      },
+      "scene": {
+        "entities": {
+          "sentence": {
+            "type": "tree",
+            "x": -10.71,
+            "y": 10.71,
+            "nodes": [
+              "Am Montag",
+              "kauft",
+              "Anna",
+              "Brot"
+            ],
+            "label": "verb first"
+          },
+          "slots": {
+            "type": "timeline",
+            "x": 15.71,
+            "y": -15.71,
+            "items": [
+              "1",
+              "2",
+              "3"
+            ],
+            "label": "verb slot = 2"
+          },
+          "rule": {
+            "type": "term",
+            "x": 0,
+            "y": 0,
+            "label": "Verb → slot 2"
+          },
+          "wrong": {
+            "type": "term",
+            "x": -4.29,
+            "y": -7.14,
+            "label": "✓ Heute trinke ich"
+          },
+          "gehen": {
+            "type": "term",
+            "x": 4,
+            "y": 0,
+            "label": "gehen"
+          },
+          "emphasis": {
+            "type": "card",
+            "x": 3.57,
+            "y": 17.86,
+            "title": "Slot 1 = topic",
+            "glyph": "idea",
+            "color": "amber",
+            "lines": [
+              "Heute trinke ich Kaffee — today",
+              "Ich trinke heute Kaffee — neutral",
+              "The verb stays in slot 2"
+            ]
+          },
+          "hold": {
+            "type": "zone",
+            "x": 15.71,
+            "y": -15.71,
+            "w": 320,
+            "h": 150,
+            "label": "verb stays in slot 2",
+            "color": "green"
+          }
+        },
+        "links": {
+          "s": {
+            "from": "sentence",
+            "to": "slots",
+            "heads": "end",
+            "label": "order",
+            "style": "dashed",
+            "labelAt": 0.3
+          },
+          "r": {
+            "from": "rule",
+            "to": "slots",
+            "heads": "end",
+            "style": "dashed"
+          },
+          "x": {
+            "from": "wrong",
+            "to": "sentence",
+            "heads": "end",
+            "label": "fixed",
+            "style": "dashed",
+            "labelAt": 0.2
+          },
+          "g": {
+            "from": "gehen",
+            "to": "sentence",
+            "heads": "end",
+            "label": "verb",
+            "style": "dashed",
+            "labelAt": 0.25
+          },
+          "e": {
+            "from": "emphasis",
+            "to": "slots",
+            "heads": "end",
+            "label": "topic",
+            "style": "dashed",
+            "labelAt": 0.7
+          },
+          "z": {
+            "from": "hold",
+            "to": "sentence",
+            "heads": "none",
+            "label": "holds",
+            "style": "dashed"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "The hinge",
+      "chapter": "insight",
+      "title": "Find the verb first",
+      "body": [
+        "Pull back. German word order is a promise: the conjugated verb appears in the second slot of every statement. Find the verb first, reserve slot two, and place the topic ahead of it.",
+        "The rest of the sentence has room to move."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "One rule covers statements, time-first sentences and long openings: verb second."
+      },
+      "changes": [
+        "~ Tree becomes the rule",
+        "~ Rule pill becomes a reminder"
+      ],
+      "metrics": {
+        "verbs": 3,
+        "position": "verb 2nd",
+        "accuracy": 95
+      },
+      "scene": {
+        "entities": {
+          "sentence": {
+            "type": "tree",
+            "x": -10.71,
+            "y": 10.71,
+            "nodes": [
+              "Verb",
+              "slot 2",
+              "rest"
+            ],
+            "label": "verb first"
+          },
+          "slots": {
+            "type": "timeline",
+            "x": 15.71,
+            "y": -15.71,
+            "items": [
+              "1",
+              "2",
+              "3"
+            ],
+            "label": "verb slot = 2"
+          },
+          "rule": {
+            "type": "term",
+            "x": 0,
+            "y": 0,
+            "label": "Find the verb first"
+          },
+          "wrong": {
+            "type": "term",
+            "x": -4.29,
+            "y": -7.14,
+            "label": "✓ Heute trinke ich"
+          },
+          "gehen": {
+            "type": "term",
+            "x": 4,
+            "y": 0,
+            "label": "gehen"
+          },
+          "emphasis": {
+            "type": "card",
+            "x": 3.57,
+            "y": 17.86,
+            "title": "Slot 1 = topic",
+            "glyph": "idea",
+            "color": "amber",
+            "lines": [
+              "Heute trinke ich Kaffee — today",
+              "Ich trinke heute Kaffee — neutral",
+              "The verb stays in slot 2"
+            ]
+          },
+          "hold": {
+            "type": "zone",
+            "x": 15.71,
+            "y": -15.71,
+            "w": 320,
+            "h": 150,
+            "label": "verb stays in slot 2",
+            "color": "green"
+          }
+        },
+        "links": {
+          "s": {
+            "from": "sentence",
+            "to": "slots",
+            "heads": "end",
+            "label": "order",
+            "style": "dashed",
+            "labelAt": 0.3
+          },
+          "r": {
+            "from": "rule",
+            "to": "slots",
+            "heads": "end",
+            "style": "dashed"
+          },
+          "x": {
+            "from": "wrong",
+            "to": "sentence",
+            "heads": "end",
+            "label": "fixed",
+            "style": "dashed",
+            "labelAt": 0.2
+          },
+          "g": {
+            "from": "gehen",
+            "to": "sentence",
+            "heads": "end",
+            "label": "verb",
+            "style": "dashed",
+            "labelAt": 0.25
+          },
+          "e": {
+            "from": "emphasis",
+            "to": "slots",
+            "heads": "end",
+            "label": "topic",
+            "style": "dashed",
+            "labelAt": 0.7
+          },
+          "z": {
+            "from": "hold",
+            "to": "sentence",
+            "heads": "none",
+            "label": "holds",
+            "style": "dashed"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Recap",
+      "chapter": "recap",
+      "title": "Recap: verb second",
+      "body": [
+        "In a statement the verb takes slot two. The subject can lead, a time word can lead, or a longer phrase can lead; the verb still holds the same place.",
+        "When you build a sentence, find the verb first and put it in slot two."
+      ],
+      "callout": {
+        "kind": "next",
+        "text": "Coming up: questions move the verb again — to slot one, or just after a question word."
+      },
+      "metrics": {
+        "verbs": 3,
+        "position": "verb 2nd",
+        "accuracy": 100
+      },
+      "scene": {
+        "entities": {
+          "sentence": {
+            "type": "tree",
+            "x": -10.71,
+            "y": 10.71,
+            "nodes": [
+              "Verb",
+              "slot 2",
+              "rest"
+            ],
+            "label": "find it, then place it"
+          },
+          "slots": {
+            "type": "timeline",
+            "x": 15.71,
+            "y": -15.71,
+            "items": [
+              "1",
+              "2",
+              "3"
+            ],
+            "label": "verb slot = 2"
+          },
+          "rule": {
+            "type": "term",
+            "x": 0,
+            "y": 0,
+            "label": "Find the verb first"
+          },
+          "wrong": {
+            "type": "term",
+            "x": -4.29,
+            "y": -7.14,
+            "label": "✓ Heute trinke ich"
+          },
+          "gehen": {
+            "type": "term",
+            "x": 4,
+            "y": 0,
+            "label": "gehen"
+          },
+          "emphasis": {
+            "type": "card",
+            "x": 3.57,
+            "y": 17.86,
+            "title": "Slot 1 = topic",
+            "glyph": "idea",
+            "color": "amber",
+            "lines": [
+              "Heute trinke ich Kaffee — today",
+              "Ich trinke heute Kaffee — neutral",
+              "The verb stays in slot 2"
+            ]
+          },
+          "hold": {
+            "type": "zone",
+            "x": 15.71,
+            "y": -15.71,
+            "w": 320,
+            "h": 150,
+            "label": "verb stays in slot 2",
+            "color": "green"
+          }
+        },
+        "links": {
+          "s": {
+            "from": "sentence",
+            "to": "slots",
+            "heads": "end",
+            "label": "order",
+            "style": "dashed",
+            "labelAt": 0.3
+          },
+          "r": {
+            "from": "rule",
+            "to": "slots",
+            "heads": "end",
+            "style": "dashed"
+          },
+          "x": {
+            "from": "wrong",
+            "to": "sentence",
+            "heads": "end",
+            "label": "fixed",
+            "style": "dashed",
+            "labelAt": 0.2
+          },
+          "g": {
+            "from": "gehen",
+            "to": "sentence",
+            "heads": "end",
+            "label": "verb",
+            "style": "dashed",
+            "labelAt": 0.25
+          },
+          "e": {
+            "from": "emphasis",
+            "to": "slots",
+            "heads": "end",
+            "label": "topic",
+            "style": "dashed",
+            "labelAt": 0.7
+          },
+          "z": {
+            "from": "hold",
+            "to": "sentence",
+            "heads": "none",
+            "label": "holds",
+            "style": "dashed"
+          }
+        },
+        "flows": []
+      }
+    }
+  ]
+}

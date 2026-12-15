@@ -1,0 +1,451 @@
+{
+  "id": "db-melting",
+  "kind": "incident",
+  "title": "The database is melting",
+  "blurb": "A product page is hammering one primary. Pick the first move that actually removes load.",
+  "lesson": "caching",
+  "minutes": 4,
+  "gauges": [
+    {
+      "key": "p95",
+      "label": "Page p95",
+      "fmt": "ms"
+    },
+    {
+      "key": "dbLoad",
+      "label": "DB load",
+      "fmt": "pct"
+    },
+    {
+      "key": "hitRate",
+      "label": "Cache hits",
+      "fmt": "pct"
+    },
+    {
+      "key": "errors",
+      "label": "Errors",
+      "fmt": "pct"
+    }
+  ],
+  "brief": [
+    "It is the first day of a sale. The product page is read thousands of times per second, and every read rebuilds the same rows from one primary database. The p95 has passed a second and checkout errors are climbing.",
+    "The primary is at 100% CPU. You have one change window and a rollback plan. Choose the first move."
+  ],
+  "ask": "What do you do first?",
+  "start": {
+    "scene": {
+      "entities": {
+        "users": {
+          "type": "people",
+          "x": -6,
+          "y": -2,
+          "count": 12000,
+          "label": "shoppers",
+          "color": "green"
+        },
+        "app": {
+          "type": "block",
+          "x": 0,
+          "y": 0,
+          "label": "Shop",
+          "glyph": "server",
+          "color": "blue"
+        },
+        "db": {
+          "type": "db",
+          "x": 6,
+          "y": 6,
+          "label": "products",
+          "color": "red",
+          "tags": [
+            {
+              "text": "CPU 100%",
+              "tone": "red"
+            }
+          ]
+        }
+      },
+      "links": {
+        "ua": {
+          "from": "users",
+          "to": "app",
+          "heads": "end",
+          "label": "views"
+        },
+        "ad": {
+          "from": "app",
+          "to": "db",
+          "heads": "both",
+          "label": "every read"
+        }
+      },
+      "flows": [
+        {
+          "route": [
+            "ua",
+            "ad"
+          ],
+          "rate": 1.4,
+          "kind": "heavy"
+        }
+      ]
+    },
+    "values": {
+      "p95": 1200,
+      "dbLoad": 100,
+      "hitRate": 0,
+      "errors": 8
+    }
+  },
+  "options": [
+    {
+      "text": "Cache the product reads",
+      "verdict": "best",
+      "title": "That's the fix",
+      "why": [
+        "Most product reads are repeats, so a cache removes them from the database entirely. A high hit rate cuts primary load within seconds, which is the fastest relief for a melting database.",
+        "It is the first move because it is reversible, cheap, and leaves the write path untouched."
+      ],
+      "scene": {
+        "entities": {
+          "users": {
+            "type": "people",
+            "x": -6,
+            "y": -2,
+            "count": 12000,
+            "label": "shoppers",
+            "color": "green"
+          },
+          "app": {
+            "type": "block",
+            "x": 0,
+            "y": 0,
+            "label": "Shop",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "cache": {
+            "type": "block",
+            "x": 3,
+            "y": 3,
+            "label": "Cache",
+            "glyph": "bolt",
+            "color": "amber",
+            "tags": [
+              {
+                "text": "88% hits",
+                "tone": "green"
+              }
+            ]
+          },
+          "db": {
+            "type": "db",
+            "x": 6,
+            "y": 6,
+            "label": "products",
+            "color": "violet"
+          }
+        },
+        "links": {
+          "ua": {
+            "from": "users",
+            "to": "app",
+            "heads": "end",
+            "label": "views"
+          },
+          "ac": {
+            "from": "app",
+            "to": "cache",
+            "heads": "both",
+            "label": "read",
+            "style": "dashed"
+          },
+          "cd": {
+            "from": "cache",
+            "to": "db",
+            "heads": "end",
+            "label": "on miss"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "ac"
+            ],
+            "rate": 1.2,
+            "kind": "res",
+            "bounce": true
+          },
+          {
+            "route": [
+              "ac",
+              "cd"
+            ],
+            "rate": 0.4,
+            "kind": "req"
+          }
+        ]
+      },
+      "values": {
+        "p95": 60,
+        "dbLoad": 15,
+        "hitRate": 88,
+        "errors": 0.2
+      },
+      "see": "caching/4"
+    },
+    {
+      "text": "Add a read replica",
+      "verdict": "ok",
+      "title": "It works, for now",
+      "why": [
+        "A replica takes read traffic off the primary, so pressure drops and the site stabilizes. It is a legitimate second choice when reads dominate.",
+        "But every page is still rebuilt on every request, and the copy adds lag. It buys time rather than removing the repeated work."
+      ],
+      "scene": {
+        "entities": {
+          "users": {
+            "type": "people",
+            "x": -6,
+            "y": -2,
+            "count": 12000,
+            "label": "shoppers",
+            "color": "green"
+          },
+          "app": {
+            "type": "block",
+            "x": 0,
+            "y": 0,
+            "label": "Shop",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "db": {
+            "type": "db",
+            "x": 6,
+            "y": 2,
+            "label": "primary",
+            "color": "violet"
+          },
+          "rep": {
+            "type": "db",
+            "x": 6,
+            "y": 8,
+            "label": "replica",
+            "color": "teal"
+          }
+        },
+        "links": {
+          "ua": {
+            "from": "users",
+            "to": "app",
+            "heads": "end",
+            "label": "views"
+          },
+          "ad": {
+            "from": "app",
+            "to": "db",
+            "heads": "end",
+            "label": "writes"
+          },
+          "ar": {
+            "from": "app",
+            "to": "rep",
+            "heads": "end",
+            "label": "reads"
+          },
+          "dbr": {
+            "from": "db",
+            "to": "rep",
+            "heads": "end",
+            "label": "stream",
+            "style": "dashed"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "ar"
+            ],
+            "rate": 1.1,
+            "kind": "req"
+          },
+          {
+            "route": [
+              "ad"
+            ],
+            "rate": 0.4,
+            "kind": "write"
+          }
+        ]
+      },
+      "values": {
+        "p95": 320,
+        "dbLoad": 65,
+        "hitRate": 0,
+        "errors": 2
+      },
+      "see": "replication-sharding/3"
+    },
+    {
+      "text": "Restart the database",
+      "verdict": "bad",
+      "title": "Not the first move",
+      "why": [
+        "A restart takes the only database offline and empties every warm buffer. The traffic that caused the overload returns the moment it comes back.",
+        "You have converted a slow site into a total outage without adding any capacity."
+      ],
+      "scene": {
+        "entities": {
+          "users": {
+            "type": "people",
+            "x": -6,
+            "y": -2,
+            "count": 12000,
+            "label": "shoppers",
+            "color": "green"
+          },
+          "app": {
+            "type": "block",
+            "x": 0,
+            "y": 0,
+            "label": "Shop",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "db": {
+            "type": "db",
+            "x": 6,
+            "y": 6,
+            "label": "products",
+            "color": "red",
+            "dead": true
+          }
+        },
+        "links": {
+          "ua": {
+            "from": "users",
+            "to": "app",
+            "heads": "end",
+            "label": "requests"
+          },
+          "ad": {
+            "from": "app",
+            "to": "db",
+            "heads": "end",
+            "label": "down",
+            "style": "off"
+          }
+        },
+        "flows": []
+      },
+      "values": {
+        "p95": 5000,
+        "dbLoad": 0,
+        "hitRate": 0,
+        "errors": 100
+      },
+      "see": "caching/2"
+    },
+    {
+      "text": "Raise the request timeout",
+      "verdict": "bad",
+      "title": "Not the first move",
+      "why": [
+        "A longer timeout lets every doomed request hold a worker longer, so the queue grows and fewer requests finish.",
+        "It hides the failure from the dashboard while making recovery slower."
+      ],
+      "scene": {
+        "entities": {
+          "users": {
+            "type": "people",
+            "x": -6,
+            "y": -2,
+            "count": 12000,
+            "label": "shoppers",
+            "color": "green"
+          },
+          "app": {
+            "type": "block",
+            "x": 0,
+            "y": 0,
+            "label": "Shop",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "db": {
+            "type": "db",
+            "x": 6,
+            "y": 6,
+            "label": "products",
+            "color": "red",
+            "tags": [
+              {
+                "text": "CPU 100%",
+                "tone": "red"
+              }
+            ]
+          },
+          "queue": {
+            "type": "queue",
+            "x": 4,
+            "y": 0,
+            "label": "waiting",
+            "items": [
+              "req",
+              "req",
+              "req",
+              "req"
+            ],
+            "color": "orange"
+          }
+        },
+        "links": {
+          "ua": {
+            "from": "users",
+            "to": "app",
+            "heads": "end",
+            "label": "views"
+          },
+          "ad": {
+            "from": "app",
+            "to": "db",
+            "heads": "both",
+            "label": "30 s wait"
+          },
+          "aq": {
+            "from": "app",
+            "to": "queue",
+            "heads": "end",
+            "label": "stuck"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "aq"
+            ],
+            "rate": 1,
+            "kind": "heavy",
+            "bounce": true
+          },
+          {
+            "route": [
+              "ua",
+              "ad"
+            ],
+            "rate": 1.2,
+            "kind": "slow"
+          }
+        ]
+      },
+      "values": {
+        "p95": 6000,
+        "dbLoad": 100,
+        "hitRate": 0,
+        "errors": 24
+      },
+      "see": "latency-throughput/6"
+    }
+  ]
+}

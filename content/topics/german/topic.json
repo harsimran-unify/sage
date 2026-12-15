@@ -1,0 +1,37 @@
+{
+  "id": "german",
+  "title": "German",
+  "subtitle": "First steps for an English speaker: greet someone, name things, build a sentence and choose the right case.",
+  "domain": "language",
+  "accent": "green",
+  "icon": "book",
+  "modules": [
+    {
+      "id": "first-words",
+      "title": "First Words",
+      "lessons": [
+        "greetings",
+        "nouns-articles"
+      ]
+    },
+    {
+      "id": "sentences",
+      "title": "Sentences",
+      "lessons": [
+        "verb-second",
+        "questions"
+      ]
+    },
+    {
+      "id": "cases",
+      "title": "Cases",
+      "lessons": [
+        "nominative-accusative"
+      ]
+    }
+  ],
+  "atlas": {
+    "x": 0.5,
+    "y": 0.5
+  }
+}

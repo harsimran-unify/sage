@@ -1,0 +1,33 @@
+{
+  "id": "philosophy",
+  "title": "Philosophy",
+  "subtitle": "A compact, question-first introduction to the oldest kind of thinking.",
+  "domain": "philosophy",
+  "accent": "violet",
+  "icon": "brain",
+  "modules": [
+    {
+      "id": "starting-points",
+      "title": "Starting Points",
+      "lessons": [
+        "what-is-philosophy",
+        "examined-life"
+      ]
+    },
+    {
+      "id": "knowledge",
+      "title": "Knowledge",
+      "lessons": [
+        "what-can-we-know"
+      ]
+    },
+    {
+      "id": "ethics-and-self",
+      "title": "Ethics & Self",
+      "lessons": [
+        "how-should-we-live",
+        "what-is-a-person"
+      ]
+    }
+  ]
+}

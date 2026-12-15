@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Sage — learn anything by stepping through it</title>
+    <meta name="description" content="Sage is a private library of interactive courses. Pick a topic from the atlas, then step through animated diagrams that explain one idea at a time." />
+    <meta name="theme-color" content="#0f1115" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      try {
+        var theme = JSON.parse(localStorage.getItem('sage:theme'));
+        if (theme === 'dark' || theme === 'light') document.documentElement.dataset.theme = theme;
+      } catch (e) {}
+      document.documentElement.dataset.layout =
+        innerWidth >= 1200 && innerHeight >= 560 ? 'desktop'
+        : innerWidth >= 900 ? 'tablet'
+        : 'stack';
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,1215 @@
+{
+  "id": "what-can-we-know",
+  "title": "What Can We Know?",
+  "summary": "Descartes' doubt, the rationalist and empiricist answers, and Hume's problem of induction: how far can knowledge reach?",
+  "minutes": 11,
+  "level": "beginner",
+  "metrics": [
+    {
+      "key": "claims",
+      "label": "Claims",
+      "fmt": "count"
+    },
+    {
+      "key": "certainty",
+      "label": "Certainty",
+      "fmt": "pct"
+    },
+    {
+      "key": "sources",
+      "label": "Sources",
+      "fmt": "count"
+    }
+  ],
+  "goals": [
+    {
+      "text": "Distinguish knowledge from confident belief",
+      "step": 0
+    },
+    {
+      "text": "State what Descartes' doubt leaves standing",
+      "step": 2
+    },
+    {
+      "text": "Contrast rationalism and empiricism",
+      "step": 5
+    },
+    {
+      "text": "Explain Hume's problem of induction",
+      "step": 6
+    },
+    {
+      "text": "Describe knowledge as layered warrant",
+      "step": 8
+    }
+  ],
+  "steps": [
+    {
+      "short": "The claim",
+      "chapter": "setup",
+      "title": "The claim",
+      "body": [
+        "Start with an ordinary claim: the sun will rise tomorrow. You believe it, and you have reasons. But what would make it <b>knowledge</b> rather than a confident guess?",
+        "Philosophy asks about the warrant behind the belief: what entitles you to it? The difference is not the strength of the feeling, but the quality of the support."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "A belief can be true and still not be knowledge if it is held for no good reason."
+      },
+      "metrics": {
+        "claims": 1,
+        "certainty": 70,
+        "sources": 1
+      },
+      "scene": {
+        "entities": {
+          "knower": {
+            "type": "people",
+            "x": -12.86,
+            "y": -10,
+            "label": "the knower",
+            "count": 1
+          },
+          "claim": {
+            "type": "card",
+            "x": 0,
+            "y": 0,
+            "title": "The claim",
+            "lines": [
+              "The sun will rise",
+              "tomorrow."
+            ],
+            "glyph": "idea",
+            "color": "sand"
+          }
+        },
+        "links": {
+          "assert": {
+            "from": "knower",
+            "to": "claim",
+            "heads": "end",
+            "label": "asserts"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Descartes' doubt",
+      "chapter": "problem",
+      "title": "Descartes' doubt",
+      "body": [
+        "René Descartes decided to doubt whatever could be doubted. The senses have deceived him before; dreams feel exactly like waking; and an <span class=\"term\">evil demon</span> could feed him a false world.",
+        "This is not skepticism as a mood. It is a demolition designed to find what survives."
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "Doubt is a tool here, not a destination."
+      },
+      "changes": [
+        "+ The doubt",
+        "~ Certainty 70% → 20%"
+      ],
+      "metrics": {
+        "claims": 1,
+        "certainty": 20,
+        "sources": 1
+      },
+      "scene": {
+        "entities": {
+          "knower": {
+            "type": "people",
+            "x": -12.86,
+            "y": -10,
+            "label": "the knower",
+            "count": 1
+          },
+          "claim": {
+            "type": "card",
+            "x": 0,
+            "y": 0,
+            "title": "The claim",
+            "lines": [
+              "The sun will rise",
+              "tomorrow."
+            ],
+            "glyph": "idea",
+            "color": "sand"
+          },
+          "doubt": {
+            "type": "card",
+            "x": 11.43,
+            "y": 11.43,
+            "title": "Descartes' doubt",
+            "lines": [
+              "Senses deceive.",
+              "Dreams feel real.",
+              "A demon could lie."
+            ],
+            "glyph": "search",
+            "color": "red"
+          }
+        },
+        "links": {
+          "assert": {
+            "from": "knower",
+            "to": "claim",
+            "heads": "end",
+            "label": "asserts"
+          },
+          "suspend": {
+            "from": "claim",
+            "to": "doubt",
+            "heads": "end",
+            "label": "suspended"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "The cogito",
+      "chapter": "solution",
+      "title": "The cogito",
+      "body": [
+        "One thing survives: the doubting itself. Even if a demon deceives him, there must be a thinker being deceived. <em>I think, therefore I am.</em>",
+        "Descartes treats this as a fixed point. It is not a proof of the external world; it is a proof that the first-person perspective cannot be erased."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "Even radical doubt cannot doubt that doubting is happening."
+      },
+      "changes": [
+        "+ The first certainty",
+        "~ Claims 1 → 2",
+        "~ Certainty 20% → 55%"
+      ],
+      "metrics": {
+        "claims": 2,
+        "certainty": 55,
+        "sources": 1
+      },
+      "scene": {
+        "entities": {
+          "knower": {
+            "type": "people",
+            "x": -12.86,
+            "y": -10,
+            "label": "the knower",
+            "count": 1
+          },
+          "claim": {
+            "type": "card",
+            "x": 0,
+            "y": 0,
+            "title": "The claim",
+            "lines": [
+              "The sun will rise",
+              "tomorrow."
+            ],
+            "glyph": "idea",
+            "color": "sand"
+          },
+          "doubt": {
+            "type": "card",
+            "x": 11.43,
+            "y": 11.43,
+            "title": "Descartes' doubt",
+            "lines": [
+              "Senses deceive.",
+              "Dreams feel real.",
+              "A demon could lie."
+            ],
+            "glyph": "search",
+            "color": "red"
+          },
+          "cogito": {
+            "type": "quote",
+            "x": 11.43,
+            "y": -11.43,
+            "lines": [
+              "I think,",
+              "therefore I am."
+            ],
+            "sub": "René Descartes, Discourse on Method (1637)"
+          }
+        },
+        "links": {
+          "assert": {
+            "from": "knower",
+            "to": "claim",
+            "heads": "end",
+            "label": "asserts"
+          },
+          "suspend": {
+            "from": "claim",
+            "to": "doubt",
+            "heads": "end",
+            "label": "suspended",
+            "labelAt": 0.8
+          },
+          "survive": {
+            "from": "doubt",
+            "to": "cogito",
+            "heads": "end",
+            "label": "survives"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "The gap",
+      "chapter": "tradeoff",
+      "title": "The gap",
+      "body": [
+        "The cogito gives Descartes a thinker, not a world. To get from 'I think' to 'there are tables and other people' he needs more than the cogito.",
+        "That gap is the modern problem of knowledge. The mind is certain of itself and unsure of nearly everything else."
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "A small certainty can be real and still be too small for the job."
+      },
+      "changes": [
+        "+ The gap",
+        "~ Certainty 55% → 40%"
+      ],
+      "metrics": {
+        "claims": 2,
+        "certainty": 40,
+        "sources": 1
+      },
+      "scene": {
+        "entities": {
+          "knower": {
+            "type": "people",
+            "x": -12.86,
+            "y": -10,
+            "label": "the knower",
+            "count": 1
+          },
+          "claim": {
+            "type": "card",
+            "x": 0,
+            "y": 0,
+            "title": "The claim",
+            "lines": [
+              "The sun will rise",
+              "tomorrow."
+            ],
+            "glyph": "idea",
+            "color": "sand"
+          },
+          "doubt": {
+            "type": "card",
+            "x": 11.43,
+            "y": 11.43,
+            "title": "Descartes' doubt",
+            "lines": [
+              "Senses deceive.",
+              "Dreams feel real.",
+              "A demon could lie."
+            ],
+            "glyph": "search",
+            "color": "red"
+          },
+          "cogito": {
+            "type": "quote",
+            "x": 11.43,
+            "y": -11.43,
+            "lines": [
+              "I think,",
+              "therefore I am."
+            ],
+            "sub": "René Descartes, Discourse on Method (1637)"
+          },
+          "gap": {
+            "type": "node",
+            "x": 17.86,
+            "y": -2.14,
+            "label": "the gap",
+            "glyph": "route"
+          }
+        },
+        "links": {
+          "assert": {
+            "from": "knower",
+            "to": "claim",
+            "heads": "end",
+            "label": "asserts"
+          },
+          "suspend": {
+            "from": "claim",
+            "to": "doubt",
+            "heads": "end",
+            "label": "suspended",
+            "labelAt": 0.8
+          },
+          "survive": {
+            "from": "doubt",
+            "to": "cogito",
+            "heads": "end",
+            "label": "survives"
+          },
+          "reach": {
+            "from": "cogito",
+            "to": "gap",
+            "heads": "end",
+            "label": "does not reach"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Reason first",
+      "chapter": "technique",
+      "title": "Reason first",
+      "body": [
+        "<span class=\"term\">Rationalism</span> holds that reason can supply knowledge that experience cannot. Descartes, Spinoza, and Leibniz trusted deduction and clear ideas.",
+        "The promise is certainty. The risk is that a system can be perfectly consistent and still not touch the world. A map can be elegant and wrong about the ground."
+      ],
+      "callout": {
+        "kind": "tip",
+        "text": "Ask of any system: what would count as evidence against it?"
+      },
+      "changes": [
+        "+ A school of thought",
+        "~ Sources 1 → 2"
+      ],
+      "metrics": {
+        "claims": 3,
+        "certainty": 40,
+        "sources": 2
+      },
+      "scene": {
+        "entities": {
+          "knower": {
+            "type": "people",
+            "x": -12.86,
+            "y": -10,
+            "label": "the knower",
+            "count": 1
+          },
+          "claim": {
+            "type": "card",
+            "x": 0,
+            "y": 0,
+            "title": "The claim",
+            "lines": [
+              "The sun will rise",
+              "tomorrow."
+            ],
+            "glyph": "idea",
+            "color": "sand"
+          },
+          "doubt": {
+            "type": "card",
+            "x": 11.43,
+            "y": 11.43,
+            "title": "Descartes' doubt",
+            "lines": [
+              "Senses deceive.",
+              "Dreams feel real.",
+              "A demon could lie."
+            ],
+            "glyph": "search",
+            "color": "red"
+          },
+          "cogito": {
+            "type": "quote",
+            "x": 11.43,
+            "y": -11.43,
+            "lines": [
+              "I think,",
+              "therefore I am."
+            ],
+            "sub": "René Descartes, Discourse on Method (1637)"
+          },
+          "gap": {
+            "type": "node",
+            "x": 17.86,
+            "y": -2.14,
+            "label": "the gap",
+            "glyph": "route"
+          },
+          "rationalism": {
+            "type": "node",
+            "x": -17.86,
+            "y": -0.71,
+            "label": "reason first",
+            "glyph": "idea"
+          }
+        },
+        "links": {
+          "assert": {
+            "from": "knower",
+            "to": "claim",
+            "heads": "end",
+            "label": "asserts"
+          },
+          "suspend": {
+            "from": "claim",
+            "to": "doubt",
+            "heads": "end",
+            "label": "suspended",
+            "labelAt": 0.8
+          },
+          "survive": {
+            "from": "doubt",
+            "to": "cogito",
+            "heads": "end",
+            "label": "survives"
+          },
+          "reach": {
+            "from": "cogito",
+            "to": "gap",
+            "heads": "end",
+            "label": "does not reach"
+          },
+          "reason": {
+            "from": "cogito",
+            "to": "rationalism",
+            "heads": "end",
+            "label": "reason"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Experience first",
+      "chapter": "technique",
+      "title": "Experience first",
+      "body": [
+        "<span class=\"term\">Empiricism</span> replies that all our ideas come from experience. Locke describes the mind at birth as a blank slate; Hume pushes the point hardest.",
+        "On this view, reason organizes what the senses deliver. It does not manufacture content on its own."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "The dispute is about the source of content, not about whether thinking helps."
+      },
+      "changes": [
+        "+ The rival school",
+        "~ Claims 3 → 4",
+        "~ Sources 2 → 3"
+      ],
+      "metrics": {
+        "claims": 4,
+        "certainty": 40,
+        "sources": 3
+      },
+      "scene": {
+        "entities": {
+          "knower": {
+            "type": "people",
+            "x": -12.86,
+            "y": -10,
+            "label": "the knower",
+            "count": 1
+          },
+          "claim": {
+            "type": "card",
+            "x": 0,
+            "y": 0,
+            "title": "The claim",
+            "lines": [
+              "The sun will rise",
+              "tomorrow."
+            ],
+            "glyph": "idea",
+            "color": "sand"
+          },
+          "doubt": {
+            "type": "card",
+            "x": 11.43,
+            "y": 11.43,
+            "title": "Descartes' doubt",
+            "lines": [
+              "Senses deceive.",
+              "Dreams feel real.",
+              "A demon could lie."
+            ],
+            "glyph": "search",
+            "color": "red"
+          },
+          "cogito": {
+            "type": "quote",
+            "x": 11.43,
+            "y": -11.43,
+            "lines": [
+              "I think,",
+              "therefore I am."
+            ],
+            "sub": "René Descartes, Discourse on Method (1637)"
+          },
+          "gap": {
+            "type": "node",
+            "x": 17.86,
+            "y": -2.14,
+            "label": "the gap",
+            "glyph": "route"
+          },
+          "rationalism": {
+            "type": "node",
+            "x": -17.86,
+            "y": -0.71,
+            "label": "reason first",
+            "glyph": "idea"
+          },
+          "empiricism": {
+            "type": "node",
+            "x": -2.14,
+            "y": -13.57,
+            "label": "experience first",
+            "glyph": "search"
+          }
+        },
+        "links": {
+          "assert": {
+            "from": "knower",
+            "to": "claim",
+            "heads": "end",
+            "label": "asserts"
+          },
+          "suspend": {
+            "from": "claim",
+            "to": "doubt",
+            "heads": "end",
+            "label": "suspended",
+            "labelAt": 0.8
+          },
+          "survive": {
+            "from": "doubt",
+            "to": "cogito",
+            "heads": "end",
+            "label": "survives"
+          },
+          "reach": {
+            "from": "cogito",
+            "to": "gap",
+            "heads": "end",
+            "label": "does not reach"
+          },
+          "reason": {
+            "from": "cogito",
+            "to": "rationalism",
+            "heads": "end",
+            "label": "reason"
+          },
+          "experience": {
+            "from": "claim",
+            "to": "empiricism",
+            "heads": "end",
+            "label": "experience"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Hume's induction",
+      "chapter": "problem",
+      "title": "Hume's induction",
+      "body": [
+        "Now the empiricist hits a wall. Every belief that the sun will rise rests on past regularities. But no experience contains the future.",
+        "To infer tomorrow from yesterday, we need the premise that nature stays uniform. That premise is neither observed nor deducible. Hume's problem of <span class=\"term\">induction</span> is that the bridge is missing."
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "The problem is not that induction fails; it is that we cannot say why it works."
+      },
+      "changes": [
+        "+ The problem",
+        "~ Claims 4 → 5",
+        "~ Certainty 40% → 30%"
+      ],
+      "metrics": {
+        "claims": 5,
+        "certainty": 30,
+        "sources": 3
+      },
+      "scene": {
+        "entities": {
+          "knower": {
+            "type": "people",
+            "x": -12.86,
+            "y": -10,
+            "label": "the knower",
+            "count": 1
+          },
+          "claim": {
+            "type": "card",
+            "x": 0,
+            "y": 0,
+            "title": "The claim",
+            "lines": [
+              "The sun will rise",
+              "tomorrow."
+            ],
+            "glyph": "idea",
+            "color": "sand"
+          },
+          "doubt": {
+            "type": "card",
+            "x": 11.43,
+            "y": 11.43,
+            "title": "Descartes' doubt",
+            "lines": [
+              "Senses deceive.",
+              "Dreams feel real.",
+              "A demon could lie."
+            ],
+            "glyph": "search",
+            "color": "red"
+          },
+          "cogito": {
+            "type": "quote",
+            "x": 11.43,
+            "y": -11.43,
+            "lines": [
+              "I think,",
+              "therefore I am."
+            ],
+            "sub": "René Descartes, Discourse on Method (1637)"
+          },
+          "gap": {
+            "type": "node",
+            "x": 17.86,
+            "y": -2.14,
+            "label": "the gap",
+            "glyph": "route"
+          },
+          "rationalism": {
+            "type": "node",
+            "x": -17.86,
+            "y": -0.71,
+            "label": "reason first",
+            "glyph": "idea"
+          },
+          "empiricism": {
+            "type": "node",
+            "x": -2.14,
+            "y": -13.57,
+            "label": "experience first",
+            "glyph": "search"
+          },
+          "induction": {
+            "type": "card",
+            "x": -12.14,
+            "y": 12.14,
+            "title": "Hume's problem",
+            "lines": [
+              "The future resembles",
+              "the past... but why?"
+            ],
+            "glyph": "bolt",
+            "color": "amber"
+          }
+        },
+        "links": {
+          "assert": {
+            "from": "knower",
+            "to": "claim",
+            "heads": "end",
+            "label": "asserts"
+          },
+          "suspend": {
+            "from": "claim",
+            "to": "doubt",
+            "heads": "end",
+            "label": "suspended",
+            "labelAt": 0.8
+          },
+          "survive": {
+            "from": "doubt",
+            "to": "cogito",
+            "heads": "end",
+            "label": "survives"
+          },
+          "reach": {
+            "from": "cogito",
+            "to": "gap",
+            "heads": "end",
+            "label": "does not reach"
+          },
+          "reason": {
+            "from": "cogito",
+            "to": "rationalism",
+            "heads": "end",
+            "label": "reason"
+          },
+          "experience": {
+            "from": "claim",
+            "to": "empiricism",
+            "heads": "end",
+            "label": "experience"
+          },
+          "lead": {
+            "from": "empiricism",
+            "to": "induction",
+            "heads": "end",
+            "label": "leads to"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "The circular fix",
+      "chapter": "problem",
+      "title": "The circular fix",
+      "body": [
+        "The usual repair says induction works because it has worked before. But that is induction again, used to defend induction. The argument goes in a circle.",
+        "Science still runs on induction. The point is not to stop using it, but to see exactly what it buys: reliable prediction, not absolute proof."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "A circular argument can still describe a habit that works; it just cannot justify the habit."
+      },
+      "changes": [
+        "+ The circular route",
+        "~ Claims 5 → 6"
+      ],
+      "metrics": {
+        "claims": 6,
+        "certainty": 30,
+        "sources": 3
+      },
+      "scene": {
+        "entities": {
+          "knower": {
+            "type": "people",
+            "x": -12.86,
+            "y": -10,
+            "label": "the knower",
+            "count": 1
+          },
+          "claim": {
+            "type": "card",
+            "x": 0,
+            "y": 0,
+            "title": "The claim",
+            "lines": [
+              "The sun will rise",
+              "tomorrow."
+            ],
+            "glyph": "idea",
+            "color": "sand"
+          },
+          "doubt": {
+            "type": "card",
+            "x": 11.43,
+            "y": 11.43,
+            "title": "Descartes' doubt",
+            "lines": [
+              "Senses deceive.",
+              "Dreams feel real.",
+              "A demon could lie."
+            ],
+            "glyph": "search",
+            "color": "red"
+          },
+          "cogito": {
+            "type": "quote",
+            "x": 11.43,
+            "y": -11.43,
+            "lines": [
+              "I think,",
+              "therefore I am."
+            ],
+            "sub": "René Descartes, Discourse on Method (1637)"
+          },
+          "gap": {
+            "type": "node",
+            "x": 17.86,
+            "y": -2.14,
+            "label": "the gap",
+            "glyph": "route"
+          },
+          "rationalism": {
+            "type": "node",
+            "x": -17.86,
+            "y": -0.71,
+            "label": "reason first",
+            "glyph": "idea"
+          },
+          "empiricism": {
+            "type": "node",
+            "x": -2.14,
+            "y": -13.57,
+            "label": "experience first",
+            "glyph": "search"
+          },
+          "induction": {
+            "type": "card",
+            "x": -12.14,
+            "y": 12.14,
+            "title": "Hume's problem",
+            "lines": [
+              "The future resembles",
+              "the past... but why?"
+            ],
+            "glyph": "bolt",
+            "color": "amber"
+          }
+        },
+        "links": {
+          "assert": {
+            "from": "knower",
+            "to": "claim",
+            "heads": "end",
+            "label": "asserts"
+          },
+          "suspend": {
+            "from": "claim",
+            "to": "doubt",
+            "heads": "end",
+            "label": "suspended",
+            "labelAt": 0.8
+          },
+          "survive": {
+            "from": "doubt",
+            "to": "cogito",
+            "heads": "end",
+            "label": "survives"
+          },
+          "reach": {
+            "from": "cogito",
+            "to": "gap",
+            "heads": "end",
+            "label": "does not reach"
+          },
+          "reason": {
+            "from": "cogito",
+            "to": "rationalism",
+            "heads": "end",
+            "label": "reason"
+          },
+          "experience": {
+            "from": "claim",
+            "to": "empiricism",
+            "heads": "end",
+            "label": "experience"
+          },
+          "lead": {
+            "from": "empiricism",
+            "to": "induction",
+            "heads": "end",
+            "label": "leads to"
+          },
+          "circle": {
+            "from": "induction",
+            "to": "claim",
+            "heads": "end",
+            "label": "predicts again",
+            "style": "dashed",
+            "via": [
+              [
+                -7,
+                -15
+              ]
+            ]
+          }
+        },
+        "flows": []
+      },
+      "motion": {
+        "focus": [
+          "induction",
+          "claim"
+        ]
+      }
+    },
+    {
+      "short": "Layers of warrant",
+      "chapter": "solution",
+      "title": "Layers of warrant",
+      "body": [
+        "So knowledge comes in layers. Logic and self-awareness give the strongest warrant; science gives powerful but revisable warrant; testimony gives us most of what we know, on trust.",
+        "Knowing is not one switch. It is a stack of supports, each with a different strength and a different failure mode."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "The right question is not 'do you know?' but 'what is this belief resting on?'"
+      },
+      "changes": [
+        "+ The layers",
+        "~ Certainty 30% → 60%"
+      ],
+      "metrics": {
+        "claims": 6,
+        "certainty": 60,
+        "sources": 3
+      },
+      "scene": {
+        "entities": {
+          "knower": {
+            "type": "people",
+            "x": -12.86,
+            "y": -10,
+            "label": "the knower",
+            "count": 1
+          },
+          "claim": {
+            "type": "card",
+            "x": 0,
+            "y": 0,
+            "title": "The claim",
+            "lines": [
+              "The sun will rise",
+              "tomorrow."
+            ],
+            "glyph": "idea",
+            "color": "sand"
+          },
+          "doubt": {
+            "type": "card",
+            "x": 11.43,
+            "y": 11.43,
+            "title": "Descartes' doubt",
+            "lines": [
+              "Senses deceive.",
+              "Dreams feel real.",
+              "A demon could lie."
+            ],
+            "glyph": "search",
+            "color": "red"
+          },
+          "cogito": {
+            "type": "quote",
+            "x": 11.43,
+            "y": -11.43,
+            "lines": [
+              "I think,",
+              "therefore I am."
+            ],
+            "sub": "René Descartes, Discourse on Method (1637)"
+          },
+          "gap": {
+            "type": "node",
+            "x": 17.86,
+            "y": -2.14,
+            "label": "the gap",
+            "glyph": "route"
+          },
+          "rationalism": {
+            "type": "node",
+            "x": -17.86,
+            "y": -0.71,
+            "label": "reason first",
+            "glyph": "idea"
+          },
+          "empiricism": {
+            "type": "node",
+            "x": -2.14,
+            "y": -13.57,
+            "label": "experience first",
+            "glyph": "search"
+          },
+          "induction": {
+            "type": "card",
+            "x": -12.14,
+            "y": 12.14,
+            "title": "Hume's problem",
+            "lines": [
+              "The future resembles",
+              "the past... but why?"
+            ],
+            "glyph": "bolt",
+            "color": "amber"
+          },
+          "layers": {
+            "type": "stack",
+            "x": -2.86,
+            "y": -20,
+            "label": [
+              "logic",
+              "science",
+              "testimony"
+            ]
+          }
+        },
+        "links": {
+          "assert": {
+            "from": "knower",
+            "to": "claim",
+            "heads": "end",
+            "label": "asserts"
+          },
+          "suspend": {
+            "from": "claim",
+            "to": "doubt",
+            "heads": "end",
+            "label": "suspended",
+            "labelAt": 0.8
+          },
+          "survive": {
+            "from": "doubt",
+            "to": "cogito",
+            "heads": "end",
+            "label": "survives"
+          },
+          "reach": {
+            "from": "cogito",
+            "to": "gap",
+            "heads": "end",
+            "label": "does not reach"
+          },
+          "reason": {
+            "from": "cogito",
+            "to": "rationalism",
+            "heads": "end",
+            "label": "reason"
+          },
+          "experience": {
+            "from": "claim",
+            "to": "empiricism",
+            "heads": "end",
+            "label": "experience"
+          },
+          "lead": {
+            "from": "empiricism",
+            "to": "induction",
+            "heads": "end",
+            "label": "leads to"
+          },
+          "circle": {
+            "from": "induction",
+            "to": "claim",
+            "heads": "end",
+            "label": "predicts again",
+            "labelAt": 0.8,
+            "style": "dashed"
+          },
+          "support": {
+            "from": "gap",
+            "to": "layers",
+            "heads": "end",
+            "label": "filled by",
+            "labelAt": 0.15,
+            "style": "dashed"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Recap",
+      "chapter": "recap",
+      "title": "Recap",
+      "body": [
+        "Descartes' doubt leaves a small certainty; empiricism grounds content in experience; Hume shows that induction rests on an unproven assumption.",
+        "The mature answer is layered: hold strong warrant where you have it, and name the supports everywhere else. That is more honest than pretending everything is certain."
+      ],
+      "callout": {
+        "kind": "next",
+        "text": "Coming up: if knowledge is uncertain, how should we act?"
+      },
+      "metrics": {
+        "claims": 6,
+        "certainty": 60,
+        "sources": 3
+      },
+      "scene": {
+        "entities": {
+          "knower": {
+            "type": "people",
+            "x": -12.86,
+            "y": -10,
+            "label": "the knower",
+            "count": 1
+          },
+          "claim": {
+            "type": "card",
+            "x": 0,
+            "y": 0,
+            "title": "The claim",
+            "lines": [
+              "The sun will rise",
+              "tomorrow."
+            ],
+            "glyph": "idea",
+            "color": "sand"
+          },
+          "doubt": {
+            "type": "card",
+            "x": 11.43,
+            "y": 11.43,
+            "title": "Descartes' doubt",
+            "lines": [
+              "Senses deceive.",
+              "Dreams feel real.",
+              "A demon could lie."
+            ],
+            "glyph": "search",
+            "color": "red"
+          },
+          "cogito": {
+            "type": "quote",
+            "x": 11.43,
+            "y": -11.43,
+            "lines": [
+              "I think,",
+              "therefore I am."
+            ],
+            "sub": "René Descartes, Discourse on Method (1637)"
+          },
+          "gap": {
+            "type": "node",
+            "x": 17.86,
+            "y": -2.14,
+            "label": "the gap",
+            "glyph": "route"
+          },
+          "layers": {
+            "type": "stack",
+            "x": -2.86,
+            "y": -20,
+            "label": [
+              "logic",
+              "science",
+              "testimony"
+            ]
+          }
+        },
+        "links": {
+          "assert": {
+            "from": "knower",
+            "to": "claim",
+            "heads": "end",
+            "label": "asserts"
+          },
+          "suspend": {
+            "from": "claim",
+            "to": "doubt",
+            "heads": "end",
+            "label": "suspended",
+            "labelAt": 0.8
+          },
+          "survive": {
+            "from": "doubt",
+            "to": "cogito",
+            "heads": "end",
+            "label": "survives"
+          },
+          "reach": {
+            "from": "cogito",
+            "to": "gap",
+            "heads": "end",
+            "label": "does not reach"
+          },
+          "support": {
+            "from": "gap",
+            "to": "layers",
+            "heads": "end",
+            "label": "filled by",
+            "labelAt": 0.15,
+            "style": "dashed"
+          }
+        },
+        "flows": []
+      }
+    }
+  ]
+}

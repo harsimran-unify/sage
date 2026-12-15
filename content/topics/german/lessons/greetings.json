@@ -1,0 +1,1011 @@
+{
+  "id": "greetings",
+  "title": "Greetings & Introductions",
+  "summary": "Say hello at the right time of day, choose between du and Sie, and run a first exchange.",
+  "minutes": 9,
+  "level": "beginner",
+  "metrics": [
+    {
+      "key": "phrases",
+      "label": "Phrases",
+      "fmt": "count"
+    },
+    {
+      "key": "register",
+      "label": "Register",
+      "fmt": "text"
+    },
+    {
+      "key": "confidence",
+      "label": "Confidence",
+      "fmt": "pct"
+    }
+  ],
+  "goals": [
+    {
+      "text": "Say hello at the right time of day",
+      "step": 1
+    },
+    {
+      "text": "Choose between du and Sie",
+      "step": 2
+    },
+    {
+      "text": "Give your name and ask for another",
+      "step": 4
+    },
+    {
+      "text": "Close a conversation politely",
+      "step": 6
+    },
+    {
+      "text": "Run a complete first exchange",
+      "step": 7
+    }
+  ],
+  "steps": [
+    {
+      "short": "One word",
+      "chapter": "setup",
+      "title": "Start with Hallo",
+      "body": [
+        "German starts with one small word: <b>Hallo</b>. It works at any time of day and with almost anyone, so it is a safe first move. Keep it short and friendly.",
+        "A smile does the rest. The <span class=\"term\">h</span> is voiced; say <em>HAH-loh</em>, not <em>hay-low</em>."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "Hallo is rarely rude; the only risk is sounding too casual in a very formal office."
+      },
+      "changes": [
+        "+ Greeting pill",
+        "+ Two speakers"
+      ],
+      "metrics": {
+        "phrases": 1,
+        "register": "informal",
+        "confidence": 15
+      },
+      "scene": {
+        "entities": {
+          "pair": {
+            "type": "people",
+            "x": -10,
+            "y": 10,
+            "count": 2,
+            "label": "Anna & Ben",
+            "color": "green"
+          },
+          "hallo": {
+            "type": "term",
+            "x": 0,
+            "y": 0,
+            "label": "Hallo!"
+          }
+        },
+        "links": {
+          "greet": {
+            "from": "pair",
+            "to": "hallo",
+            "heads": "end",
+            "label": "Hallo!",
+            "labelAt": 0.5
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "By the clock",
+      "chapter": "technique",
+      "title": "Greet by the clock",
+      "body": [
+        "<b>Guten Morgen</b> greets before about eleven, <b>Guten Tag</b> covers the working day, and <b>Guten Abend</b> takes over in the evening. <b>Gute Nacht</b> is only a farewell.",
+        "You can replace <b>Hallo</b> with any of them; the greeting still comes first in the sentence."
+      ],
+      "callout": {
+        "kind": "tip",
+        "text": "Guten Tag is the safest daytime choice; it fits shops, offices and strangers."
+      },
+      "changes": [
+        "+ Greetings by the clock",
+        "+ Link from the greeting"
+      ],
+      "metrics": {
+        "phrases": 3,
+        "register": "both",
+        "confidence": 30
+      },
+      "scene": {
+        "entities": {
+          "pair": {
+            "type": "people",
+            "x": -10,
+            "y": 10,
+            "count": 2,
+            "label": "Anna & Ben",
+            "color": "green"
+          },
+          "hallo": {
+            "type": "term",
+            "x": 0,
+            "y": 0,
+            "label": "Hallo!"
+          },
+          "times": {
+            "type": "card",
+            "x": 2.14,
+            "y": 19.29,
+            "title": "Greetings by the clock",
+            "glyph": "clock",
+            "color": "sand",
+            "lines": [
+              "Guten Morgen — before noon",
+              "Guten Tag — through the day",
+              "Guten Abend — evening"
+            ]
+          }
+        },
+        "links": {
+          "greet": {
+            "from": "pair",
+            "to": "hallo",
+            "heads": "end",
+            "label": "Hallo!",
+            "labelAt": 0.5
+          },
+          "clock": {
+            "from": "hallo",
+            "to": "times",
+            "heads": "end",
+            "label": "time",
+            "style": "dashed"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "du or Sie",
+      "chapter": "problem",
+      "title": "Two words for you",
+      "body": [
+        "German has two words for <em>you</em>. Use <b>du</b> with friends, family, children and people your age. Use <b>Sie</b> with strangers, shopkeepers, officials and most colleagues at first.",
+        "<code>Sie</code> is always capitalized, even mid-sentence. When in doubt, the formal word is the safer door."
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "A lowercase <code>sie</code> means <em>she</em> or <em>they</em>; only the formal <code>Sie</code> addresses a person politely."
+      },
+      "changes": [
+        "+ du and Sie card",
+        "+ Register link"
+      ],
+      "metrics": {
+        "phrases": 3,
+        "register": "du / Sie",
+        "confidence": 45
+      },
+      "scene": {
+        "entities": {
+          "pair": {
+            "type": "people",
+            "x": -10,
+            "y": 10,
+            "count": 2,
+            "label": "Anna & Ben",
+            "color": "green"
+          },
+          "hallo": {
+            "type": "term",
+            "x": 0,
+            "y": 0,
+            "label": "Hallo!"
+          },
+          "times": {
+            "type": "card",
+            "x": 2.14,
+            "y": 19.29,
+            "title": "Greetings by the clock",
+            "glyph": "clock",
+            "color": "sand",
+            "lines": [
+              "Guten Morgen — before noon",
+              "Guten Tag — through the day",
+              "Guten Abend — evening"
+            ]
+          },
+          "sie": {
+            "type": "card",
+            "x": -15,
+            "y": -6.43,
+            "title": "du or Sie?",
+            "glyph": "people",
+            "color": "violet",
+            "lines": [
+              "du — friends, family, children",
+              "Sie — strangers, offices, shops",
+              "Sie is always capitalized"
+            ]
+          }
+        },
+        "links": {
+          "greet": {
+            "from": "pair",
+            "to": "hallo",
+            "heads": "end",
+            "label": "Hallo!",
+            "labelAt": 0.5
+          },
+          "clock": {
+            "from": "hallo",
+            "to": "times",
+            "heads": "end",
+            "label": "time",
+            "style": "dashed"
+          },
+          "register": {
+            "from": "hallo",
+            "to": "sie",
+            "heads": "none",
+            "label": "du / Sie",
+            "style": "dashed"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Your name",
+      "chapter": "solution",
+      "title": "Say your name",
+      "body": [
+        "To give your name, say <b>Ich heiße …</b> and add the name. <b>Ich bin …</b> also works and sounds a little more casual.",
+        "Listen for the verb in second place: <em>Ich heiße Lena</em> literally says <em>I am-called Lena</em>. The name itself does not change."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "Your name needs no article and no ending; the verb already carries the meaning."
+      },
+      "changes": [
+        "+ Name phrase"
+      ],
+      "metrics": {
+        "phrases": 4,
+        "register": "both",
+        "confidence": 55
+      },
+      "scene": {
+        "entities": {
+          "pair": {
+            "type": "people",
+            "x": -10,
+            "y": 10,
+            "count": 2,
+            "label": "Anna & Ben",
+            "color": "green"
+          },
+          "hallo": {
+            "type": "term",
+            "x": 0,
+            "y": 0,
+            "label": "Hallo!"
+          },
+          "name": {
+            "type": "term",
+            "x": 5,
+            "y": -5,
+            "label": "Ich heiße …"
+          },
+          "times": {
+            "type": "card",
+            "x": 2.14,
+            "y": 19.29,
+            "title": "Greetings by the clock",
+            "glyph": "clock",
+            "color": "sand",
+            "lines": [
+              "Guten Morgen — before noon",
+              "Guten Tag — through the day",
+              "Guten Abend — evening"
+            ]
+          },
+          "sie": {
+            "type": "card",
+            "x": -15,
+            "y": -6.43,
+            "title": "du or Sie?",
+            "glyph": "people",
+            "color": "violet",
+            "lines": [
+              "du — friends, family, children",
+              "Sie — strangers, offices, shops",
+              "Sie is always capitalized"
+            ]
+          }
+        },
+        "links": {
+          "greet": {
+            "from": "pair",
+            "to": "hallo",
+            "heads": "end",
+            "label": "Hallo!",
+            "labelAt": 0.5
+          },
+          "clock": {
+            "from": "hallo",
+            "to": "times",
+            "heads": "end",
+            "label": "time",
+            "style": "dashed"
+          },
+          "register": {
+            "from": "hallo",
+            "to": "sie",
+            "heads": "none",
+            "label": "du / Sie",
+            "style": "dashed"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Ask back",
+      "chapter": "technique",
+      "title": "Ask for a name",
+      "body": [
+        "To ask a name informally, say <b>Wie heißt du?</b> Formally, say <b>Wie heißen Sie?</b> The ending changes because <code>Sie</code> takes the same ending as <em>sie</em> (they); just listen to the ending.",
+        "The answer can simply be <b>Ich heiße …</b> plus your name. That is all."
+      ],
+      "callout": {
+        "kind": "tip",
+        "text": "Learn <em>heißt du</em> and <em>heißen Sie</em> as one pair; the verb ending follows the pronoun."
+      },
+      "changes": [
+        "+ Name question",
+        "+ Ask link"
+      ],
+      "metrics": {
+        "phrases": 5,
+        "register": "both",
+        "confidence": 65
+      },
+      "scene": {
+        "entities": {
+          "pair": {
+            "type": "people",
+            "x": -10,
+            "y": 10,
+            "count": 2,
+            "label": "Anna & Ben",
+            "color": "green"
+          },
+          "hallo": {
+            "type": "term",
+            "x": 0,
+            "y": 0,
+            "label": "Hallo!"
+          },
+          "name": {
+            "type": "term",
+            "x": 5,
+            "y": -5,
+            "label": "Ich heiße …"
+          },
+          "times": {
+            "type": "card",
+            "x": 2.14,
+            "y": 19.29,
+            "title": "Greetings by the clock",
+            "glyph": "clock",
+            "color": "sand",
+            "lines": [
+              "Guten Morgen — before noon",
+              "Guten Tag — through the day",
+              "Guten Abend — evening"
+            ]
+          },
+          "sie": {
+            "type": "card",
+            "x": -15,
+            "y": -6.43,
+            "title": "du or Sie?",
+            "glyph": "people",
+            "color": "violet",
+            "lines": [
+              "du — friends, family, children",
+              "Sie — strangers, offices, shops",
+              "Sie is always capitalized"
+            ]
+          },
+          "frage": {
+            "type": "quote",
+            "x": 10.71,
+            "y": -10.71,
+            "lines": [
+              "Wie heißt du?",
+              "Wie heißen Sie?"
+            ],
+            "sub": "ask a name",
+            "color": "sand"
+          }
+        },
+        "links": {
+          "greet": {
+            "from": "pair",
+            "to": "hallo",
+            "heads": "end",
+            "label": "Hallo!",
+            "labelAt": 0.5
+          },
+          "clock": {
+            "from": "hallo",
+            "to": "times",
+            "heads": "end",
+            "label": "time",
+            "style": "dashed"
+          },
+          "register": {
+            "from": "hallo",
+            "to": "sie",
+            "heads": "none",
+            "label": "du / Sie",
+            "style": "dashed"
+          },
+          "ask": {
+            "from": "frage",
+            "to": "pair",
+            "heads": "end",
+            "label": "question",
+            "style": "dashed"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Safe default",
+      "chapter": "tradeoff",
+      "title": "Start formal, stay welcome",
+      "body": [
+        "<b>Sie</b> is never wrong with an adult you have just met. Starting formal gives the other person room to offer <b>du</b>.",
+        "If they say <em>Wir können uns duzen</em>, they are inviting you to switch. Until they do, stay with <b>Sie</b>."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "Formal first is a courtesy; the other person decides when the relationship becomes informal."
+      },
+      "changes": [
+        "+ Safe-default zone"
+      ],
+      "metrics": {
+        "phrases": 5,
+        "register": "Sie first",
+        "confidence": 75
+      },
+      "scene": {
+        "entities": {
+          "pair": {
+            "type": "people",
+            "x": -10,
+            "y": 10,
+            "count": 2,
+            "label": "Anna & Ben",
+            "color": "green"
+          },
+          "hallo": {
+            "type": "term",
+            "x": 0,
+            "y": 0,
+            "label": "Hallo!"
+          },
+          "name": {
+            "type": "term",
+            "x": 5,
+            "y": -5,
+            "label": "Ich heiße …"
+          },
+          "times": {
+            "type": "card",
+            "x": 2.14,
+            "y": 19.29,
+            "title": "Greetings by the clock",
+            "glyph": "clock",
+            "color": "sand",
+            "lines": [
+              "Guten Morgen — before noon",
+              "Guten Tag — through the day",
+              "Guten Abend — evening"
+            ]
+          },
+          "sie": {
+            "type": "card",
+            "x": -15,
+            "y": -6.43,
+            "title": "du or Sie?",
+            "glyph": "people",
+            "color": "violet",
+            "lines": [
+              "du — friends, family, children",
+              "Sie — strangers, offices, shops",
+              "Sie is always capitalized"
+            ]
+          },
+          "safe": {
+            "type": "zone",
+            "x": -15,
+            "y": -6.43,
+            "w": 320,
+            "h": 220,
+            "label": "safe default",
+            "color": "amber"
+          },
+          "frage": {
+            "type": "quote",
+            "x": 10.71,
+            "y": -10.71,
+            "lines": [
+              "Wie heißt du?",
+              "Wie heißen Sie?"
+            ],
+            "sub": "ask a name",
+            "color": "sand"
+          }
+        },
+        "links": {
+          "greet": {
+            "from": "pair",
+            "to": "hallo",
+            "heads": "end",
+            "label": "Hallo!",
+            "labelAt": 0.5
+          },
+          "clock": {
+            "from": "hallo",
+            "to": "times",
+            "heads": "end",
+            "label": "time",
+            "style": "dashed"
+          },
+          "register": {
+            "from": "hallo",
+            "to": "sie",
+            "heads": "none",
+            "label": "du / Sie",
+            "style": "dashed"
+          },
+          "ask": {
+            "from": "frage",
+            "to": "pair",
+            "heads": "end",
+            "label": "question",
+            "style": "dashed"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Farewells",
+      "chapter": "technique",
+      "title": "Close the exchange",
+      "body": [
+        "Farewells follow the same register. <b>Tschüss</b> is the everyday goodbye, <b>Auf Wiedersehen</b> is formal, and <b>Bis später</b> means <em>see you later</em>.",
+        "<b>Guten Tag</b> can also close a short exchange. A greeting and a farewell frame every encounter. Learn them as a pair."
+      ],
+      "callout": {
+        "kind": "tip",
+        "text": "Tschüss is fine in most shops and offices; Auf Wiedersehen is the safer formal choice."
+      },
+      "changes": [
+        "+ Farewells card",
+        "+ Farewell link"
+      ],
+      "metrics": {
+        "phrases": 7,
+        "register": "Sie first",
+        "confidence": 85
+      },
+      "scene": {
+        "entities": {
+          "pair": {
+            "type": "people",
+            "x": -10,
+            "y": 10,
+            "count": 2,
+            "label": "Anna & Ben",
+            "color": "green"
+          },
+          "hallo": {
+            "type": "term",
+            "x": 0,
+            "y": 0,
+            "label": "Hallo!"
+          },
+          "name": {
+            "type": "term",
+            "x": 5,
+            "y": -5,
+            "label": "Ich heiße …"
+          },
+          "times": {
+            "type": "card",
+            "x": 2.14,
+            "y": 19.29,
+            "title": "Greetings by the clock",
+            "glyph": "clock",
+            "color": "sand",
+            "lines": [
+              "Guten Morgen — before noon",
+              "Guten Tag — through the day",
+              "Guten Abend — evening"
+            ]
+          },
+          "sie": {
+            "type": "card",
+            "x": -15,
+            "y": -6.43,
+            "title": "du or Sie?",
+            "glyph": "people",
+            "color": "violet",
+            "lines": [
+              "du — friends, family, children",
+              "Sie — strangers, offices, shops",
+              "Sie is always capitalized"
+            ]
+          },
+          "safe": {
+            "type": "zone",
+            "x": -15,
+            "y": -6.43,
+            "w": 320,
+            "h": 220,
+            "label": "safe default",
+            "color": "amber"
+          },
+          "frage": {
+            "type": "quote",
+            "x": 10.71,
+            "y": -10.71,
+            "lines": [
+              "Wie heißt du?",
+              "Wie heißen Sie?"
+            ],
+            "sub": "ask a name",
+            "color": "sand"
+          },
+          "bye": {
+            "type": "card",
+            "x": 20.71,
+            "y": 0.71,
+            "title": "Farewells",
+            "glyph": "arrow",
+            "color": "sand",
+            "lines": [
+              "Tschüss — everyday",
+              "Auf Wiedersehen — formal",
+              "Bis später — see you later"
+            ]
+          }
+        },
+        "links": {
+          "greet": {
+            "from": "pair",
+            "to": "hallo",
+            "heads": "end",
+            "label": "Hallo!",
+            "labelAt": 0.5
+          },
+          "clock": {
+            "from": "hallo",
+            "to": "times",
+            "heads": "end",
+            "label": "time",
+            "style": "dashed"
+          },
+          "register": {
+            "from": "hallo",
+            "to": "sie",
+            "heads": "none",
+            "label": "du / Sie",
+            "style": "dashed"
+          },
+          "ask": {
+            "from": "frage",
+            "to": "pair",
+            "heads": "end",
+            "label": "question",
+            "style": "dashed"
+          },
+          "bye": {
+            "from": "pair",
+            "to": "bye",
+            "heads": "end",
+            "label": "Tschüss",
+            "style": "dashed"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Full exchange",
+      "chapter": "insight",
+      "title": "Run a first exchange",
+      "body": [
+        "Now put the pieces together. Greet, give your name, ask the other name, and close: <em>Hallo, ich heiße Ben. Wie heißt du? — Ich heiße Anna. Tschüss!</em>",
+        "One greeting, one name, one question, one goodbye — that is a complete first exchange."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "A first exchange is four short moves; you do not need a perfect sentence."
+      },
+      "changes": [
+        "− Greetings by the clock",
+        "− Clock link",
+        "+ Full exchange"
+      ],
+      "metrics": {
+        "phrases": 8,
+        "register": "both",
+        "confidence": 95
+      },
+      "scene": {
+        "entities": {
+          "pair": {
+            "type": "people",
+            "x": -10,
+            "y": 10,
+            "count": 2,
+            "label": "Anna & Ben",
+            "color": "green"
+          },
+          "hallo": {
+            "type": "term",
+            "x": 0,
+            "y": 0,
+            "label": "Hallo!"
+          },
+          "name": {
+            "type": "term",
+            "x": 5,
+            "y": -5,
+            "label": "Ich heiße …"
+          },
+          "sie": {
+            "type": "card",
+            "x": -15,
+            "y": -6.43,
+            "title": "du or Sie?",
+            "glyph": "people",
+            "color": "violet",
+            "lines": [
+              "du — friends, family, children",
+              "Sie — strangers, offices, shops",
+              "Sie is always capitalized"
+            ]
+          },
+          "safe": {
+            "type": "zone",
+            "x": -15,
+            "y": -6.43,
+            "w": 320,
+            "h": 220,
+            "label": "safe default",
+            "color": "amber"
+          },
+          "frage": {
+            "type": "quote",
+            "x": 10.71,
+            "y": -10.71,
+            "lines": [
+              "Wie heißt du?",
+              "Wie heißen Sie?"
+            ],
+            "sub": "ask a name",
+            "color": "sand"
+          },
+          "bye": {
+            "type": "card",
+            "x": 20.71,
+            "y": 0.71,
+            "title": "Farewells",
+            "glyph": "arrow",
+            "color": "sand",
+            "lines": [
+              "Tschüss — everyday",
+              "Auf Wiedersehen — formal",
+              "Bis später — see you later"
+            ]
+          },
+          "dialog": {
+            "type": "quote",
+            "x": 2.14,
+            "y": 19.29,
+            "lines": [
+              "Hallo, ich heiße Ben.",
+              "Wie heißt du? — Ich heiße Anna.",
+              "Tschüss, Anna!"
+            ],
+            "sub": "a first exchange",
+            "color": "green"
+          }
+        },
+        "links": {
+          "greet": {
+            "from": "pair",
+            "to": "hallo",
+            "heads": "end",
+            "label": "Hallo!",
+            "labelAt": 0.5
+          },
+          "register": {
+            "from": "hallo",
+            "to": "sie",
+            "heads": "none",
+            "label": "du / Sie",
+            "style": "dashed"
+          },
+          "ask": {
+            "from": "frage",
+            "to": "pair",
+            "heads": "end",
+            "label": "question",
+            "style": "dashed"
+          },
+          "bye": {
+            "from": "pair",
+            "to": "bye",
+            "heads": "end",
+            "label": "Tschüss",
+            "style": "dashed"
+          },
+          "talk": {
+            "from": "pair",
+            "to": "dialog",
+            "heads": "both",
+            "label": "exchange"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Recap",
+      "chapter": "recap",
+      "title": "Recap: first contact",
+      "body": [
+        "<b>Hallo</b> or <b>Guten Tag</b> opens the door. <b>du</b> is for friends, <b>Sie</b> for strangers. <b>Ich heiße …</b> gives your name, <b>Wie heißt du?</b> asks for theirs, and <b>Tschüss</b> closes the exchange.",
+        "Carry these chunks and you can survive a first meeting in German."
+      ],
+      "callout": {
+        "kind": "next",
+        "text": "Coming up: every German noun brings an article — der, die or das — and the article comes along for the ride."
+      },
+      "metrics": {
+        "phrases": 8,
+        "register": "both",
+        "confidence": 100
+      },
+      "scene": {
+        "entities": {
+          "pair": {
+            "type": "people",
+            "x": -10,
+            "y": 10,
+            "count": 2,
+            "label": "Anna & Ben",
+            "color": "green"
+          },
+          "hallo": {
+            "type": "term",
+            "x": 0,
+            "y": 0,
+            "label": "Hallo!"
+          },
+          "name": {
+            "type": "term",
+            "x": 5,
+            "y": -5,
+            "label": "Ich heiße …"
+          },
+          "sie": {
+            "type": "card",
+            "x": -15,
+            "y": -6.43,
+            "title": "du or Sie?",
+            "glyph": "people",
+            "color": "violet",
+            "lines": [
+              "du — friends, family, children",
+              "Sie — strangers, offices, shops",
+              "Sie is always capitalized"
+            ]
+          },
+          "safe": {
+            "type": "zone",
+            "x": -15,
+            "y": -6.43,
+            "w": 320,
+            "h": 220,
+            "label": "safe default",
+            "color": "amber"
+          },
+          "frage": {
+            "type": "quote",
+            "x": 10.71,
+            "y": -10.71,
+            "lines": [
+              "Wie heißt du?",
+              "Wie heißen Sie?"
+            ],
+            "sub": "ask a name",
+            "color": "sand"
+          },
+          "bye": {
+            "type": "card",
+            "x": 20.71,
+            "y": 0.71,
+            "title": "Farewells",
+            "glyph": "arrow",
+            "color": "sand",
+            "lines": [
+              "Tschüss — everyday",
+              "Auf Wiedersehen — formal",
+              "Bis später — see you later"
+            ]
+          },
+          "dialog": {
+            "type": "quote",
+            "x": 2.14,
+            "y": 19.29,
+            "lines": [
+              "Hallo, ich heiße Ben.",
+              "Wie heißt du? — Ich heiße Anna.",
+              "Tschüss, Anna!"
+            ],
+            "sub": "a first exchange",
+            "color": "green"
+          }
+        },
+        "links": {
+          "greet": {
+            "from": "pair",
+            "to": "hallo",
+            "heads": "end",
+            "label": "Hallo!",
+            "labelAt": 0.5
+          },
+          "register": {
+            "from": "hallo",
+            "to": "sie",
+            "heads": "none",
+            "label": "du / Sie",
+            "style": "dashed"
+          },
+          "ask": {
+            "from": "frage",
+            "to": "pair",
+            "heads": "end",
+            "label": "question",
+            "style": "dashed"
+          },
+          "bye": {
+            "from": "pair",
+            "to": "bye",
+            "heads": "end",
+            "label": "Tschüss",
+            "style": "dashed"
+          },
+          "talk": {
+            "from": "pair",
+            "to": "dialog",
+            "heads": "both",
+            "label": "exchange"
+          }
+        },
+        "flows": []
+      }
+    }
+  ]
+}

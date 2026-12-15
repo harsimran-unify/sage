@@ -1,0 +1,45 @@
+{
+  "id": "check-scaling",
+  "kind": "quiz",
+  "title": "Quick check: scaling",
+  "blurb": "Five questions on balancing requests and keeping cached copies honest.",
+  "module": "scaling",
+  "minutes": 3,
+  "questions": [
+    {
+      "q": "What does a load balancer choose for each request?",
+      "options": ["A database row", "A backend server", "A DNS name", "A cache key"],
+      "answer": 1,
+      "why": "It owns the public address and forwards each request to one healthy backend.",
+      "see": "load-balancing/3"
+    },
+    {
+      "q": "Why did the shopper's cart vanish after requests moved between servers?",
+      "options": ["The balancer deleted it", "The cart lived in one server's memory", "The database was down", "DNS returned a stale page"],
+      "answer": 1,
+      "why": "Session state was local to App A, so App B could not see it.",
+      "see": "load-balancing/5"
+    },
+    {
+      "q": "What does a health check let the balancer do?",
+      "options": ["Compress responses", "Remove unhealthy servers from the pool", "Increase cache TTL", "Shard the database"],
+      "answer": 1,
+      "why": "Failed probes take a server out of rotation before users are routed to it.",
+      "see": "load-balancing/7"
+    },
+    {
+      "q": "What is a cache hit?",
+      "options": ["A request answered from stored data", "A request sent to the database", "A DNS lookup", "A failed write"],
+      "answer": 0,
+      "why": "The cache already holds the answer, so the database does no work.",
+      "see": "caching/4"
+    },
+    {
+      "q": "What makes a cache stampede?",
+      "options": ["Many requests miss the same key at once", "The cache is too large", "The TTL is too long", "The database has replicas"],
+      "answer": 0,
+      "why": "A hot key expires and every waiting request runs the same expensive query together.",
+      "see": "caching/8"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "id": "check-knowledge",
+  "kind": "quiz",
+  "title": "Quick check: knowledge",
+  "blurb": "Five questions on doubt, the cogito, empiricism, and induction.",
+  "module": "knowledge",
+  "minutes": 3,
+  "questions": [
+    {
+      "q": "What does Descartes' method of doubt try to find?",
+      "options": [
+        "A belief that cannot be doubted",
+        "The most popular opinion",
+        "A scientific experiment",
+        "A reason to stop thinking"
+      ],
+      "answer": 0,
+      "why": "Descartes doubts whatever can be doubted in order to locate a belief that survives every doubt. The cogito is what remains.",
+      "see": "what-can-we-know/2"
+    },
+    {
+      "q": "What does 'I think, therefore I am' establish?",
+      "options": [
+        "That the external world exists",
+        "That a thinker exists",
+        "That the senses are reliable",
+        "That God exists"
+      ],
+      "answer": 1,
+      "why": "The cogito establishes the existence of a thinker while doubting, not the existence of tables, other people, or a reliable sense world.",
+      "see": "what-can-we-know/3"
+    },
+    {
+      "q": "Rationalism and empiricism disagree about what?",
+      "options": [
+        "Whether knowledge is possible at all",
+        "The source of the content of knowledge",
+        "Whether logic is useful",
+        "Whether language matters"
+      ],
+      "answer": 1,
+      "why": "Rationalists think reason can supply content that experience cannot; empiricists think all content comes from experience. Both use reason to organize it.",
+      "see": "what-can-we-know/6"
+    },
+    {
+      "q": "Hume's problem of induction says what?",
+      "options": [
+        "Past regularities cannot by themselves justify future predictions",
+        "Induction is always false",
+        "Science does not use induction",
+        "Experience is irrelevant to knowledge"
+      ],
+      "answer": 0,
+      "why": "The inference from past regularities to the future needs the premise that nature stays uniform, and that premise is neither observed nor deducible.",
+      "see": "what-can-we-know/7"
+    },
+    {
+      "q": "On the lesson's final picture, knowledge is what?",
+      "options": [
+        "All-or-nothing certainty",
+        "A stack of warrants with different strengths",
+        "Impossible",
+        "A matter of opinion"
+      ],
+      "answer": 1,
+      "why": "Logic, science, and testimony give different kinds of support. Knowing means tracking which support a belief rests on.",
+      "see": "what-can-we-know/9"
+    }
+  ]
+}

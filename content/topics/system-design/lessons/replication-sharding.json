@@ -1,0 +1,1248 @@
+{
+  "id": "replication-sharding",
+  "title": "Replication & Sharding",
+  "summary": "Copy data to scale reads, split data to scale writes, and pay for both.",
+  "minutes": 10,
+  "level": "intermediate",
+  "metrics": [
+    {
+      "key": "replicas",
+      "label": "Replicas",
+      "fmt": "count"
+    },
+    {
+      "key": "lag",
+      "label": "Lag",
+      "fmt": "ms"
+    },
+    {
+      "key": "writes",
+      "label": "Writes",
+      "fmt": "rate"
+    },
+    {
+      "key": "reads",
+      "label": "Reads",
+      "fmt": "rate"
+    }
+  ],
+  "goals": [
+    {
+      "text": "See why one database becomes the ceiling",
+      "step": 1
+    },
+    {
+      "text": "Explain what replication lag means",
+      "step": 2
+    },
+    {
+      "text": "Use read-your-writes for fresh data",
+      "step": 5
+    },
+    {
+      "text": "Tell why replicas do not scale writes",
+      "step": 6
+    },
+    {
+      "text": "Choose a shard key by query shape",
+      "step": 8
+    }
+  ],
+  "steps": [
+    {
+      "short": "One database",
+      "chapter": "setup",
+      "title": "Every message meets one database",
+      "body": [
+        "A chat app keeps every message in one database. Fifty thousand people are online, writing 2,400 messages and reading 12,000 per second.",
+        "It works while there is one region and one busy hour. The database is the only copy, so every read and write meets there."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "One copy is simple until it is the only thing keeping you online."
+      },
+      "changes": [
+        "+ Chatters and the chat app",
+        "+ The only database"
+      ],
+      "metrics": {
+        "replicas": 0,
+        "lag": "—",
+        "writes": 2400,
+        "reads": 12000
+      },
+      "scene": {
+        "entities": {
+          "users": {
+            "type": "people",
+            "x": -15.71,
+            "y": -11.43,
+            "count": 50000,
+            "label": "chatters",
+            "color": "green"
+          },
+          "app": {
+            "type": "block",
+            "x": -10.36,
+            "y": -7.5,
+            "label": "Chat",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "db1": {
+            "type": "db",
+            "x": -5,
+            "y": 9.29,
+            "label": "messages A",
+            "color": "violet"
+          }
+        },
+        "links": {
+          "ua": {
+            "from": "users",
+            "to": "app",
+            "heads": "end",
+            "label": "messages"
+          },
+          "a1": {
+            "from": "app",
+            "to": "db1",
+            "heads": "both",
+            "label": "reads + writes"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "ua",
+              "a1"
+            ],
+            "rate": 1.2,
+            "kind": "req"
+          }
+        ]
+      }
+    },
+    {
+      "short": "Peak hour",
+      "chapter": "problem",
+      "title": "The evening peak doubles",
+      "body": [
+        "The evening peak doubles the numbers: 4,800 writes and 24,000 reads per second. The database's CPU pins at the top and the write queue grows.",
+        "Reads and writes compete for the same machine. The first fix is usually to separate them."
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "A single primary is one queue for every operation."
+      },
+      "changes": [
+        "~ Database overloaded",
+        "~ Writes 2,400 → 4,800 / s",
+        "~ Reads 12,000 → 24,000 / s"
+      ],
+      "metrics": {
+        "replicas": 0,
+        "lag": "—",
+        "writes": 4800,
+        "reads": 24000
+      },
+      "scene": {
+        "entities": {
+          "users": {
+            "type": "people",
+            "x": -15.71,
+            "y": -11.43,
+            "count": 50000,
+            "label": "chatters",
+            "color": "green"
+          },
+          "app": {
+            "type": "block",
+            "x": -10.36,
+            "y": -7.5,
+            "label": "Chat",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "db1": {
+            "type": "db",
+            "x": -5,
+            "y": 9.29,
+            "label": "messages A",
+            "color": "violet",
+            "tags": [
+              {
+                "text": "saturated",
+                "tone": "red"
+              }
+            ]
+          }
+        },
+        "links": {
+          "ua": {
+            "from": "users",
+            "to": "app",
+            "heads": "end",
+            "label": "messages"
+          },
+          "a1": {
+            "from": "app",
+            "to": "db1",
+            "heads": "both",
+            "label": "everything"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "ua",
+              "a1"
+            ],
+            "rate": 1.6,
+            "kind": "heavy"
+          }
+        ]
+      }
+    },
+    {
+      "short": "A replica",
+      "chapter": "solution",
+      "title": "Add a follower",
+      "body": [
+        "Add a replica. The primary keeps accepting writes and streams its change log to the copy, which applies the same changes in order.",
+        "Reads can now go to the replica, so the primary spends its time on writes. The copy trails by 80 ms, which is the replication lag."
+      ],
+      "callout": {
+        "kind": "tip",
+        "text": "A replica is a follower with a delay, not a second primary."
+      },
+      "changes": [
+        "+ Replica A",
+        "~ Lag — → 80 ms",
+        "~ Replicas 0 → 1"
+      ],
+      "metrics": {
+        "replicas": 1,
+        "lag": 80,
+        "writes": 4800,
+        "reads": 24000
+      },
+      "scene": {
+        "entities": {
+          "users": {
+            "type": "people",
+            "x": -15.71,
+            "y": -11.43,
+            "count": 50000,
+            "label": "chatters",
+            "color": "green"
+          },
+          "app": {
+            "type": "block",
+            "x": -10.36,
+            "y": -7.5,
+            "label": "Chat",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "db1": {
+            "type": "db",
+            "x": -5,
+            "y": 9.29,
+            "label": "messages A",
+            "color": "violet"
+          },
+          "rep1": {
+            "type": "db",
+            "x": 0.36,
+            "y": 14.64,
+            "label": "replica A",
+            "color": "teal"
+          }
+        },
+        "links": {
+          "ua": {
+            "from": "users",
+            "to": "app",
+            "heads": "end",
+            "label": "messages"
+          },
+          "a1": {
+            "from": "app",
+            "to": "db1",
+            "heads": "both",
+            "label": "writes"
+          },
+          "d1r": {
+            "from": "db1",
+            "to": "rep1",
+            "heads": "end",
+            "label": "stream",
+            "style": "dashed"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "a1"
+            ],
+            "rate": 1.1,
+            "kind": "write"
+          },
+          {
+            "route": [
+              "d1r"
+            ],
+            "rate": 0.9,
+            "kind": "write"
+          }
+        ]
+      }
+    },
+    {
+      "short": "Reads move",
+      "chapter": "technique",
+      "title": "Point reads at the replica",
+      "body": [
+        "Point read traffic at the replica. The primary stops doubling as a read server, and the replica earns its keep.",
+        "The trade is small but real: every read is at least as old as the lag. For a chat feed, 80 ms is invisible; for a bank balance, it is not."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "Replication trades freshness for read capacity."
+      },
+      "changes": [
+        "~ Replica serves reads"
+      ],
+      "metrics": {
+        "replicas": 1,
+        "lag": 80,
+        "writes": 4800,
+        "reads": 24000
+      },
+      "scene": {
+        "entities": {
+          "users": {
+            "type": "people",
+            "x": -15.71,
+            "y": -11.43,
+            "count": 50000,
+            "label": "chatters",
+            "color": "green"
+          },
+          "app": {
+            "type": "block",
+            "x": -10.36,
+            "y": -7.5,
+            "label": "Chat",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "db1": {
+            "type": "db",
+            "x": -5,
+            "y": 9.29,
+            "label": "messages A",
+            "color": "violet"
+          },
+          "rep1": {
+            "type": "db",
+            "x": 0.36,
+            "y": 14.64,
+            "label": "replica A",
+            "color": "teal",
+            "tags": [
+              {
+                "text": "serving reads",
+                "tone": "green"
+              }
+            ]
+          }
+        },
+        "links": {
+          "ua": {
+            "from": "users",
+            "to": "app",
+            "heads": "end",
+            "label": "messages"
+          },
+          "a1": {
+            "from": "app",
+            "to": "db1",
+            "heads": "both",
+            "label": "writes"
+          },
+          "d1r": {
+            "from": "db1",
+            "to": "rep1",
+            "heads": "end",
+            "label": "stream",
+            "style": "dashed"
+          },
+          "ar": {
+            "from": "app",
+            "to": "rep1",
+            "heads": "end",
+            "label": "reads"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "ar"
+            ],
+            "rate": 1.3,
+            "kind": "req"
+          },
+          {
+            "route": [
+              "a1"
+            ],
+            "rate": 0.7,
+            "kind": "write"
+          }
+        ]
+      }
+    },
+    {
+      "short": "Stale messages",
+      "chapter": "problem",
+      "title": "Her message is missing",
+      "body": [
+        "A user sends a message, refreshes, and does not see it. Her write landed on the primary, but her read went to a replica that is two seconds behind.",
+        "This is eventual consistency in the wild: the write exists, the copy has not heard yet, and the user thinks the app lost her message."
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "The user always reads her own write first."
+      },
+      "changes": [
+        "~ Replica falls behind",
+        "~ Lag 80 → 2,000 ms"
+      ],
+      "metrics": {
+        "replicas": 1,
+        "lag": 2000,
+        "writes": 4800,
+        "reads": 24000
+      },
+      "scene": {
+        "entities": {
+          "users": {
+            "type": "people",
+            "x": -15.71,
+            "y": -11.43,
+            "count": 50000,
+            "label": "chatters",
+            "color": "green"
+          },
+          "app": {
+            "type": "block",
+            "x": -10.36,
+            "y": -7.5,
+            "label": "Chat",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "db1": {
+            "type": "db",
+            "x": -5,
+            "y": 9.29,
+            "label": "messages A",
+            "color": "violet"
+          },
+          "rep1": {
+            "type": "db",
+            "x": 0.36,
+            "y": 14.64,
+            "label": "replica A",
+            "color": "red"
+          }
+        },
+        "links": {
+          "ua": {
+            "from": "users",
+            "to": "app",
+            "heads": "end",
+            "label": "messages"
+          },
+          "a1": {
+            "from": "app",
+            "to": "db1",
+            "heads": "both",
+            "label": "writes"
+          },
+          "d1r": {
+            "from": "db1",
+            "to": "rep1",
+            "heads": "end",
+            "label": "behind",
+            "style": "dashed"
+          },
+          "ar": {
+            "from": "app",
+            "to": "rep1",
+            "heads": "end",
+            "label": "reads"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "ar"
+            ],
+            "rate": 1.3,
+            "kind": "req"
+          },
+          {
+            "route": [
+              "d1r"
+            ],
+            "rate": 0.4,
+            "kind": "write"
+          }
+        ]
+      }
+    },
+    {
+      "short": "Read your writes",
+      "chapter": "solution",
+      "title": "Route the author to the primary",
+      "body": [
+        "Route a user's own reads to the primary for a short window after her write. Everyone else can keep reading the replica.",
+        "The message appears immediately for its author, and the rest of the feed stays fast. The replica still lags; the app simply stops asking it the wrong question."
+      ],
+      "callout": {
+        "kind": "tip",
+        "text": "Read-your-writes is a routing rule, not a database setting."
+      },
+      "changes": [
+        "+ Own-reads note"
+      ],
+      "metrics": {
+        "replicas": 1,
+        "lag": 2000,
+        "writes": 4800,
+        "reads": 24000
+      },
+      "scene": {
+        "entities": {
+          "users": {
+            "type": "people",
+            "x": -15.71,
+            "y": -11.43,
+            "count": 50000,
+            "label": "chatters",
+            "color": "green"
+          },
+          "app": {
+            "type": "block",
+            "x": -10.36,
+            "y": -7.5,
+            "label": "Chat",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "routeNote": {
+            "type": "term",
+            "x": -19.64,
+            "y": 1.79,
+            "label": "own reads → primary"
+          },
+          "db1": {
+            "type": "db",
+            "x": -5,
+            "y": 9.29,
+            "label": "messages A",
+            "color": "violet"
+          },
+          "rep1": {
+            "type": "db",
+            "x": 0.36,
+            "y": 14.64,
+            "label": "replica A",
+            "color": "red"
+          }
+        },
+        "links": {
+          "ua": {
+            "from": "users",
+            "to": "app",
+            "heads": "end",
+            "label": "messages"
+          },
+          "a1": {
+            "from": "app",
+            "to": "db1",
+            "heads": "both",
+            "label": "own reads"
+          },
+          "d1r": {
+            "from": "db1",
+            "to": "rep1",
+            "heads": "end",
+            "label": "behind",
+            "style": "dashed"
+          },
+          "ar": {
+            "from": "app",
+            "to": "rep1",
+            "heads": "end",
+            "label": "others"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "ar"
+            ],
+            "rate": 1.1,
+            "kind": "req"
+          },
+          {
+            "route": [
+              "a1"
+            ],
+            "rate": 0.5,
+            "kind": "write"
+          }
+        ]
+      }
+    },
+    {
+      "short": "Write ceiling",
+      "chapter": "problem",
+      "title": "Writes outgrow one primary",
+      "body": [
+        "Even with reads moved away, 4,800 writes per second exceed what one primary can apply. The write queue, not the read path, is now the ceiling.",
+        "The first reply is to split conversations across two primaries; a router hashes each write to the shard that owns it. That halves the queue, but both shards still compete for the same worker pool."
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "Replicas scale reads. They do nothing for writes."
+      },
+      "changes": [
+        "+ Shard router",
+        "+ Second primary",
+        "~ Lag 2,000 → 400 ms"
+      ],
+      "metrics": {
+        "replicas": 1,
+        "lag": 400,
+        "writes": 4800,
+        "reads": 24000
+      },
+      "scene": {
+        "entities": {
+          "users": {
+            "type": "people",
+            "x": -15.71,
+            "y": -11.43,
+            "count": 50000,
+            "label": "chatters",
+            "color": "green"
+          },
+          "app": {
+            "type": "block",
+            "x": -10.36,
+            "y": -7.5,
+            "label": "Chat",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "router": {
+            "type": "block",
+            "x": -5.36,
+            "y": -2.5,
+            "label": "Shard router",
+            "glyph": "route",
+            "color": "amber"
+          },
+          "db1": {
+            "type": "db",
+            "x": -5,
+            "y": 9.29,
+            "label": "messages A",
+            "color": "violet"
+          },
+          "db2": {
+            "type": "db",
+            "x": 7.14,
+            "y": -2.86,
+            "label": "messages B",
+            "color": "violet"
+          },
+          "rep1": {
+            "type": "db",
+            "x": 0.36,
+            "y": 14.64,
+            "label": "replica A",
+            "color": "red"
+          },
+          "routeNote": {
+            "type": "term",
+            "x": -19.64,
+            "y": 1.79,
+            "label": "own reads → primary"
+          }
+        },
+        "links": {
+          "ua": {
+            "from": "users",
+            "to": "app",
+            "heads": "end",
+            "label": "messages"
+          },
+          "ar2": {
+            "from": "app",
+            "to": "router",
+            "heads": "end",
+            "label": "writes"
+          },
+          "r1": {
+            "from": "router",
+            "to": "db1",
+            "heads": "end",
+            "label": "hash A"
+          },
+          "r2": {
+            "from": "router",
+            "to": "db2",
+            "heads": "end",
+            "label": "hash B"
+          },
+          "d1r": {
+            "from": "db1",
+            "to": "rep1",
+            "heads": "end",
+            "label": "stream",
+            "style": "dashed"
+          },
+          "ar": {
+            "from": "app",
+            "to": "rep1",
+            "heads": "end",
+            "label": "reads"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "ar2",
+              "r1"
+            ],
+            "rate": 0.6,
+            "kind": "write"
+          },
+          {
+            "route": [
+              "ar2",
+              "r2"
+            ],
+            "rate": 0.6,
+            "kind": "write"
+          },
+          {
+            "route": [
+              "ar"
+            ],
+            "rate": 1.1,
+            "kind": "req"
+          }
+        ]
+      }
+    },
+    {
+      "short": "Shard by chat",
+      "chapter": "solution",
+      "title": "Give each shard its own queue",
+      "body": [
+        "Give each shard its own replica and its own queue. A burst on one conversation now drains behind its own worker instead of blocking the other shard.",
+        "Writes already spread across the two primaries; Replica B now follows messages B. Lag falls to 120 ms, and the write ceiling doubles."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "Sharding scales writes by giving each shard its own queue."
+      },
+      "changes": [
+        "+ Replica B",
+        "~ Replicas 1 → 2",
+        "~ Lag 400 → 120 ms"
+      ],
+      "metrics": {
+        "replicas": 2,
+        "lag": 120,
+        "writes": 4800,
+        "reads": 24000
+      },
+      "scene": {
+        "entities": {
+          "users": {
+            "type": "people",
+            "x": -15.71,
+            "y": -11.43,
+            "count": 50000,
+            "label": "chatters",
+            "color": "green"
+          },
+          "app": {
+            "type": "block",
+            "x": -10.36,
+            "y": -7.5,
+            "label": "Chat",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "router": {
+            "type": "block",
+            "x": -5.36,
+            "y": -2.5,
+            "label": "Shard router",
+            "glyph": "route",
+            "color": "amber"
+          },
+          "db1": {
+            "type": "db",
+            "x": -5,
+            "y": 9.29,
+            "label": "messages A",
+            "color": "violet"
+          },
+          "db2": {
+            "type": "db",
+            "x": 7.14,
+            "y": -2.86,
+            "label": "messages B",
+            "color": "violet"
+          },
+          "rep1": {
+            "type": "db",
+            "x": 0.36,
+            "y": 14.64,
+            "label": "replica A",
+            "color": "teal"
+          },
+          "rep2": {
+            "type": "db",
+            "x": 12.5,
+            "y": 2.5,
+            "label": "replica B",
+            "color": "teal"
+          },
+          "routeNote": {
+            "type": "term",
+            "x": -19.64,
+            "y": 1.79,
+            "label": "own reads → primary"
+          }
+        },
+        "links": {
+          "ua": {
+            "from": "users",
+            "to": "app",
+            "heads": "end",
+            "label": "messages"
+          },
+          "ar2": {
+            "from": "app",
+            "to": "router",
+            "heads": "end",
+            "label": "writes"
+          },
+          "r1": {
+            "from": "router",
+            "to": "db1",
+            "heads": "end",
+            "label": "hash A"
+          },
+          "r2": {
+            "from": "router",
+            "to": "db2",
+            "heads": "end",
+            "label": "hash B"
+          },
+          "d1r": {
+            "from": "db1",
+            "to": "rep1",
+            "heads": "end",
+            "label": "stream",
+            "style": "dashed"
+          },
+          "d2r": {
+            "from": "db2",
+            "to": "rep2",
+            "heads": "end",
+            "label": "stream",
+            "style": "dashed"
+          },
+          "ar": {
+            "from": "app",
+            "to": "rep1",
+            "heads": "end",
+            "label": "reads"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "ar2",
+              "r1"
+            ],
+            "rate": 0.6,
+            "kind": "write"
+          },
+          {
+            "route": [
+              "ar2",
+              "r2"
+            ],
+            "rate": 0.6,
+            "kind": "write"
+          },
+          {
+            "route": [
+              "ar"
+            ],
+            "rate": 1.1,
+            "kind": "req"
+          }
+        ]
+      }
+    },
+    {
+      "short": "Cross-shard",
+      "chapter": "tradeoff",
+      "title": "Queries that need both",
+      "body": [
+        "A query that needs messages from both shards must ask both and merge the answers. That fan-out is slower and can fail on one side.",
+        "Choose a shard key that keeps common queries on one shard. The key is the design decision; the database just enforces it."
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "A shard key that splits every page is a performance bug."
+      },
+      "changes": [
+        "+ Cross-shard card"
+      ],
+      "metrics": {
+        "replicas": 2,
+        "lag": 120,
+        "writes": 4800,
+        "reads": 24000
+      },
+      "scene": {
+        "entities": {
+          "users": {
+            "type": "people",
+            "x": -15.71,
+            "y": -11.43,
+            "count": 50000,
+            "label": "chatters",
+            "color": "green"
+          },
+          "app": {
+            "type": "block",
+            "x": -10.36,
+            "y": -7.5,
+            "label": "Chat",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "router": {
+            "type": "block",
+            "x": -5.36,
+            "y": -2.5,
+            "label": "Shard router",
+            "glyph": "route",
+            "color": "amber"
+          },
+          "db1": {
+            "type": "db",
+            "x": -5,
+            "y": 9.29,
+            "label": "messages A",
+            "color": "violet"
+          },
+          "db2": {
+            "type": "db",
+            "x": 7.14,
+            "y": -2.86,
+            "label": "messages B",
+            "color": "violet"
+          },
+          "rep1": {
+            "type": "db",
+            "x": 0.36,
+            "y": 14.64,
+            "label": "replica A",
+            "color": "teal"
+          },
+          "rep2": {
+            "type": "db",
+            "x": 12.5,
+            "y": 2.5,
+            "label": "replica B",
+            "color": "teal"
+          },
+          "cost": {
+            "type": "card",
+            "x": 25,
+            "y": -0.71,
+            "title": "Cross-shard cost",
+            "lines": [
+              "ask every shard",
+              "merge the answers",
+              "one slow shard slows all"
+            ],
+            "glyph": "scale",
+            "color": "paper",
+            "dock": "br"
+          },
+          "routeNote": {
+            "type": "term",
+            "x": -19.64,
+            "y": 1.79,
+            "label": "own reads → primary"
+          }
+        },
+        "links": {
+          "ua": {
+            "from": "users",
+            "to": "app",
+            "heads": "end",
+            "label": "messages"
+          },
+          "ar2": {
+            "from": "app",
+            "to": "router",
+            "heads": "end",
+            "label": "writes"
+          },
+          "r1": {
+            "from": "router",
+            "to": "db1",
+            "heads": "end",
+            "label": "hash A"
+          },
+          "r2": {
+            "from": "router",
+            "to": "db2",
+            "heads": "end",
+            "label": "hash B"
+          },
+          "d1r": {
+            "from": "db1",
+            "to": "rep1",
+            "heads": "end",
+            "label": "stream",
+            "style": "dashed"
+          },
+          "d2r": {
+            "from": "db2",
+            "to": "rep2",
+            "heads": "end",
+            "label": "stream",
+            "style": "dashed"
+          },
+          "ar": {
+            "from": "app",
+            "to": "rep1",
+            "heads": "end",
+            "label": "reads"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "ar2",
+              "r1"
+            ],
+            "rate": 0.6,
+            "kind": "write"
+          },
+          {
+            "route": [
+              "ar2",
+              "r2"
+            ],
+            "rate": 0.6,
+            "kind": "write"
+          },
+          {
+            "route": [
+              "ar"
+            ],
+            "rate": 1.1,
+            "kind": "req"
+          }
+        ]
+      }
+    },
+    {
+      "short": "Recap",
+      "chapter": "recap",
+      "title": "Recap",
+      "body": [
+        "Replication copies data to add read capacity; it accepts lag, so route reads that cannot be stale to the primary.",
+        "Sharding splits data to add write capacity; it accepts cross-shard queries, so choose the key by how you read. Together they turn one database into a fleet."
+      ],
+      "callout": {
+        "kind": "next",
+        "text": "Coming up: queues and retries — how to do work that cannot finish in the request."
+      },
+      "metrics": {
+        "replicas": 2,
+        "lag": 120,
+        "writes": 4800,
+        "reads": 24000
+      },
+      "scene": {
+        "entities": {
+          "users": {
+            "type": "people",
+            "x": -15.71,
+            "y": -11.43,
+            "count": 50000,
+            "label": "chatters",
+            "color": "green"
+          },
+          "app": {
+            "type": "block",
+            "x": -10.36,
+            "y": -7.5,
+            "label": "Chat",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "router": {
+            "type": "block",
+            "x": -5.36,
+            "y": -2.5,
+            "label": "Shard router",
+            "glyph": "route",
+            "color": "amber"
+          },
+          "db1": {
+            "type": "db",
+            "x": -5,
+            "y": 9.29,
+            "label": "messages A",
+            "color": "violet"
+          },
+          "db2": {
+            "type": "db",
+            "x": 7.14,
+            "y": -2.86,
+            "label": "messages B",
+            "color": "violet"
+          },
+          "rep1": {
+            "type": "db",
+            "x": 0.36,
+            "y": 14.64,
+            "label": "replica A",
+            "color": "teal"
+          },
+          "rep2": {
+            "type": "db",
+            "x": 12.5,
+            "y": 2.5,
+            "label": "replica B",
+            "color": "teal"
+          },
+          "cost": {
+            "type": "card",
+            "x": 25,
+            "y": -0.71,
+            "title": "Cross-shard cost",
+            "lines": [
+              "ask every shard",
+              "merge the answers",
+              "one slow shard slows all"
+            ],
+            "glyph": "scale",
+            "color": "paper",
+            "dock": "br"
+          },
+          "routeNote": {
+            "type": "term",
+            "x": -19.64,
+            "y": 1.79,
+            "label": "own reads → primary"
+          }
+        },
+        "links": {
+          "ua": {
+            "from": "users",
+            "to": "app",
+            "heads": "end",
+            "label": "messages"
+          },
+          "ar2": {
+            "from": "app",
+            "to": "router",
+            "heads": "end",
+            "label": "writes"
+          },
+          "r1": {
+            "from": "router",
+            "to": "db1",
+            "heads": "end",
+            "label": "hash A"
+          },
+          "r2": {
+            "from": "router",
+            "to": "db2",
+            "heads": "end",
+            "label": "hash B"
+          },
+          "d1r": {
+            "from": "db1",
+            "to": "rep1",
+            "heads": "end",
+            "label": "stream",
+            "style": "dashed"
+          },
+          "d2r": {
+            "from": "db2",
+            "to": "rep2",
+            "heads": "end",
+            "label": "stream",
+            "style": "dashed"
+          },
+          "ar": {
+            "from": "app",
+            "to": "rep1",
+            "heads": "end",
+            "label": "reads"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "ar2",
+              "r1"
+            ],
+            "rate": 0.6,
+            "kind": "write"
+          },
+          {
+            "route": [
+              "ar2",
+              "r2"
+            ],
+            "rate": 0.6,
+            "kind": "write"
+          },
+          {
+            "route": [
+              "ar"
+            ],
+            "rate": 1.1,
+            "kind": "req"
+          }
+        ]
+      }
+    }
+  ]
+}

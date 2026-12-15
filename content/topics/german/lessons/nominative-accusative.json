@@ -1,0 +1,1095 @@
+{
+  "id": "nominative-accusative",
+  "title": "Nominative & Accusative",
+  "summary": "Tell the doer from the affected noun, and spot the one masculine article that actually changes.",
+  "minutes": 11,
+  "level": "beginner",
+  "metrics": [
+    {
+      "key": "cases",
+      "label": "Cases",
+      "fmt": "count"
+    },
+    {
+      "key": "marker",
+      "label": "Visible marker",
+      "fmt": "text"
+    },
+    {
+      "key": "accuracy",
+      "label": "Accuracy",
+      "fmt": "pct"
+    }
+  ],
+  "goals": [
+    {
+      "text": "Name the two roles: doer and affected",
+      "step": 0
+    },
+    {
+      "text": "See that only the masculine changes",
+      "step": 2
+    },
+    {
+      "text": "Build a nominative + accusative sentence",
+      "step": 4
+    },
+    {
+      "text": "Read a sentence where the object comes first",
+      "step": 6
+    },
+    {
+      "text": "Use the who/whom test",
+      "step": 7
+    }
+  ],
+  "steps": [
+    {
+      "short": "Two roles",
+      "chapter": "setup",
+      "title": "Doer and affected",
+      "body": [
+        "German articles change shape according to the noun's job in the sentence. The <span class=\"term\">nominative</span> marks the doer; the <span class=\"term\">accusative</span> marks the person or thing affected.",
+        "English mostly hides this; German shows it in the article. Two cases, two roles, one sentence."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "Ask who does it and who receives it; those two roles are the two cases."
+      },
+      "changes": [
+        "+ Nominative zone",
+        "+ Accusative zone"
+      ],
+      "metrics": {
+        "cases": 1,
+        "marker": "nominative",
+        "accuracy": 20
+      },
+      "scene": {
+        "entities": {
+          "nomZone": {
+            "type": "zone",
+            "x": -9.29,
+            "y": 9.29,
+            "w": 300,
+            "h": 160,
+            "label": "nominative — the doer",
+            "color": "green"
+          },
+          "akkZone": {
+            "type": "zone",
+            "x": 4.29,
+            "y": -4.29,
+            "w": 300,
+            "h": 160,
+            "label": "accusative — the affected",
+            "color": "amber"
+          }
+        },
+        "links": {},
+        "flows": []
+      }
+    },
+    {
+      "short": "Nominative",
+      "chapter": "technique",
+      "title": "Articles for the doer",
+      "body": [
+        "In the nominative, the definite articles are <b>der</b>, <b>die</b> and <b>das</b>; the indefinite articles are <b>ein</b>, <b>eine</b> and <b>ein</b>.",
+        "The subject of a sentence takes the nominative. <b>Der Mann</b> comes, <b>die Frau</b> comes, <b>das Kind</b> comes. All three are doers here."
+      ],
+      "callout": {
+        "kind": "tip",
+        "text": "The nominative is the dictionary form; it is what you memorize."
+      },
+      "changes": [
+        "+ Article card",
+        "+ Subject pill"
+      ],
+      "metrics": {
+        "cases": 2,
+        "marker": "der/die/das",
+        "accuracy": 35
+      },
+      "scene": {
+        "entities": {
+          "nomZone": {
+            "type": "zone",
+            "x": -9.29,
+            "y": 9.29,
+            "w": 300,
+            "h": 160,
+            "label": "nominative — the doer",
+            "color": "green"
+          },
+          "akkZone": {
+            "type": "zone",
+            "x": 4.29,
+            "y": -4.29,
+            "w": 300,
+            "h": 160,
+            "label": "accusative — the affected",
+            "color": "amber"
+          },
+          "articles": {
+            "type": "card",
+            "x": 3.93,
+            "y": 18.21,
+            "title": "Nominative articles",
+            "glyph": "book",
+            "color": "green",
+            "lines": [
+              "der Mann",
+              "die Frau",
+              "das Kind",
+              "ein / eine / ein"
+            ]
+          },
+          "subject": {
+            "type": "term",
+            "x": -9.29,
+            "y": 9.29,
+            "label": "der Mann"
+          }
+        },
+        "links": {
+          "sa": {
+            "from": "subject",
+            "to": "articles",
+            "heads": "none",
+            "label": "subject",
+            "style": "dashed"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Only masculine",
+      "chapter": "problem",
+      "title": "The masculine moves",
+      "body": [
+        "Here is the surprise: only the masculine article changes. <b>der</b> becomes <b>den</b>, and <b>ein</b> becomes <b>einen</b>.",
+        "Feminine <b>die/eine</b> and neuter <b>das/ein</b> stay exactly the same in the accusative. So the masculine is the only visible trouble. That is good news."
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "Watch der and ein in the masculine; die and das will not warn you."
+      },
+      "changes": [
+        "~ Article card highlights der → den",
+        "+ Object pill"
+      ],
+      "metrics": {
+        "cases": 2,
+        "marker": "der → den",
+        "accuracy": 30
+      },
+      "scene": {
+        "entities": {
+          "nomZone": {
+            "type": "zone",
+            "x": -9.29,
+            "y": 9.29,
+            "w": 300,
+            "h": 160,
+            "label": "nominative — the doer",
+            "color": "green"
+          },
+          "akkZone": {
+            "type": "zone",
+            "x": 4.29,
+            "y": -4.29,
+            "w": 300,
+            "h": 160,
+            "label": "accusative — the affected",
+            "color": "amber"
+          },
+          "articles": {
+            "type": "card",
+            "x": 3.93,
+            "y": 18.21,
+            "title": "der → den",
+            "glyph": "bolt",
+            "color": "amber",
+            "lines": [
+              "der Mann → den Mann",
+              "ein Mann → einen Mann",
+              "die / das do not change"
+            ]
+          },
+          "subject": {
+            "type": "term",
+            "x": -9.29,
+            "y": 9.29,
+            "label": "der Mann"
+          },
+          "object": {
+            "type": "term",
+            "x": 4.29,
+            "y": -4.29,
+            "label": "den Apfel"
+          }
+        },
+        "links": {
+          "sa": {
+            "from": "subject",
+            "to": "articles",
+            "heads": "none",
+            "label": "subject",
+            "style": "dashed"
+          },
+          "oa": {
+            "from": "object",
+            "to": "articles",
+            "heads": "none",
+            "label": "object",
+            "style": "dashed"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Accusative table",
+      "chapter": "solution",
+      "title": "The accusative table",
+      "body": [
+        "The accusative table is short: <b>den</b>, <b>die</b>, <b>das</b> for the definite article, and <b>einen</b>, <b>eine</b>, <b>ein</b> for the indefinite. Only the masculine row moves.",
+        "Everything else is a copy of the nominative. Learn one row, not a whole table. That is the whole case."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "The accusative is the nominative with one masculine change."
+      },
+      "changes": [
+        "~ Article card becomes the accusative table"
+      ],
+      "metrics": {
+        "cases": 2,
+        "marker": "den/die/das",
+        "accuracy": 55
+      },
+      "scene": {
+        "entities": {
+          "nomZone": {
+            "type": "zone",
+            "x": -9.29,
+            "y": 9.29,
+            "w": 300,
+            "h": 160,
+            "label": "nominative — the doer",
+            "color": "green"
+          },
+          "akkZone": {
+            "type": "zone",
+            "x": 4.29,
+            "y": -4.29,
+            "w": 300,
+            "h": 160,
+            "label": "accusative — the affected",
+            "color": "amber"
+          },
+          "articles": {
+            "type": "card",
+            "x": 3.93,
+            "y": 18.21,
+            "title": "Accusative articles",
+            "glyph": "book",
+            "color": "amber",
+            "lines": [
+              "den Mann",
+              "die Frau",
+              "das Kind",
+              "einen / eine / ein"
+            ]
+          },
+          "subject": {
+            "type": "term",
+            "x": -9.29,
+            "y": 9.29,
+            "label": "der Mann"
+          },
+          "object": {
+            "type": "term",
+            "x": 4.29,
+            "y": -4.29,
+            "label": "den Apfel"
+          }
+        },
+        "links": {
+          "sa": {
+            "from": "subject",
+            "to": "articles",
+            "heads": "none",
+            "label": "subject",
+            "style": "dashed"
+          },
+          "oa": {
+            "from": "object",
+            "to": "articles",
+            "heads": "none",
+            "label": "object",
+            "style": "dashed"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Whole sentence",
+      "chapter": "technique",
+      "title": "Man buys apple",
+      "body": [
+        "Now use it: <b>Der Mann kauft den Apfel</b>. <b>Der Mann</b> is the subject, so it takes the nominative <b>der</b>. <b>den Apfel</b> is the object, so the apple takes <b>den</b>.",
+        "The verb <b>kauft</b> sits between them in slot two. One buys, one is bought."
+      ],
+      "callout": {
+        "kind": "tip",
+        "text": "Say the whole sentence: the articles tell you who does what."
+      },
+      "changes": [
+        "+ Verb pill",
+        "+ Sentence links"
+      ],
+      "metrics": {
+        "cases": 2,
+        "marker": "den Apfel",
+        "accuracy": 70
+      },
+      "scene": {
+        "entities": {
+          "nomZone": {
+            "type": "zone",
+            "x": -9.29,
+            "y": 9.29,
+            "w": 300,
+            "h": 160,
+            "label": "nominative — the doer",
+            "color": "green"
+          },
+          "akkZone": {
+            "type": "zone",
+            "x": 4.29,
+            "y": -4.29,
+            "w": 300,
+            "h": 160,
+            "label": "accusative — the affected",
+            "color": "amber"
+          },
+          "articles": {
+            "type": "card",
+            "x": 3.93,
+            "y": 18.21,
+            "title": "Accusative articles",
+            "glyph": "book",
+            "color": "amber",
+            "lines": [
+              "den Mann",
+              "die Frau",
+              "das Kind",
+              "einen / eine / ein"
+            ]
+          },
+          "subject": {
+            "type": "term",
+            "x": -9.29,
+            "y": 9.29,
+            "label": "der Mann"
+          },
+          "object": {
+            "type": "term",
+            "x": 4.29,
+            "y": -4.29,
+            "label": "den Apfel"
+          },
+          "verb": {
+            "type": "term",
+            "x": -2.5,
+            "y": 2.5,
+            "label": "kauft"
+          }
+        },
+        "links": {
+          "sa": {
+            "from": "subject",
+            "to": "articles",
+            "heads": "none",
+            "label": "subject",
+            "style": "dashed"
+          },
+          "oa": {
+            "from": "object",
+            "to": "articles",
+            "heads": "none",
+            "label": "object",
+            "style": "dashed"
+          },
+          "sv": {
+            "from": "subject",
+            "to": "verb",
+            "heads": "end",
+            "label": "1"
+          },
+          "vo": {
+            "from": "verb",
+            "to": "object",
+            "heads": "end",
+            "label": "2"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "No change",
+      "chapter": "technique",
+      "title": "Die and das stay put",
+      "body": [
+        "Feminine and neuter nouns do not move: <b>Die Frau kauft die Milch</b>, <b>Das Kind kauft das Brot</b>. The subject and the object wear the same article.",
+        "Only context and word order tell you the role — and one quick question: who is buying?"
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "When the article does not change, the verb's meaning tells you the roles."
+      },
+      "changes": [
+        "~ Subject becomes Die Frau",
+        "~ Object becomes die Milch"
+      ],
+      "metrics": {
+        "cases": 2,
+        "marker": "no change",
+        "accuracy": 80
+      },
+      "scene": {
+        "entities": {
+          "nomZone": {
+            "type": "zone",
+            "x": -9.29,
+            "y": 9.29,
+            "w": 300,
+            "h": 160,
+            "label": "nominative — the doer",
+            "color": "green"
+          },
+          "akkZone": {
+            "type": "zone",
+            "x": 4.29,
+            "y": -4.29,
+            "w": 300,
+            "h": 160,
+            "label": "accusative — the affected",
+            "color": "amber"
+          },
+          "articles": {
+            "type": "card",
+            "x": 3.93,
+            "y": 18.21,
+            "title": "Accusative articles",
+            "glyph": "book",
+            "color": "amber",
+            "lines": [
+              "den Mann",
+              "die Frau",
+              "das Kind",
+              "einen / eine / ein"
+            ]
+          },
+          "subject": {
+            "type": "term",
+            "x": -9.29,
+            "y": 9.29,
+            "label": "Die Frau"
+          },
+          "object": {
+            "type": "term",
+            "x": 4.29,
+            "y": -4.29,
+            "label": "die Milch"
+          },
+          "verb": {
+            "type": "term",
+            "x": -2.5,
+            "y": 2.5,
+            "label": "kauft"
+          }
+        },
+        "links": {
+          "sa": {
+            "from": "subject",
+            "to": "articles",
+            "heads": "none",
+            "label": "subject",
+            "style": "dashed"
+          },
+          "oa": {
+            "from": "object",
+            "to": "articles",
+            "heads": "none",
+            "label": "object",
+            "style": "dashed"
+          },
+          "sv": {
+            "from": "subject",
+            "to": "verb",
+            "heads": "end",
+            "label": "1"
+          },
+          "vo": {
+            "from": "verb",
+            "to": "object",
+            "heads": "end",
+            "label": "2"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Object first",
+      "chapter": "problem",
+      "title": "The object can lead",
+      "body": [
+        "Case outranks position: <b>Den Mann sieht die Frau</b> means <em>the woman sees the man</em>. <b>Den Mann</b> is first, but it is the object.",
+        "<b>die Frau</b> is the subject even though it comes last. The case marking, not the word order, tells you who is who."
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "Do not assume the first noun is the subject; check the article."
+      },
+      "changes": [
+        "+ Object-first quote"
+      ],
+      "metrics": {
+        "cases": 2,
+        "marker": "case > position",
+        "accuracy": 65
+      },
+      "scene": {
+        "entities": {
+          "nomZone": {
+            "type": "zone",
+            "x": -9.29,
+            "y": 9.29,
+            "w": 300,
+            "h": 160,
+            "label": "nominative — the doer",
+            "color": "green"
+          },
+          "akkZone": {
+            "type": "zone",
+            "x": 4.29,
+            "y": -4.29,
+            "w": 300,
+            "h": 160,
+            "label": "accusative — the affected",
+            "color": "amber"
+          },
+          "articles": {
+            "type": "card",
+            "x": 3.93,
+            "y": 18.21,
+            "title": "Accusative articles",
+            "glyph": "book",
+            "color": "amber",
+            "lines": [
+              "den Mann",
+              "die Frau",
+              "das Kind",
+              "einen / eine / ein"
+            ]
+          },
+          "subject": {
+            "type": "term",
+            "x": -9.29,
+            "y": 9.29,
+            "label": "Die Frau"
+          },
+          "object": {
+            "type": "term",
+            "x": 4.29,
+            "y": -4.29,
+            "label": "die Milch"
+          },
+          "verb": {
+            "type": "term",
+            "x": -2.5,
+            "y": 2.5,
+            "label": "kauft"
+          },
+          "trick": {
+            "type": "quote",
+            "x": -5.71,
+            "y": -14.29,
+            "lines": [
+              "Den Mann sieht die Frau.",
+              "= The woman sees the man."
+            ],
+            "sub": "object first",
+            "color": "rose"
+          }
+        },
+        "links": {
+          "sa": {
+            "from": "subject",
+            "to": "articles",
+            "heads": "none",
+            "label": "subject",
+            "style": "dashed"
+          },
+          "oa": {
+            "from": "object",
+            "to": "articles",
+            "heads": "none",
+            "label": "object",
+            "style": "dashed"
+          },
+          "sv": {
+            "from": "subject",
+            "to": "verb",
+            "heads": "end",
+            "label": "1"
+          },
+          "vo": {
+            "from": "verb",
+            "to": "object",
+            "heads": "end",
+            "label": "2"
+          },
+          "t": {
+            "from": "trick",
+            "to": "akkZone",
+            "heads": "none",
+            "label": "object first",
+            "style": "dashed"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Who or whom",
+      "chapter": "insight",
+      "title": "The who/whom test",
+      "body": [
+        "Use the who/whom test. Ask <b>who</b> is doing the verb: that noun is nominative. Ask <b>whom</b> or <b>what</b> is affected: that noun is accusative.",
+        "<b>Die Frau kauft den Apfel</b> — who buys? the woman; what does she buy? the apple. Two questions, two cases."
+      ],
+      "callout": {
+        "kind": "tip",
+        "text": "Who does it → nominative; who receives it → accusative."
+      },
+      "changes": [
+        "+ Who/whom card",
+        "~ Object becomes den Apfel"
+      ],
+      "metrics": {
+        "cases": 2,
+        "marker": "who? / whom?",
+        "accuracy": 85
+      },
+      "scene": {
+        "entities": {
+          "nomZone": {
+            "type": "zone",
+            "x": -9.29,
+            "y": 9.29,
+            "w": 300,
+            "h": 160,
+            "label": "nominative — the doer",
+            "color": "green"
+          },
+          "akkZone": {
+            "type": "zone",
+            "x": 4.29,
+            "y": -4.29,
+            "w": 300,
+            "h": 160,
+            "label": "accusative — the affected",
+            "color": "amber"
+          },
+          "articles": {
+            "type": "card",
+            "x": 3.93,
+            "y": 18.21,
+            "title": "Accusative articles",
+            "glyph": "book",
+            "color": "amber",
+            "lines": [
+              "den Mann",
+              "die Frau",
+              "das Kind",
+              "einen / eine / ein"
+            ]
+          },
+          "subject": {
+            "type": "term",
+            "x": -9.29,
+            "y": 9.29,
+            "label": "Die Frau"
+          },
+          "object": {
+            "type": "term",
+            "x": 4.29,
+            "y": -4.29,
+            "label": "den Apfel"
+          },
+          "verb": {
+            "type": "term",
+            "x": -2.5,
+            "y": 2.5,
+            "label": "kauft"
+          },
+          "trick": {
+            "type": "quote",
+            "x": -5.71,
+            "y": -14.29,
+            "lines": [
+              "Den Mann sieht die Frau.",
+              "= The woman sees the man."
+            ],
+            "sub": "object first",
+            "color": "rose"
+          },
+          "test": {
+            "type": "card",
+            "x": -17.14,
+            "y": -2.86,
+            "title": "Who / whom test",
+            "glyph": "search",
+            "color": "green",
+            "lines": [
+              "Who does it? → nominative",
+              "Who is affected? → accusative",
+              "Ask the verb first"
+            ]
+          }
+        },
+        "links": {
+          "sa": {
+            "from": "subject",
+            "to": "articles",
+            "heads": "none",
+            "label": "subject",
+            "style": "dashed"
+          },
+          "oa": {
+            "from": "object",
+            "to": "articles",
+            "heads": "none",
+            "label": "object",
+            "style": "dashed"
+          },
+          "sv": {
+            "from": "subject",
+            "to": "verb",
+            "heads": "end",
+            "label": "1"
+          },
+          "vo": {
+            "from": "verb",
+            "to": "object",
+            "heads": "end",
+            "label": "2"
+          },
+          "t": {
+            "from": "trick",
+            "to": "akkZone",
+            "heads": "none",
+            "label": "object first",
+            "style": "dashed"
+          },
+          "q": {
+            "from": "test",
+            "to": "verb",
+            "heads": "none",
+            "label": "ask",
+            "style": "dashed"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "One signal",
+      "chapter": "insight",
+      "title": "Only den and einen",
+      "body": [
+        "The whole lesson in one line: in the accusative, only masculine singular <b>der</b> becomes <b>den</b>, and <b>ein</b> becomes <b>einen</b>.",
+        "Spot those two forms and you have spotted the object. Feminine, neuter and plural keep their nominative shape. That is the visible signal."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "Den and einen are your object markers; nothing else changes in this case."
+      },
+      "changes": [
+        "~ Article card becomes the one-line summary",
+        "~ Object pill becomes den / einen"
+      ],
+      "metrics": {
+        "cases": 2,
+        "marker": "den / einen",
+        "accuracy": 95
+      },
+      "scene": {
+        "entities": {
+          "nomZone": {
+            "type": "zone",
+            "x": -9.29,
+            "y": 9.29,
+            "w": 300,
+            "h": 160,
+            "label": "nominative — the doer",
+            "color": "green"
+          },
+          "akkZone": {
+            "type": "zone",
+            "x": 4.29,
+            "y": -4.29,
+            "w": 300,
+            "h": 160,
+            "label": "accusative — the affected",
+            "color": "amber"
+          },
+          "articles": {
+            "type": "card",
+            "x": 3.93,
+            "y": 18.21,
+            "title": "Only one change",
+            "glyph": "check",
+            "color": "green",
+            "lines": [
+              "der → den",
+              "ein → einen",
+              "die / das stay the same"
+            ]
+          },
+          "subject": {
+            "type": "term",
+            "x": -9.29,
+            "y": 9.29,
+            "label": "Die Frau"
+          },
+          "object": {
+            "type": "term",
+            "x": 4.29,
+            "y": -4.29,
+            "label": "den / einen"
+          },
+          "verb": {
+            "type": "term",
+            "x": -2.5,
+            "y": 2.5,
+            "label": "kauft"
+          },
+          "trick": {
+            "type": "quote",
+            "x": -5.71,
+            "y": -14.29,
+            "lines": [
+              "Den Mann sieht die Frau.",
+              "= The woman sees the man."
+            ],
+            "sub": "object first",
+            "color": "rose"
+          },
+          "test": {
+            "type": "card",
+            "x": -17.14,
+            "y": -2.86,
+            "title": "Who / whom test",
+            "glyph": "search",
+            "color": "green",
+            "lines": [
+              "Who does it? → nominative",
+              "Who is affected? → accusative",
+              "Ask the verb first"
+            ]
+          }
+        },
+        "links": {
+          "sa": {
+            "from": "subject",
+            "to": "articles",
+            "heads": "none",
+            "label": "subject",
+            "style": "dashed"
+          },
+          "oa": {
+            "from": "object",
+            "to": "articles",
+            "heads": "none",
+            "label": "object",
+            "style": "dashed"
+          },
+          "sv": {
+            "from": "subject",
+            "to": "verb",
+            "heads": "end",
+            "label": "1"
+          },
+          "vo": {
+            "from": "verb",
+            "to": "object",
+            "heads": "end",
+            "label": "2"
+          },
+          "t": {
+            "from": "trick",
+            "to": "akkZone",
+            "heads": "none",
+            "label": "object first",
+            "style": "dashed"
+          },
+          "q": {
+            "from": "test",
+            "to": "verb",
+            "heads": "none",
+            "label": "ask",
+            "style": "dashed"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Recap",
+      "chapter": "recap",
+      "title": "Recap: who does what",
+      "body": [
+        "German marks the doer with the nominative and the affected noun with the accusative. Only masculine singular articles change: <b>der → den</b>, <b>ein → einen</b>.",
+        "Everything else keeps its shape. Read the article before you assume who is doing what. Then the sentence will make sense."
+      ],
+      "callout": {
+        "kind": "next",
+        "text": "Coming up: practice the greetings, articles, word order and cases you have met."
+      },
+      "metrics": {
+        "cases": 2,
+        "marker": "den / einen",
+        "accuracy": 100
+      },
+      "scene": {
+        "entities": {
+          "nomZone": {
+            "type": "zone",
+            "x": -9.29,
+            "y": 9.29,
+            "w": 300,
+            "h": 160,
+            "label": "nominative — the doer",
+            "color": "green"
+          },
+          "akkZone": {
+            "type": "zone",
+            "x": 4.29,
+            "y": -4.29,
+            "w": 300,
+            "h": 160,
+            "label": "accusative — the affected",
+            "color": "amber"
+          },
+          "articles": {
+            "type": "card",
+            "x": 3.93,
+            "y": 18.21,
+            "title": "Only one change",
+            "glyph": "check",
+            "color": "green",
+            "lines": [
+              "der → den",
+              "ein → einen",
+              "die / das stay the same"
+            ]
+          },
+          "subject": {
+            "type": "term",
+            "x": -9.29,
+            "y": 9.29,
+            "label": "Die Frau"
+          },
+          "object": {
+            "type": "term",
+            "x": 4.29,
+            "y": -4.29,
+            "label": "den / einen"
+          },
+          "verb": {
+            "type": "term",
+            "x": -2.5,
+            "y": 2.5,
+            "label": "kauft"
+          },
+          "trick": {
+            "type": "quote",
+            "x": -5.71,
+            "y": -14.29,
+            "lines": [
+              "Den Mann sieht die Frau.",
+              "= The woman sees the man."
+            ],
+            "sub": "object first",
+            "color": "rose"
+          },
+          "test": {
+            "type": "card",
+            "x": -17.14,
+            "y": -2.86,
+            "title": "Who / whom test",
+            "glyph": "search",
+            "color": "green",
+            "lines": [
+              "Who does it? → nominative",
+              "Who is affected? → accusative",
+              "Ask the verb first"
+            ]
+          }
+        },
+        "links": {
+          "sa": {
+            "from": "subject",
+            "to": "articles",
+            "heads": "none",
+            "label": "subject",
+            "style": "dashed"
+          },
+          "oa": {
+            "from": "object",
+            "to": "articles",
+            "heads": "none",
+            "label": "object",
+            "style": "dashed"
+          },
+          "sv": {
+            "from": "subject",
+            "to": "verb",
+            "heads": "end",
+            "label": "1"
+          },
+          "vo": {
+            "from": "verb",
+            "to": "object",
+            "heads": "end",
+            "label": "2"
+          },
+          "t": {
+            "from": "trick",
+            "to": "akkZone",
+            "heads": "none",
+            "label": "object first",
+            "style": "dashed"
+          },
+          "q": {
+            "from": "test",
+            "to": "verb",
+            "heads": "none",
+            "label": "ask",
+            "style": "dashed"
+          }
+        },
+        "flows": []
+      }
+    }
+  ]
+}

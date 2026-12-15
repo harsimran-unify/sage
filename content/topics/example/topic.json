@@ -1,0 +1,18 @@
+{
+  "id": "example",
+  "title": "Example topic",
+  "subtitle": "A short, step-through course about example topic.",
+  "domain": "general",
+  "accent": "violet",
+  "icon": "spark",
+  "modules": [
+    {
+      "id": "start",
+      "title": "Getting started",
+      "lessons": [
+        "first-lesson"
+      ]
+    }
+  ],
+  "hidden": true
+}

@@ -1,0 +1,45 @@
+{
+  "id": "check-foundations",
+  "kind": "quiz",
+  "title": "Quick check: foundations",
+  "blurb": "Five questions on request phases, percentiles and the utilization knee.",
+  "module": "foundations",
+  "minutes": 3,
+  "questions": [
+    {
+      "q": "When a browser opens a brand-new site, which phase happens first?",
+      "options": ["The DNS lookup", "The database query", "The TLS handshake", "The response download"],
+      "answer": 0,
+      "why": "The browser needs an address before it can open a connection, so the name lookup comes first.",
+      "see": "request-lifecycle/2"
+    },
+    {
+      "q": "Which metric describes the slowest 1 in 100 requests?",
+      "options": ["p50", "p95", "p99", "The mean"],
+      "answer": 2,
+      "why": "p99 is the value below which 99% of requests fall, so it captures the worst 1%.",
+      "see": "latency-throughput/3"
+    },
+    {
+      "q": "A feed reports p50 = 40 ms and p99 = 1,200 ms. What does that mean?",
+      "options": ["Every request takes 40 ms", "Most requests are fast but the slowest 1% wait far longer", "The average is 1,200 ms", "The server is down"],
+      "answer": 1,
+      "why": "The median is healthy and the tail is not; a small group pays the long waits.",
+      "see": "latency-throughput/2"
+    },
+    {
+      "q": "What does connection keep-alive remove from a repeat request?",
+      "options": ["The DNS lookup", "The TCP and TLS setup", "The database query", "The HTTP headers"],
+      "answer": 1,
+      "why": "Reusing an open connection skips the handshake, taking the connect phase to zero.",
+      "see": "request-lifecycle/8"
+    },
+    {
+      "q": "As utilization approaches the limit, latency usually...",
+      "options": ["Stays flat", "Falls", "Rises sharply", "Disappears"],
+      "answer": 2,
+      "why": "Past the knee, waits grow faster than traffic, so a little more load costs a lot more time.",
+      "see": "latency-throughput/6"
+    }
+  ]
+}

@@ -1,0 +1,934 @@
+{
+  "id": "what-is-a-person",
+  "title": "What Is a Person?",
+  "summary": "Bodies, memories, and bundles: three rival answers to the question of what makes you the same person over time.",
+  "minutes": 10,
+  "level": "beginner",
+  "metrics": [
+    {
+      "key": "sameness",
+      "label": "Sameness",
+      "fmt": "pct"
+    },
+    {
+      "key": "tests",
+      "label": "Tests",
+      "fmt": "count"
+    },
+    {
+      "key": "layers",
+      "label": "Layers",
+      "fmt": "count"
+    }
+  ],
+  "goals": [
+    {
+      "text": "State the ship of Theseus puzzle",
+      "step": 1
+    },
+    {
+      "text": "Contrast the bodily and memory criteria",
+      "step": 3
+    },
+    {
+      "text": "Use the teleporter to test a criterion",
+      "step": 5
+    },
+    {
+      "text": "Explain psychological connectedness in degrees",
+      "step": 6
+    },
+    {
+      "text": "State the bundle view",
+      "step": 7
+    }
+  ],
+  "steps": [
+    {
+      "short": "You, then and now",
+      "chapter": "setup",
+      "title": "You, then and now",
+      "body": [
+        "Think of yourself at ten and yourself now. You share a name and a history, but almost every cell has been replaced, and most of your beliefs have changed. What makes you the <em>same</em> person?",
+        "The question is not poetic. It matters for promises, punishment, and love."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "Sameness over time is not given by the senses; it has to be grounded."
+      },
+      "metrics": {
+        "sameness": 90,
+        "tests": 1,
+        "layers": 1
+      },
+      "scene": {
+        "entities": {
+          "you10": {
+            "type": "people",
+            "x": -13.57,
+            "y": -9.29,
+            "label": "you at ten",
+            "count": 1
+          },
+          "younow": {
+            "type": "people",
+            "x": 0,
+            "y": 0,
+            "label": "you now",
+            "count": 1
+          }
+        },
+        "links": {
+          "same": {
+            "from": "you10",
+            "to": "younow",
+            "heads": "end",
+            "label": "same?"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "The ship of Theseus",
+      "chapter": "problem",
+      "title": "The ship of Theseus",
+      "body": [
+        "Plutarch records a puzzle about Theseus' ship. Each year a plank is replaced, until none of the original wood remains. Is it the same ship?",
+        "If identity is the material, the answer is no. If it is the pattern or the history, the answer may be yes. The puzzle shows that 'same' is doing several jobs."
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "A word can be perfectly useful and still be ambiguous."
+      },
+      "changes": [
+        "+ The old puzzle",
+        "~ Sameness 90% → 60%"
+      ],
+      "metrics": {
+        "sameness": 60,
+        "tests": 1,
+        "layers": 1
+      },
+      "scene": {
+        "entities": {
+          "you10": {
+            "type": "people",
+            "x": -13.57,
+            "y": -9.29,
+            "label": "you at ten",
+            "count": 1
+          },
+          "younow": {
+            "type": "people",
+            "x": 0,
+            "y": 0,
+            "label": "you now",
+            "count": 1
+          },
+          "ship": {
+            "type": "card",
+            "x": -23.57,
+            "y": 2.14,
+            "title": "The ship of Theseus",
+            "lines": [
+              "Every plank replaced.",
+              "Still the same ship?"
+            ],
+            "glyph": "waves",
+            "color": "blue"
+          }
+        },
+        "links": {
+          "same": {
+            "from": "you10",
+            "to": "younow",
+            "heads": "end",
+            "label": "same?"
+          },
+          "like": {
+            "from": "younow",
+            "to": "ship",
+            "heads": "end",
+            "label": "like the ship"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Bodily continuity",
+      "chapter": "technique",
+      "title": "Bodily continuity",
+      "body": [
+        "One answer is bodily continuity: you are the same person because the same living body persists. The brain matters most, since it carries the wiring of memory and character.",
+        "This handles ordinary life well. It struggles when a body is copied, rebuilt, or split."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "A criterion earns its keep by handling ordinary cases; it earns suspicion when it handles the hard ones badly."
+      },
+      "changes": [
+        "+ The first criterion",
+        "~ Tests 1 → 2",
+        "~ Layers 1 → 2"
+      ],
+      "metrics": {
+        "sameness": 60,
+        "tests": 2,
+        "layers": 2
+      },
+      "scene": {
+        "entities": {
+          "you10": {
+            "type": "people",
+            "x": -13.57,
+            "y": -9.29,
+            "label": "you at ten",
+            "count": 1
+          },
+          "younow": {
+            "type": "people",
+            "x": 0,
+            "y": 0,
+            "label": "you now",
+            "count": 1
+          },
+          "ship": {
+            "type": "card",
+            "x": -23.57,
+            "y": 2.14,
+            "title": "The ship of Theseus",
+            "lines": [
+              "Every plank replaced.",
+              "Still the same ship?"
+            ],
+            "glyph": "waves",
+            "color": "blue"
+          },
+          "body": {
+            "type": "stack",
+            "x": 7.14,
+            "y": 10,
+            "label": [
+              "body",
+              "brain"
+            ]
+          }
+        },
+        "links": {
+          "same": {
+            "from": "you10",
+            "to": "younow",
+            "heads": "end",
+            "label": "same?"
+          },
+          "like": {
+            "from": "younow",
+            "to": "ship",
+            "heads": "end",
+            "label": "like the ship"
+          },
+          "bodylink": {
+            "from": "younow",
+            "to": "body",
+            "heads": "end",
+            "label": "body"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Memory and the prince",
+      "chapter": "problem",
+      "title": "Memory and the prince",
+      "body": [
+        "Locke proposed a different criterion: you are the same person as far as you can remember being that person. He imagines a prince's mind waking in a cobbler's body.",
+        "The body is different, but the person, Locke says, is the prince. <span class=\"term\">Psychological continuity</span> does the work, not the flesh."
+      ],
+      "callout": {
+        "kind": "tip",
+        "text": "Ask what the theory would say about a case you cannot imagine living through."
+      },
+      "changes": [
+        "+ The memory criterion",
+        "~ Tests 2 → 3",
+        "~ Sameness 60% → 70%"
+      ],
+      "metrics": {
+        "sameness": 70,
+        "tests": 3,
+        "layers": 2
+      },
+      "scene": {
+        "entities": {
+          "you10": {
+            "type": "people",
+            "x": -13.57,
+            "y": -9.29,
+            "label": "you at ten",
+            "count": 1
+          },
+          "younow": {
+            "type": "people",
+            "x": 0,
+            "y": 0,
+            "label": "you now",
+            "count": 1
+          },
+          "ship": {
+            "type": "card",
+            "x": -23.57,
+            "y": 2.14,
+            "title": "The ship of Theseus",
+            "lines": [
+              "Every plank replaced.",
+              "Still the same ship?"
+            ],
+            "glyph": "waves",
+            "color": "blue"
+          },
+          "body": {
+            "type": "stack",
+            "x": 7.14,
+            "y": 10,
+            "label": [
+              "body",
+              "brain"
+            ]
+          },
+          "memory": {
+            "type": "term",
+            "x": 14.29,
+            "y": 0,
+            "label": "memory"
+          }
+        },
+        "links": {
+          "same": {
+            "from": "you10",
+            "to": "younow",
+            "heads": "end",
+            "label": "same?"
+          },
+          "like": {
+            "from": "younow",
+            "to": "ship",
+            "heads": "end",
+            "label": "like the ship"
+          },
+          "bodylink": {
+            "from": "younow",
+            "to": "body",
+            "heads": "end",
+            "label": "body"
+          },
+          "memorylink": {
+            "from": "younow",
+            "to": "memory",
+            "heads": "end"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "The gaps",
+      "chapter": "problem",
+      "title": "The gaps",
+      "body": [
+        "Memory has holes. You do not remember being two, and much of last year is gone. If memory is the criterion, were you not yourself during the gaps?",
+        "False memories make it worse: a vivid memory can be implanted. A criterion that can be faked is still a criterion, but it needs a better account of continuity."
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "The absence of a memory is not the absence of a person."
+      },
+      "changes": [
+        "+ The objection",
+        "~ Sameness 70% → 40%"
+      ],
+      "metrics": {
+        "sameness": 40,
+        "tests": 3,
+        "layers": 2
+      },
+      "scene": {
+        "entities": {
+          "you10": {
+            "type": "people",
+            "x": -13.57,
+            "y": -9.29,
+            "label": "you at ten",
+            "count": 1
+          },
+          "younow": {
+            "type": "people",
+            "x": 0,
+            "y": 0,
+            "label": "you now",
+            "count": 1
+          },
+          "ship": {
+            "type": "card",
+            "x": -23.57,
+            "y": 2.14,
+            "title": "The ship of Theseus",
+            "lines": [
+              "Every plank replaced.",
+              "Still the same ship?"
+            ],
+            "glyph": "waves",
+            "color": "blue"
+          },
+          "body": {
+            "type": "stack",
+            "x": 7.14,
+            "y": 10,
+            "label": [
+              "body",
+              "brain"
+            ]
+          },
+          "memory": {
+            "type": "term",
+            "x": 14.29,
+            "y": 0,
+            "label": "memory"
+          },
+          "gap": {
+            "type": "node",
+            "x": 20,
+            "y": 2.86,
+            "label": "the gaps",
+            "glyph": "route"
+          }
+        },
+        "links": {
+          "same": {
+            "from": "you10",
+            "to": "younow",
+            "heads": "end",
+            "label": "same?"
+          },
+          "like": {
+            "from": "younow",
+            "to": "ship",
+            "heads": "end",
+            "label": "like the ship"
+          },
+          "bodylink": {
+            "from": "younow",
+            "to": "body",
+            "heads": "end",
+            "label": "body"
+          },
+          "memorylink": {
+            "from": "younow",
+            "to": "memory",
+            "heads": "end"
+          },
+          "gaps": {
+            "from": "memory",
+            "to": "gap",
+            "heads": "end",
+            "label": "fails at"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "The teleporter",
+      "chapter": "problem",
+      "title": "The teleporter",
+      "body": [
+        "Imagine a machine that scans you, destroys your body, and builds an exact copy elsewhere with all your memories. The copy wakes up and says, 'I'm here.'",
+        "Did you travel, or did you die and a copy take your place? Bodily continuity says death; psychological continuity says travel. The case forces the choice."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "A thought experiment is a controlled way of asking what a criterion really commits you to."
+      },
+      "changes": [
+        "+ The hard case",
+        "~ Sameness 40% → 30%",
+        "~ Tests 3 → 4"
+      ],
+      "metrics": {
+        "sameness": 30,
+        "tests": 4,
+        "layers": 2
+      },
+      "scene": {
+        "entities": {
+          "you10": {
+            "type": "people",
+            "x": -13.57,
+            "y": -9.29,
+            "label": "you at ten",
+            "count": 1
+          },
+          "younow": {
+            "type": "people",
+            "x": 0,
+            "y": 0,
+            "label": "you now",
+            "count": 1
+          },
+          "ship": {
+            "type": "card",
+            "x": -23.57,
+            "y": 2.14,
+            "title": "The ship of Theseus",
+            "lines": [
+              "Every plank replaced.",
+              "Still the same ship?"
+            ],
+            "glyph": "waves",
+            "color": "blue"
+          },
+          "body": {
+            "type": "stack",
+            "x": 7.14,
+            "y": 10,
+            "label": [
+              "body",
+              "brain"
+            ]
+          },
+          "memory": {
+            "type": "term",
+            "x": 14.29,
+            "y": 0,
+            "label": "memory"
+          },
+          "gap": {
+            "type": "node",
+            "x": 20,
+            "y": 2.86,
+            "label": "the gaps",
+            "glyph": "route"
+          },
+          "teleporter": {
+            "type": "card",
+            "x": -2.14,
+            "y": 23.57,
+            "title": "The teleporter",
+            "lines": [
+              "Scan. Destroy.",
+              "Rebuild the copy."
+            ],
+            "glyph": "bolt",
+            "color": "amber"
+          }
+        },
+        "links": {
+          "same": {
+            "from": "you10",
+            "to": "younow",
+            "heads": "end",
+            "label": "same?"
+          },
+          "like": {
+            "from": "younow",
+            "to": "ship",
+            "heads": "end",
+            "label": "like the ship"
+          },
+          "bodylink": {
+            "from": "younow",
+            "to": "body",
+            "heads": "end",
+            "label": "body"
+          },
+          "memorylink": {
+            "from": "younow",
+            "to": "memory",
+            "heads": "end"
+          },
+          "gaps": {
+            "from": "memory",
+            "to": "gap",
+            "heads": "end",
+            "label": "fails at"
+          },
+          "copy": {
+            "from": "younow",
+            "to": "teleporter",
+            "heads": "end",
+            "label": "copy"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Overlapping chains",
+      "chapter": "solution",
+      "title": "Overlapping chains",
+      "body": [
+        "Parfit's answer is that personal identity is not all-or-nothing. What matters is <span class=\"term\">psychological connectedness</span>: overlapping chains of memory, intention, and character.",
+        "You need not remember being ten; you need enough links from ten to now. Identity comes in degrees, and that may be enough for responsibility and care."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "Continuity can survive a gap if the chain goes around it."
+      },
+      "changes": [
+        "+ The repair",
+        "~ Sameness 30% → 50%",
+        "~ Layers 2 → 3"
+      ],
+      "metrics": {
+        "sameness": 50,
+        "tests": 4,
+        "layers": 3
+      },
+      "scene": {
+        "entities": {
+          "you10": {
+            "type": "people",
+            "x": -13.57,
+            "y": -9.29,
+            "label": "you at ten",
+            "count": 1
+          },
+          "younow": {
+            "type": "people",
+            "x": 0,
+            "y": 0,
+            "label": "you now",
+            "count": 1
+          },
+          "ship": {
+            "type": "card",
+            "x": -23.57,
+            "y": 2.14,
+            "title": "The ship of Theseus",
+            "lines": [
+              "Every plank replaced.",
+              "Still the same ship?"
+            ],
+            "glyph": "waves",
+            "color": "blue"
+          },
+          "body": {
+            "type": "stack",
+            "x": 7.14,
+            "y": 10,
+            "label": [
+              "body",
+              "brain"
+            ]
+          },
+          "memory": {
+            "type": "term",
+            "x": 14.29,
+            "y": 0,
+            "label": "memory"
+          },
+          "gap": {
+            "type": "node",
+            "x": 20,
+            "y": 2.86,
+            "label": "the gaps",
+            "glyph": "route"
+          },
+          "teleporter": {
+            "type": "card",
+            "x": -2.14,
+            "y": 23.57,
+            "title": "The teleporter",
+            "lines": [
+              "Scan. Destroy.",
+              "Rebuild the copy."
+            ],
+            "glyph": "bolt",
+            "color": "amber"
+          },
+          "chains": {
+            "type": "node",
+            "x": 1.43,
+            "y": -15.71,
+            "label": "overlapping chains",
+            "glyph": "route"
+          }
+        },
+        "links": {
+          "same": {
+            "from": "you10",
+            "to": "younow",
+            "heads": "end",
+            "label": "same?"
+          },
+          "like": {
+            "from": "younow",
+            "to": "ship",
+            "heads": "end",
+            "label": "like the ship"
+          },
+          "bodylink": {
+            "from": "younow",
+            "to": "body",
+            "heads": "end",
+            "label": "body"
+          },
+          "memorylink": {
+            "from": "younow",
+            "to": "memory",
+            "heads": "end"
+          },
+          "gaps": {
+            "from": "memory",
+            "to": "gap",
+            "heads": "end",
+            "label": "fails at"
+          },
+          "copy": {
+            "from": "younow",
+            "to": "teleporter",
+            "heads": "end",
+            "label": "copy"
+          },
+          "chain": {
+            "from": "memory",
+            "to": "chains",
+            "heads": "end",
+            "label": "repair"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "The bundle",
+      "chapter": "tradeoff",
+      "title": "The bundle",
+      "body": [
+        "Hume goes further. Look inward, he says, and you find a bundle of perceptions, never a simple self that owns them. The self is a useful fiction, not an observed thing.",
+        "This is the price of the psychological view: if persons are patterns, they are real enough for practice, but not simple substances."
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "A useful fiction can still be the best thing we have to go on."
+      },
+      "changes": [
+        "+ The bundle view",
+        "~ Sameness 50% → 40%",
+        "~ Layers 3 → 4"
+      ],
+      "metrics": {
+        "sameness": 40,
+        "tests": 4,
+        "layers": 4
+      },
+      "scene": {
+        "entities": {
+          "you10": {
+            "type": "people",
+            "x": -13.57,
+            "y": -9.29,
+            "label": "you at ten",
+            "count": 1
+          },
+          "younow": {
+            "type": "people",
+            "x": 0,
+            "y": 0,
+            "label": "you now",
+            "count": 1
+          },
+          "ship": {
+            "type": "card",
+            "x": -23.57,
+            "y": 2.14,
+            "title": "The ship of Theseus",
+            "lines": [
+              "Every plank replaced.",
+              "Still the same ship?"
+            ],
+            "glyph": "waves",
+            "color": "blue"
+          },
+          "body": {
+            "type": "stack",
+            "x": 7.14,
+            "y": 10,
+            "label": [
+              "body",
+              "brain"
+            ]
+          },
+          "memory": {
+            "type": "term",
+            "x": 14.29,
+            "y": 0,
+            "label": "memory"
+          },
+          "gap": {
+            "type": "node",
+            "x": 20,
+            "y": 2.86,
+            "label": "the gaps",
+            "glyph": "route"
+          },
+          "teleporter": {
+            "type": "card",
+            "x": -2.14,
+            "y": 23.57,
+            "title": "The teleporter",
+            "lines": [
+              "Scan. Destroy.",
+              "Rebuild the copy."
+            ],
+            "glyph": "bolt",
+            "color": "amber"
+          },
+          "chains": {
+            "type": "node",
+            "x": 1.43,
+            "y": -15.71,
+            "label": "overlapping chains",
+            "glyph": "route"
+          },
+          "bundle": {
+            "type": "quote",
+            "x": 17.14,
+            "y": -17.14,
+            "lines": [
+              "a bundle or collection",
+              "of different perceptions"
+            ],
+            "sub": "David Hume, Treatise (1739–40)"
+          }
+        },
+        "links": {
+          "same": {
+            "from": "you10",
+            "to": "younow",
+            "heads": "end",
+            "label": "same?"
+          },
+          "like": {
+            "from": "younow",
+            "to": "ship",
+            "heads": "end",
+            "label": "like the ship"
+          },
+          "bodylink": {
+            "from": "younow",
+            "to": "body",
+            "heads": "end",
+            "label": "body"
+          },
+          "memorylink": {
+            "from": "younow",
+            "to": "memory",
+            "heads": "end"
+          },
+          "gaps": {
+            "from": "memory",
+            "to": "gap",
+            "heads": "end",
+            "label": "fails at"
+          },
+          "copy": {
+            "from": "younow",
+            "to": "teleporter",
+            "heads": "end",
+            "label": "copy"
+          },
+          "chain": {
+            "from": "memory",
+            "to": "chains",
+            "heads": "end",
+            "label": "repair"
+          },
+          "bundlelink": {
+            "from": "younow",
+            "to": "bundle",
+            "heads": "end",
+            "label": "looks inward",
+            "labelAt": 0.85
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Recap",
+      "chapter": "recap",
+      "title": "Recap",
+      "body": [
+        "Bodies, memories, and bundles give different answers to the same question. Each criterion handles some cases and breaks on others.",
+        "The practical upshot: identity is not a single fact to look up. It is a set of continuities we track, and the tracking is part of how we care for persons."
+      ],
+      "callout": {
+        "kind": "next",
+        "text": "Next: the practice sets turn these questions back on you."
+      },
+      "metrics": {
+        "sameness": 40,
+        "tests": 4,
+        "layers": 4
+      },
+      "scene": {
+        "entities": {
+          "younow": {
+            "type": "people",
+            "x": 0,
+            "y": 0,
+            "label": "you now",
+            "count": 1
+          },
+          "memory": {
+            "type": "term",
+            "x": 14.29,
+            "y": 0,
+            "label": "memory"
+          },
+          "chains": {
+            "type": "node",
+            "x": 1.43,
+            "y": -15.71,
+            "label": "overlapping chains",
+            "glyph": "route"
+          },
+          "bundle": {
+            "type": "quote",
+            "x": 17.14,
+            "y": -17.14,
+            "lines": [
+              "a bundle or collection",
+              "of different perceptions"
+            ],
+            "sub": "David Hume, Treatise (1739–40)"
+          }
+        },
+        "links": {
+          "memorylink": {
+            "from": "younow",
+            "to": "memory",
+            "heads": "end"
+          },
+          "chain": {
+            "from": "memory",
+            "to": "chains",
+            "heads": "end",
+            "label": "repair"
+          },
+          "bundlelink": {
+            "from": "younow",
+            "to": "bundle",
+            "heads": "end",
+            "label": "looks inward",
+            "labelAt": 0.85
+          }
+        },
+        "flows": []
+      }
+    }
+  ]
+}

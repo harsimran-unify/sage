@@ -1,0 +1,45 @@
+{
+  "id": "check-data",
+  "kind": "quiz",
+  "title": "Quick check: data & reliability",
+  "blurb": "Five questions on replicas, shard keys and safe retries.",
+  "module": "data-reliability",
+  "minutes": 3,
+  "questions": [
+    {
+      "q": "What does replication lag mean?",
+      "options": ["The replica is behind the primary", "The primary has no disk left", "A write was lost", "The network is offline"],
+      "answer": 0,
+      "why": "The copy applies changes later than the primary, so reads can be older than the latest write.",
+      "see": "replication-sharding/3"
+    },
+    {
+      "q": "Which workload does adding a replica scale?",
+      "options": ["Writes", "Reads", "Schema changes", "Backups"],
+      "answer": 1,
+      "why": "Every replica still copies the primary's writes; the extra capacity is for reads.",
+      "see": "replication-sharding/7"
+    },
+    {
+      "q": "Why route a user's own reads to the primary for a short window?",
+      "options": ["To make writes faster", "So she sees her own recent write", "To remove replication lag", "To shard the data"],
+      "answer": 1,
+      "why": "Read-your-writes hides the replica's delay from the one person who knows what she just wrote.",
+      "see": "replication-sharding/6"
+    },
+    {
+      "q": "What does a queue do for a slow email provider?",
+      "options": ["Makes the provider faster", "Moves the wait off the request path", "Removes duplicate sends", "Encrypts the email"],
+      "answer": 1,
+      "why": "Checkout enqueues a job and returns; a worker pays the provider call later.",
+      "see": "queues-retries/3"
+    },
+    {
+      "q": "Why give each job an idempotency key?",
+      "options": ["To retry faster", "To make repeated sends harmless", "To shorten the queue", "To increase worker count"],
+      "answer": 1,
+      "why": "At-least-once delivery can repeat a send, so the receiver uses the key to ignore the duplicate.",
+      "see": "queues-retries/8"
+    }
+  ]
+}

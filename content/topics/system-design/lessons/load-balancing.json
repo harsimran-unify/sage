@@ -1,0 +1,1290 @@
+{
+  "id": "load-balancing",
+  "title": "Load Balancing",
+  "summary": "Spread a sale-day crowd across servers without losing anyone's cart.",
+  "minutes": 10,
+  "level": "beginner",
+  "metrics": [
+    {
+      "key": "users",
+      "label": "Users",
+      "fmt": "count"
+    },
+    {
+      "key": "rps",
+      "label": "Requests",
+      "fmt": "rate"
+    },
+    {
+      "key": "p95",
+      "label": "p95",
+      "fmt": "ms"
+    },
+    {
+      "key": "errors",
+      "label": "Errors",
+      "fmt": "pct"
+    },
+    {
+      "key": "healthy",
+      "label": "Healthy",
+      "fmt": "text"
+    }
+  ],
+  "goals": [
+    {
+      "text": "See why one server has no spare capacity",
+      "step": 0
+    },
+    {
+      "text": "Explain what a load balancer does",
+      "step": 2
+    },
+    {
+      "text": "Tell session state from request routing",
+      "step": 4
+    },
+    {
+      "text": "Watch health checks remove a dead server",
+      "step": 7
+    },
+    {
+      "text": "Name the cost of each balancing strategy",
+      "step": 8
+    }
+  ],
+  "steps": [
+    {
+      "short": "One server",
+      "chapter": "setup",
+      "title": "The sale starts on one server",
+      "body": [
+        "A ticket shop opens its sale with one app server. Twenty thousand fans arrive, and that server answers every request by itself.",
+        "At 900 requests per second it is comfortable. The p95 is 120 ms, and the health column says one of one."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "One server is a design with no spare parts."
+      },
+      "changes": [
+        "+ Buyers",
+        "+ App server"
+      ],
+      "metrics": {
+        "users": 20000,
+        "rps": 900,
+        "p95": 120,
+        "errors": 0,
+        "healthy": "1 / 1"
+      },
+      "scene": {
+        "entities": {
+          "users": {
+            "type": "people",
+            "x": -8,
+            "y": -4,
+            "count": 20000,
+            "label": "buyers",
+            "color": "green"
+          },
+          "appA": {
+            "type": "server",
+            "x": 11.07,
+            "y": -3.93,
+            "label": "App A",
+            "glyph": "server",
+            "color": "blue"
+          }
+        },
+        "links": {
+          "ua": {
+            "from": "users",
+            "to": "appA",
+            "heads": "end",
+            "label": "all traffic"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "ua"
+            ],
+            "rate": 1.2,
+            "kind": "req"
+          }
+        ]
+      }
+    },
+    {
+      "short": "The rush",
+      "chapter": "problem",
+      "title": "The sale goes live",
+      "body": [
+        "At noon the sale goes live: 2,400 requests per second hit the same machine. Its CPU saturates, the p95 climbs to 480 ms, and 3% of checkouts fail.",
+        "Nothing is broken. The system is simply being asked for more than one box can give."
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "Traffic spikes do not care about your average day."
+      },
+      "changes": [
+        "~ p95 120 → 480 ms",
+        "~ Errors 0% → 3%"
+      ],
+      "metrics": {
+        "users": 20000,
+        "rps": 2400,
+        "p95": 480,
+        "errors": 3,
+        "healthy": "1 / 1"
+      },
+      "scene": {
+        "entities": {
+          "users": {
+            "type": "people",
+            "x": -8,
+            "y": -4,
+            "count": 20000,
+            "label": "buyers",
+            "color": "green"
+          },
+          "appA": {
+            "type": "server",
+            "x": 11.07,
+            "y": -3.93,
+            "label": "App A",
+            "glyph": "server",
+            "color": "blue"
+          }
+        },
+        "links": {
+          "ua": {
+            "from": "users",
+            "to": "appA",
+            "heads": "end",
+            "label": "all traffic"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "ua"
+            ],
+            "rate": 2,
+            "kind": "heavy"
+          }
+        ]
+      }
+    },
+    {
+      "short": "The front door",
+      "chapter": "solution",
+      "title": "Put a balancer in front",
+      "body": [
+        "Put a load balancer in front and add a second app server. The balancer owns the public address and chooses a backend for every request.",
+        "Users no longer know which server they hit, and two machines share the load. The p95 falls to 95 ms and errors return to zero."
+      ],
+      "callout": {
+        "kind": "tip",
+        "text": "The balancer is the front door; the servers are rooms behind it."
+      },
+      "changes": [
+        "+ Load balancer",
+        "+ App server B",
+        "~ p95 480 → 95 ms",
+        "~ Errors 3% → 0%"
+      ],
+      "metrics": {
+        "users": 20000,
+        "rps": 2400,
+        "p95": 95,
+        "errors": 0,
+        "healthy": "2 / 2"
+      },
+      "scene": {
+        "entities": {
+          "users": {
+            "type": "people",
+            "x": -8,
+            "y": -4,
+            "count": 20000,
+            "label": "buyers",
+            "color": "green"
+          },
+          "lb": {
+            "type": "block",
+            "x": 0,
+            "y": 0,
+            "label": "Load balancer",
+            "glyph": "route",
+            "color": "amber"
+          },
+          "appA": {
+            "type": "server",
+            "x": 11.07,
+            "y": -3.93,
+            "label": "App A",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "appB": {
+            "type": "server",
+            "x": 8.5,
+            "y": 3.5,
+            "label": "App B",
+            "glyph": "server",
+            "color": "blue"
+          }
+        },
+        "links": {
+          "ul": {
+            "from": "users",
+            "to": "lb",
+            "heads": "end",
+            "label": "requests"
+          },
+          "la": {
+            "from": "lb",
+            "to": "appA",
+            "heads": "end"
+          },
+          "lb2": {
+            "from": "lb",
+            "to": "appB",
+            "heads": "end"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "la"
+            ],
+            "rate": 0.8,
+            "kind": "req"
+          },
+          {
+            "route": [
+              "lb2"
+            ],
+            "rate": 0.8,
+            "kind": "req"
+          }
+        ]
+      }
+    },
+    {
+      "short": "Round robin",
+      "chapter": "technique",
+      "title": "A third server joins",
+      "body": [
+        "A third server joins for the sale. Round robin sends requests 1-2-3, 1-2-3, so each backend gets a predictable third of the traffic.",
+        "Thirty thousand buyers now push 3,600 requests per second, and the p95 is still 88 ms. Predictable beats clever only while the work is uniform."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "Round robin is fair only when every request costs the same."
+      },
+      "changes": [
+        "+ App server C",
+        "~ 20,000 → 30,000 buyers",
+        "~ 2,400 → 3,600 req/s"
+      ],
+      "metrics": {
+        "users": 30000,
+        "rps": 3600,
+        "p95": 88,
+        "errors": 0,
+        "healthy": "3 / 3"
+      },
+      "scene": {
+        "entities": {
+          "users": {
+            "type": "people",
+            "x": -8,
+            "y": -4,
+            "count": 30000,
+            "label": "buyers",
+            "color": "green"
+          },
+          "lb": {
+            "type": "block",
+            "x": 0,
+            "y": 0,
+            "label": "Load balancer",
+            "glyph": "route",
+            "color": "amber"
+          },
+          "appA": {
+            "type": "server",
+            "x": 11.07,
+            "y": -3.93,
+            "label": "App A",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "appB": {
+            "type": "server",
+            "x": 8.5,
+            "y": 3.5,
+            "label": "App B",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "appC": {
+            "type": "server",
+            "x": 0.64,
+            "y": 11.36,
+            "label": "App C",
+            "glyph": "server",
+            "color": "blue"
+          }
+        },
+        "links": {
+          "ul": {
+            "from": "users",
+            "to": "lb",
+            "heads": "end",
+            "label": "requests"
+          },
+          "la": {
+            "from": "lb",
+            "to": "appA",
+            "heads": "end"
+          },
+          "lb2": {
+            "from": "lb",
+            "to": "appB",
+            "heads": "end"
+          },
+          "lc": {
+            "from": "lb",
+            "to": "appC",
+            "heads": "end"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "la"
+            ],
+            "rate": 0.7,
+            "kind": "req"
+          },
+          {
+            "route": [
+              "lb2"
+            ],
+            "rate": 0.7,
+            "kind": "req"
+          },
+          {
+            "route": [
+              "lc"
+            ],
+            "rate": 0.7,
+            "kind": "req"
+          }
+        ]
+      }
+    },
+    {
+      "short": "The cart",
+      "chapter": "problem",
+      "title": "The cart vanishes",
+      "body": [
+        "A shopper adds a ticket, refreshes, and the cart is empty. Her first request went to App A and the second to App B; the cart lives in App A's memory.",
+        "The traffic is balanced, but the state is not. A user pinned to one server would be safe, and everyone else would be fragile."
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "Balanced requests are not the same as consistent sessions."
+      },
+      "changes": [
+        "~ App A holds the cart",
+        "~ Errors 0% → 2%"
+      ],
+      "metrics": {
+        "users": 30000,
+        "rps": 3600,
+        "p95": 110,
+        "errors": 2,
+        "healthy": "3 / 3"
+      },
+      "scene": {
+        "entities": {
+          "users": {
+            "type": "people",
+            "x": -8,
+            "y": -4,
+            "count": 30000,
+            "label": "buyers",
+            "color": "green"
+          },
+          "lb": {
+            "type": "block",
+            "x": 0,
+            "y": 0,
+            "label": "Load balancer",
+            "glyph": "route",
+            "color": "amber"
+          },
+          "appA": {
+            "type": "server",
+            "x": 11.07,
+            "y": -3.93,
+            "label": "App A",
+            "glyph": "server",
+            "color": "blue",
+            "tags": [
+              {
+                "text": "cart in memory",
+                "tone": "amber"
+              }
+            ]
+          },
+          "appB": {
+            "type": "server",
+            "x": 8.5,
+            "y": 3.5,
+            "label": "App B",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "appC": {
+            "type": "server",
+            "x": 0.64,
+            "y": 11.36,
+            "label": "App C",
+            "glyph": "server",
+            "color": "blue"
+          }
+        },
+        "links": {
+          "ul": {
+            "from": "users",
+            "to": "lb",
+            "heads": "end",
+            "label": "requests"
+          },
+          "la": {
+            "from": "lb",
+            "to": "appA",
+            "heads": "end"
+          },
+          "lb2": {
+            "from": "lb",
+            "to": "appB",
+            "heads": "end"
+          },
+          "lc": {
+            "from": "lb",
+            "to": "appC",
+            "heads": "end"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "la"
+            ],
+            "rate": 0.7,
+            "kind": "req"
+          },
+          {
+            "route": [
+              "lb2"
+            ],
+            "rate": 0.7,
+            "kind": "req"
+          },
+          {
+            "route": [
+              "lc"
+            ],
+            "rate": 0.7,
+            "kind": "req"
+          }
+        ]
+      }
+    },
+    {
+      "short": "Shared sessions",
+      "chapter": "solution",
+      "title": "Move the cart out",
+      "body": [
+        "Move the cart into a shared session store. Every app server reads and writes the same record, so any backend can serve any request.",
+        "Now the balancer is free to choose. Errors fall to 0.2%, and a user can be routed anywhere without losing her cart."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "Make servers interchangeable before you celebrate balancing them."
+      },
+      "changes": [
+        "+ Session store",
+        "~ Errors 2% → 0.2%"
+      ],
+      "metrics": {
+        "users": 30000,
+        "rps": 3600,
+        "p95": 90,
+        "errors": 0.2,
+        "healthy": "3 / 3"
+      },
+      "scene": {
+        "entities": {
+          "users": {
+            "type": "people",
+            "x": -8,
+            "y": -4,
+            "count": 30000,
+            "label": "buyers",
+            "color": "green"
+          },
+          "lb": {
+            "type": "block",
+            "x": 0,
+            "y": 0,
+            "label": "Load balancer",
+            "glyph": "route",
+            "color": "amber"
+          },
+          "appA": {
+            "type": "server",
+            "x": 11.07,
+            "y": -3.93,
+            "label": "App A",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "appB": {
+            "type": "server",
+            "x": 8.5,
+            "y": 3.5,
+            "label": "App B",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "appC": {
+            "type": "server",
+            "x": 0.64,
+            "y": 11.36,
+            "label": "App C",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "sessions": {
+            "type": "db",
+            "x": 13,
+            "y": 7,
+            "label": "sessions",
+            "color": "teal"
+          }
+        },
+        "links": {
+          "ul": {
+            "from": "users",
+            "to": "lb",
+            "heads": "end",
+            "label": "requests"
+          },
+          "la": {
+            "from": "lb",
+            "to": "appA",
+            "heads": "end"
+          },
+          "lb2": {
+            "from": "lb",
+            "to": "appB",
+            "heads": "end"
+          },
+          "lc": {
+            "from": "lb",
+            "to": "appC",
+            "heads": "end"
+          },
+          "sa": {
+            "from": "appA",
+            "to": "sessions",
+            "heads": "both",
+            "label": "cart",
+            "style": "dashed"
+          },
+          "sb": {
+            "from": "appB",
+            "to": "sessions",
+            "heads": "both",
+            "style": "dashed"
+          },
+          "sc": {
+            "from": "appC",
+            "to": "sessions",
+            "heads": "both",
+            "style": "dashed"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "la"
+            ],
+            "rate": 0.7,
+            "kind": "req"
+          },
+          {
+            "route": [
+              "lb2"
+            ],
+            "rate": 0.7,
+            "kind": "req"
+          },
+          {
+            "route": [
+              "lc"
+            ],
+            "rate": 0.7,
+            "kind": "req"
+          }
+        ]
+      }
+    },
+    {
+      "short": "Health checks",
+      "chapter": "technique",
+      "title": "The balancer watches",
+      "body": [
+        "The balancer cannot route around a failure it cannot see. Every few seconds it sends a tiny health request to each backend.",
+        "Three answers mean three healthy servers. Missed answers remove a server from the pool before users notice, which is the whole point of a front door."
+      ],
+      "callout": {
+        "kind": "tip",
+        "text": "A health check is a promise test, not a mere presence test."
+      },
+      "changes": [
+        "+ Health-check note",
+        "~ Balancer checks every 5 s"
+      ],
+      "metrics": {
+        "users": 30000,
+        "rps": 3600,
+        "p95": 90,
+        "errors": 0.2,
+        "healthy": "3 / 3"
+      },
+      "scene": {
+        "entities": {
+          "users": {
+            "type": "people",
+            "x": -8,
+            "y": -4,
+            "count": 30000,
+            "label": "buyers",
+            "color": "green"
+          },
+          "lb": {
+            "type": "block",
+            "x": 0,
+            "y": 0,
+            "label": "Load balancer",
+            "glyph": "route",
+            "color": "amber",
+            "tags": [
+              {
+                "text": "checks 5 s",
+                "tone": "blue"
+              }
+            ]
+          },
+          "appA": {
+            "type": "server",
+            "x": 11.07,
+            "y": -3.93,
+            "label": "App A",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "appB": {
+            "type": "server",
+            "x": 8.5,
+            "y": 3.5,
+            "label": "App B",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "appC": {
+            "type": "server",
+            "x": 0.64,
+            "y": 11.36,
+            "label": "App C",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "sessions": {
+            "type": "db",
+            "x": 13,
+            "y": 7,
+            "label": "sessions",
+            "color": "teal"
+          },
+          "health": {
+            "type": "term",
+            "x": -8,
+            "y": 8,
+            "label": "health check"
+          }
+        },
+        "links": {
+          "ul": {
+            "from": "users",
+            "to": "lb",
+            "heads": "end",
+            "label": "requests"
+          },
+          "la": {
+            "from": "lb",
+            "to": "appA",
+            "heads": "end"
+          },
+          "lb2": {
+            "from": "lb",
+            "to": "appB",
+            "heads": "end"
+          },
+          "lc": {
+            "from": "lb",
+            "to": "appC",
+            "heads": "end"
+          },
+          "sa": {
+            "from": "appA",
+            "to": "sessions",
+            "heads": "both",
+            "label": "cart",
+            "style": "dashed"
+          },
+          "sb": {
+            "from": "appB",
+            "to": "sessions",
+            "heads": "both",
+            "style": "dashed"
+          },
+          "sc": {
+            "from": "appC",
+            "to": "sessions",
+            "heads": "both",
+            "style": "dashed"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "la"
+            ],
+            "rate": 0.7,
+            "kind": "ping",
+            "bounce": true
+          },
+          {
+            "route": [
+              "lb2"
+            ],
+            "rate": 0.7,
+            "kind": "ping",
+            "bounce": true
+          },
+          {
+            "route": [
+              "lc"
+            ],
+            "rate": 0.7,
+            "kind": "ping",
+            "bounce": true
+          }
+        ]
+      }
+    },
+    {
+      "short": "A server dies",
+      "chapter": "problem",
+      "title": "App C crashes",
+      "body": [
+        "App C crashes during the sale. The balancer's next health check fails and removes it, so new requests go to A and B.",
+        "Users with in-flight work on C still see errors, and the healthy column drops to two of three. Recovery took one health-check interval."
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "Failover is only as fast as your detection."
+      },
+      "changes": [
+        "~ App C is down",
+        "~ p95 90 → 140 ms",
+        "~ Errors 0.2% → 0.4%"
+      ],
+      "metrics": {
+        "users": 30000,
+        "rps": 3600,
+        "p95": 140,
+        "errors": 0.4,
+        "healthy": "2 / 3"
+      },
+      "scene": {
+        "entities": {
+          "users": {
+            "type": "people",
+            "x": -8,
+            "y": -4,
+            "count": 30000,
+            "label": "buyers",
+            "color": "green"
+          },
+          "lb": {
+            "type": "block",
+            "x": 0,
+            "y": 0,
+            "label": "Load balancer",
+            "glyph": "route",
+            "color": "amber",
+            "tags": [
+              {
+                "text": "checks 5 s",
+                "tone": "blue"
+              }
+            ]
+          },
+          "appA": {
+            "type": "server",
+            "x": 11.07,
+            "y": -3.93,
+            "label": "App A",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "appB": {
+            "type": "server",
+            "x": 8.5,
+            "y": 3.5,
+            "label": "App B",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "appC": {
+            "type": "server",
+            "x": 0.64,
+            "y": 11.36,
+            "label": "App C",
+            "glyph": "server",
+            "color": "red",
+            "dead": true
+          },
+          "sessions": {
+            "type": "db",
+            "x": 13,
+            "y": 7,
+            "label": "sessions",
+            "color": "teal"
+          },
+          "health": {
+            "type": "term",
+            "x": -8,
+            "y": 8,
+            "label": "health check"
+          }
+        },
+        "links": {
+          "ul": {
+            "from": "users",
+            "to": "lb",
+            "heads": "end",
+            "label": "requests"
+          },
+          "la": {
+            "from": "lb",
+            "to": "appA",
+            "heads": "end"
+          },
+          "lb2": {
+            "from": "lb",
+            "to": "appB",
+            "heads": "end"
+          },
+          "lc": {
+            "from": "lb",
+            "to": "appC",
+            "heads": "end",
+            "style": "off"
+          },
+          "sa": {
+            "from": "appA",
+            "to": "sessions",
+            "heads": "both",
+            "label": "cart",
+            "style": "dashed"
+          },
+          "sb": {
+            "from": "appB",
+            "to": "sessions",
+            "heads": "both",
+            "style": "dashed"
+          },
+          "sc": {
+            "from": "appC",
+            "to": "sessions",
+            "heads": "both",
+            "style": "off"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "la"
+            ],
+            "rate": 0.9,
+            "kind": "req"
+          },
+          {
+            "route": [
+              "lb2"
+            ],
+            "rate": 0.9,
+            "kind": "req"
+          }
+        ]
+      }
+    },
+    {
+      "short": "Route around it",
+      "chapter": "insight",
+      "title": "The failure was boring",
+      "body": [
+        "The balancer keeps choosing between the two survivors. Meanwhile a replacement server boots, passes its first health check, and rejoins the pool.",
+        "This is the pattern: detect the failure, route around it, restore capacity. The card lists the common strategies: round robin, least connections, and a hash of the user id."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "A load balancer turns a dead server into a slower minute."
+      },
+      "changes": [
+        "+ Choosing-strategy card",
+        "~ App C replaced",
+        "~ Healthy 2 / 3 → 3 / 3",
+        "~ Errors 0.4% → 0%"
+      ],
+      "metrics": {
+        "users": 30000,
+        "rps": 3600,
+        "p95": 85,
+        "errors": 0,
+        "healthy": "3 / 3"
+      },
+      "scene": {
+        "entities": {
+          "users": {
+            "type": "people",
+            "x": -8,
+            "y": -4,
+            "count": 30000,
+            "label": "buyers",
+            "color": "green"
+          },
+          "lb": {
+            "type": "block",
+            "x": 0,
+            "y": 0,
+            "label": "Load balancer",
+            "glyph": "route",
+            "color": "amber",
+            "tags": [
+              {
+                "text": "checks 5 s",
+                "tone": "blue"
+              }
+            ]
+          },
+          "appA": {
+            "type": "server",
+            "x": 11.07,
+            "y": -3.93,
+            "label": "App A",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "appB": {
+            "type": "server",
+            "x": 8.5,
+            "y": 3.5,
+            "label": "App B",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "appC": {
+            "type": "server",
+            "x": 0.64,
+            "y": 11.36,
+            "label": "App C (new)",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "sessions": {
+            "type": "db",
+            "x": 13,
+            "y": 7,
+            "label": "sessions",
+            "color": "teal"
+          },
+          "health": {
+            "type": "term",
+            "x": -8,
+            "y": 8,
+            "label": "health check"
+          },
+          "pick": {
+            "type": "card",
+            "x": -21.43,
+            "y": 0,
+            "title": "How it chooses",
+            "lines": [
+              "round robin — take turns",
+              "least connections — least busy",
+              "hash user id — same server"
+            ],
+            "glyph": "route",
+            "color": "paper",
+            "dock": "br"
+          }
+        },
+        "links": {
+          "ul": {
+            "from": "users",
+            "to": "lb",
+            "heads": "end",
+            "label": "requests"
+          },
+          "la": {
+            "from": "lb",
+            "to": "appA",
+            "heads": "end"
+          },
+          "lb2": {
+            "from": "lb",
+            "to": "appB",
+            "heads": "end"
+          },
+          "lc": {
+            "from": "lb",
+            "to": "appC",
+            "heads": "end"
+          },
+          "sa": {
+            "from": "appA",
+            "to": "sessions",
+            "heads": "both",
+            "label": "cart",
+            "style": "dashed"
+          },
+          "sb": {
+            "from": "appB",
+            "to": "sessions",
+            "heads": "both",
+            "style": "dashed"
+          },
+          "sc": {
+            "from": "appC",
+            "to": "sessions",
+            "heads": "both",
+            "style": "dashed"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "la"
+            ],
+            "rate": 0.7,
+            "kind": "req"
+          },
+          {
+            "route": [
+              "lb2"
+            ],
+            "rate": 0.7,
+            "kind": "req"
+          },
+          {
+            "route": [
+              "lc"
+            ],
+            "rate": 0.7,
+            "kind": "req"
+          }
+        ]
+      },
+      "motion": {
+        "focus": [
+          "appC"
+        ],
+        "traffic": true
+      }
+    },
+    {
+      "short": "Recap",
+      "chapter": "recap",
+      "title": "Recap",
+      "body": [
+        "A load balancer gives one public address to many servers, and health checks decide which ones deserve traffic.",
+        "Balance works only when sessions live somewhere shared. Choose the strategy by request shape: turns for uniform work, least connections for uneven work, hashing when one user must stick to one server."
+      ],
+      "callout": {
+        "kind": "next",
+        "text": "Coming up: caching — the fastest response is the one you never ask the database for."
+      },
+      "metrics": {
+        "users": 30000,
+        "rps": 3600,
+        "p95": 85,
+        "errors": 0,
+        "healthy": "3 / 3"
+      },
+      "scene": {
+        "entities": {
+          "users": {
+            "type": "people",
+            "x": -8,
+            "y": -4,
+            "count": 30000,
+            "label": "buyers",
+            "color": "green"
+          },
+          "lb": {
+            "type": "block",
+            "x": 0,
+            "y": 0,
+            "label": "Load balancer",
+            "glyph": "route",
+            "color": "amber",
+            "tags": [
+              {
+                "text": "checks 5 s",
+                "tone": "blue"
+              }
+            ]
+          },
+          "appA": {
+            "type": "server",
+            "x": 11.07,
+            "y": -3.93,
+            "label": "App A",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "appB": {
+            "type": "server",
+            "x": 8.5,
+            "y": 3.5,
+            "label": "App B",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "appC": {
+            "type": "server",
+            "x": 0.64,
+            "y": 11.36,
+            "label": "App C (new)",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "sessions": {
+            "type": "db",
+            "x": 13,
+            "y": 7,
+            "label": "sessions",
+            "color": "teal"
+          },
+          "health": {
+            "type": "term",
+            "x": -8,
+            "y": 8,
+            "label": "health check"
+          },
+          "pick": {
+            "type": "card",
+            "x": -21.43,
+            "y": 0,
+            "title": "How it chooses",
+            "lines": [
+              "round robin — take turns",
+              "least connections — least busy",
+              "hash user id — same server"
+            ],
+            "glyph": "route",
+            "color": "paper",
+            "dock": "br"
+          }
+        },
+        "links": {
+          "ul": {
+            "from": "users",
+            "to": "lb",
+            "heads": "end",
+            "label": "requests"
+          },
+          "la": {
+            "from": "lb",
+            "to": "appA",
+            "heads": "end"
+          },
+          "lb2": {
+            "from": "lb",
+            "to": "appB",
+            "heads": "end"
+          },
+          "lc": {
+            "from": "lb",
+            "to": "appC",
+            "heads": "end"
+          },
+          "sa": {
+            "from": "appA",
+            "to": "sessions",
+            "heads": "both",
+            "label": "cart",
+            "style": "dashed"
+          },
+          "sb": {
+            "from": "appB",
+            "to": "sessions",
+            "heads": "both",
+            "style": "dashed"
+          },
+          "sc": {
+            "from": "appC",
+            "to": "sessions",
+            "heads": "both",
+            "style": "dashed"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "la"
+            ],
+            "rate": 0.7,
+            "kind": "req"
+          },
+          {
+            "route": [
+              "lb2"
+            ],
+            "rate": 0.7,
+            "kind": "req"
+          },
+          {
+            "route": [
+              "lc"
+            ],
+            "rate": 0.7,
+            "kind": "req"
+          }
+        ]
+      }
+    }
+  ]
+}

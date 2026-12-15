@@ -1,0 +1,173 @@
+{
+  "id": "spof",
+  "kind": "spot",
+  "title": "Find the single points of failure",
+  "blurb": "Click every part whose failure takes the whole shop down.",
+  "lesson": "load-balancing",
+  "minutes": 2,
+  "brief": [
+    "The shop runs two app servers behind one load balancer, and both write to one database. The DNS record points at the balancer through a single authoritative name server.",
+    "Tonight one component will fail. Click the parts whose failure takes the whole site down, not the parts that merely reduce capacity."
+  ],
+  "ask": "Which parts are single points of failure?",
+  "start": {
+    "entities": {
+      "users": {
+        "type": "people",
+        "x": -12,
+        "y": -5,
+        "count": 12000,
+        "label": "shoppers",
+        "color": "green"
+      },
+      "dns": {
+        "type": "block",
+        "x": -6,
+        "y": -2,
+        "label": "DNS",
+        "glyph": "globe",
+        "color": "blue"
+      },
+      "lb": {
+        "type": "block",
+        "x": 0,
+        "y": 0,
+        "label": "Load balancer",
+        "glyph": "route",
+        "color": "amber"
+      },
+      "appA": {
+        "type": "server",
+        "x": 7,
+        "y": 0,
+        "label": "App A",
+        "glyph": "server",
+        "color": "blue"
+      },
+      "appB": {
+        "type": "server",
+        "x": 7,
+        "y": 8,
+        "label": "App B",
+        "glyph": "server",
+        "color": "blue"
+      },
+      "db": {
+        "type": "db",
+        "x": 14,
+        "y": 8,
+        "label": "database",
+        "color": "violet"
+      }
+    },
+    "links": {
+      "ud": {
+        "from": "users",
+        "to": "dns",
+        "heads": "end",
+        "label": "lookup",
+        "style": "dashed"
+      },
+      "ul": {
+        "from": "users",
+        "to": "lb",
+        "heads": "end",
+        "label": "requests"
+      },
+      "la": {
+        "from": "lb",
+        "to": "appA",
+        "heads": "end",
+        "label": "half"
+      },
+      "lb2": {
+        "from": "lb",
+        "to": "appB",
+        "heads": "end",
+        "label": "half"
+      },
+      "ad": {
+        "from": "appA",
+        "to": "db",
+        "heads": "both",
+        "label": "read + write"
+      },
+      "bd": {
+        "from": "appB",
+        "to": "db",
+        "heads": "both",
+        "label": "read + write"
+      }
+    },
+    "flows": [
+      {
+        "route": [
+          "ul",
+          "la"
+        ],
+        "rate": 0.8,
+        "kind": "req"
+      },
+      {
+        "route": [
+          "ul",
+          "lb2"
+        ],
+        "rate": 0.8,
+        "kind": "req"
+      }
+    ]
+  },
+  "targets": {
+    "lb": {
+      "name": "Load balancer",
+      "right": true,
+      "title": "Single point of failure",
+      "why": [
+        "Every request passes through this one balancer. If it fails, the shop goes dark even though both app servers are healthy.",
+        "A second balancer or a managed front door removes this dependency."
+      ],
+      "see": "load-balancing/3"
+    },
+    "db": {
+      "name": "Database",
+      "right": true,
+      "title": "Single point of failure",
+      "why": [
+        "Both app servers read and write the same database. There is no replica and no failover.",
+        "Its failure takes every read and every write with it, which is a full outage rather than a slower site."
+      ],
+      "see": "replication-sharding/2"
+    },
+    "dns": {
+      "name": "DNS",
+      "right": true,
+      "title": "Single point of failure",
+      "why": [
+        "Every visit begins with this lookup, and the domain has only one authoritative name server.",
+        "If it disappears, users cannot resolve the shop's name at all, no matter how healthy the servers are."
+      ],
+      "see": "request-lifecycle/2"
+    },
+    "appA": {
+      "name": "App server A",
+      "right": false,
+      "title": "Still standing",
+      "why": [
+        "App B sits behind the same balancer. Losing A halves capacity, but requests can still be served.",
+        "This is redundancy working as intended."
+      ],
+      "see": "load-balancing/2"
+    },
+    "appB": {
+      "name": "App server B",
+      "right": false,
+      "title": "Still standing",
+      "why": [
+        "App A can carry the traffic while B is replaced. The health check removes B and the site keeps running.",
+        "One failed server is a capacity problem, not an outage."
+      ],
+      "see": "load-balancing/7"
+    }
+  }
+}

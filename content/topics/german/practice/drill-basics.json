@@ -1,0 +1,23 @@
+{
+  "id": "drill-basics",
+  "kind": "drill",
+  "title": "Drill: five quick counts",
+  "blurb": "Five exact counts on German genders, articles, spelling and register.",
+  "lesson": "nouns-articles",
+  "minutes": 4,
+  "rule": "Count exactly; there is no partial credit.",
+  "handy": [
+    "Three genders: der, die, das",
+    "die Zeitung and die Tür are feminine; das Mädchen is neuter",
+    "der, die, das, die — four words",
+    "Grüße: G-r-ü-ß-e",
+    "du and ich are informal; Sie is formal"
+  ],
+  "questions": [
+    { "q": "How many grammatical genders does German have?", "unit": "genders", "answer": 3 },
+    { "q": "How many of these nouns are feminine: die Zeitung, das Mädchen, die Tür?", "unit": "nouns", "answer": 2 },
+    { "q": "How many words are in the nominative article series der, die, das, die?", "unit": "words", "answer": 4 },
+    { "q": "How many letters does Grüße have? Count ß as one letter.", "unit": "letters", "answer": 5 },
+    { "q": "How many of these pronouns are formal: du, Sie, ich?", "unit": "formal pronouns", "answer": 1 }
+  ]
+}

@@ -1,0 +1,1095 @@
+{
+  "id": "caching",
+  "title": "Caching",
+  "summary": "Serve the same answer from memory, then keep that copy honest.",
+  "minutes": 10,
+  "level": "beginner",
+  "metrics": [
+    {
+      "key": "hitRate",
+      "label": "Hit rate",
+      "fmt": "pct"
+    },
+    {
+      "key": "dbLoad",
+      "label": "DB load",
+      "fmt": "pct"
+    },
+    {
+      "key": "p95",
+      "label": "p95",
+      "fmt": "ms"
+    },
+    {
+      "key": "fresh",
+      "label": "Fresh",
+      "fmt": "text"
+    }
+  ],
+  "goals": [
+    {
+      "text": "See why repeated reads waste a database",
+      "step": 1
+    },
+    {
+      "text": "Explain what a cache hit avoids",
+      "step": 3
+    },
+    {
+      "text": "Name the cost of a stale copy",
+      "step": 4
+    },
+    {
+      "text": "Choose a TTL and invalidate on writes",
+      "step": 5
+    },
+    {
+      "text": "Recognize a cache stampede",
+      "step": 7
+    }
+  ],
+  "steps": [
+    {
+      "short": "The product page",
+      "chapter": "setup",
+      "title": "The same page, again and again",
+      "body": [
+        "A shop's product page is read far more often than it changes. Twelve thousand shoppers open the same forty products, and every view asks the database to rebuild the page.",
+        "The page is correct every time. It is also slow in a way that grows with every visitor."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "The fastest read is the one you never send to the database."
+      },
+      "changes": [
+        "+ Shoppers",
+        "+ Shop app"
+      ],
+      "metrics": {
+        "hitRate": 0,
+        "dbLoad": 100,
+        "p95": 320,
+        "fresh": "—"
+      },
+      "scene": {
+        "entities": {
+          "users": {
+            "type": "people",
+            "x": -12.14,
+            "y": -9.29,
+            "count": 12000,
+            "label": "shoppers",
+            "color": "green"
+          },
+          "app": {
+            "type": "block",
+            "x": -5.71,
+            "y": -5.71,
+            "label": "Shop",
+            "glyph": "server",
+            "color": "blue"
+          }
+        },
+        "links": {
+          "ua": {
+            "from": "users",
+            "to": "app",
+            "heads": "end",
+            "label": "views"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "ua"
+            ],
+            "rate": 1,
+            "kind": "req"
+          }
+        ]
+      }
+    },
+    {
+      "short": "The hot page",
+      "chapter": "problem",
+      "title": "One product goes viral",
+      "body": [
+        "One product goes viral. At 9,000 reads per second, the database spends nearly all its time rebuilding the same page.",
+        "The work is repeated because each request starts from zero. Repetition is cheap for one user and ruinous for a crowd."
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "The same answer should not be rebuilt for every reader."
+      },
+      "changes": [
+        "+ Product database",
+        "~ DB load — → 100%"
+      ],
+      "metrics": {
+        "hitRate": 0,
+        "dbLoad": 100,
+        "p95": 320,
+        "fresh": "—"
+      },
+      "scene": {
+        "entities": {
+          "users": {
+            "type": "people",
+            "x": -12.14,
+            "y": -9.29,
+            "count": 12000,
+            "label": "shoppers",
+            "color": "green"
+          },
+          "app": {
+            "type": "block",
+            "x": -5.71,
+            "y": -5.71,
+            "label": "Shop",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "db": {
+            "type": "db",
+            "x": 5,
+            "y": 5,
+            "label": "products",
+            "color": "violet"
+          }
+        },
+        "links": {
+          "ua": {
+            "from": "users",
+            "to": "app",
+            "heads": "end",
+            "label": "views"
+          },
+          "ad": {
+            "from": "app",
+            "to": "db",
+            "heads": "end",
+            "label": "every read"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "ua",
+              "ad"
+            ],
+            "rate": 1.1,
+            "kind": "heavy"
+          }
+        ]
+      }
+    },
+    {
+      "short": "The cache",
+      "chapter": "solution",
+      "title": "Add a cache in the middle",
+      "body": [
+        "Put a cache between the shop and the database. On a read, the app asks the cache first; only a miss goes on to the database.",
+        "The first request still pays full price. Every later request for the same product can be answered from memory."
+      ],
+      "callout": {
+        "kind": "tip",
+        "text": "A cache is a bet that the same question will be asked again."
+      },
+      "changes": [
+        "+ Cache",
+        "~ Fresh — → yes"
+      ],
+      "metrics": {
+        "hitRate": 0,
+        "dbLoad": 100,
+        "p95": 320,
+        "fresh": "yes"
+      },
+      "scene": {
+        "entities": {
+          "users": {
+            "type": "people",
+            "x": -12.14,
+            "y": -9.29,
+            "count": 12000,
+            "label": "shoppers",
+            "color": "green"
+          },
+          "app": {
+            "type": "block",
+            "x": -5.71,
+            "y": -5.71,
+            "label": "Shop",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "cache": {
+            "type": "block",
+            "x": -0.71,
+            "y": -0.71,
+            "label": "Cache",
+            "glyph": "bolt",
+            "color": "amber"
+          },
+          "db": {
+            "type": "db",
+            "x": 5,
+            "y": 5,
+            "label": "products",
+            "color": "violet"
+          }
+        },
+        "links": {
+          "ua": {
+            "from": "users",
+            "to": "app",
+            "heads": "end",
+            "label": "views"
+          },
+          "ac": {
+            "from": "app",
+            "to": "cache",
+            "heads": "both",
+            "label": "read",
+            "style": "dashed"
+          },
+          "cd": {
+            "from": "cache",
+            "to": "db",
+            "heads": "end",
+            "label": "on miss"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "ac",
+              "cd"
+            ],
+            "rate": 1,
+            "kind": "req"
+          }
+        ]
+      }
+    },
+    {
+      "short": "The hit",
+      "chapter": "technique",
+      "title": "The second reader hits",
+      "body": [
+        "The second reader gets a hit. The cache returns the stored page in a few milliseconds, and the database sees nothing.",
+        "With an 85% hit rate, the database sees only the misses; the p95 drops to 60 ms, and everyone gets the same page."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "Hit rate is the whole economics of a cache."
+      },
+      "changes": [
+        "~ Hit rate 0% → 85%",
+        "~ DB load 100% → 15%",
+        "~ p95 320 → 60 ms"
+      ],
+      "metrics": {
+        "hitRate": 85,
+        "dbLoad": 15,
+        "p95": 60,
+        "fresh": "yes"
+      },
+      "scene": {
+        "entities": {
+          "users": {
+            "type": "people",
+            "x": -12.14,
+            "y": -9.29,
+            "count": 12000,
+            "label": "shoppers",
+            "color": "green"
+          },
+          "app": {
+            "type": "block",
+            "x": -5.71,
+            "y": -5.71,
+            "label": "Shop",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "cache": {
+            "type": "block",
+            "x": -0.71,
+            "y": -0.71,
+            "label": "Cache",
+            "glyph": "bolt",
+            "color": "amber",
+            "tags": [
+              {
+                "text": "85% hits",
+                "tone": "green"
+              }
+            ]
+          },
+          "db": {
+            "type": "db",
+            "x": 5,
+            "y": 5,
+            "label": "products",
+            "color": "violet"
+          }
+        },
+        "links": {
+          "ua": {
+            "from": "users",
+            "to": "app",
+            "heads": "end",
+            "label": "views"
+          },
+          "ac": {
+            "from": "app",
+            "to": "cache",
+            "heads": "both",
+            "label": "hit",
+            "style": "dashed"
+          },
+          "cd": {
+            "from": "cache",
+            "to": "db",
+            "heads": "end",
+            "label": "on miss"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "ac"
+            ],
+            "rate": 1.2,
+            "kind": "res",
+            "bounce": true
+          }
+        ]
+      }
+    },
+    {
+      "short": "The stale price",
+      "chapter": "problem",
+      "title": "The cache serves yesterday",
+      "body": [
+        "The shop cuts a price, but the cache still serves yesterday's page. A customer sees the old number and the checkout disagrees.",
+        "A cache is a copy. Every copy needs a rule for when it stops being true, and 'never' is not a rule."
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "Stale data is the price of skipping the database."
+      },
+      "changes": [
+        "~ Cache holds a stale page",
+        "~ Fresh yes → no"
+      ],
+      "metrics": {
+        "hitRate": 85,
+        "dbLoad": 15,
+        "p95": 60,
+        "fresh": "no (10 min old)"
+      },
+      "scene": {
+        "entities": {
+          "users": {
+            "type": "people",
+            "x": -12.14,
+            "y": -9.29,
+            "count": 12000,
+            "label": "shoppers",
+            "color": "green"
+          },
+          "app": {
+            "type": "block",
+            "x": -5.71,
+            "y": -5.71,
+            "label": "Shop",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "cache": {
+            "type": "block",
+            "x": -0.71,
+            "y": -0.71,
+            "label": "Cache",
+            "glyph": "bolt",
+            "color": "red",
+            "tags": [
+              {
+                "text": "stale",
+                "tone": "red"
+              }
+            ]
+          },
+          "db": {
+            "type": "db",
+            "x": 5,
+            "y": 5,
+            "label": "products",
+            "color": "violet"
+          }
+        },
+        "links": {
+          "ua": {
+            "from": "users",
+            "to": "app",
+            "heads": "end",
+            "label": "views"
+          },
+          "ac": {
+            "from": "app",
+            "to": "cache",
+            "heads": "both",
+            "label": "hit",
+            "style": "dashed"
+          },
+          "cd": {
+            "from": "cache",
+            "to": "db",
+            "heads": "end",
+            "label": "on miss"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "ac"
+            ],
+            "rate": 1.2,
+            "kind": "res",
+            "bounce": true
+          }
+        ]
+      }
+    },
+    {
+      "short": "TTL",
+      "chapter": "solution",
+      "title": "Give the copy an expiry",
+      "body": [
+        "Give every entry a time to live. After 60 seconds the cache throws the page away, and the next read rebuilds it from the database.",
+        "The price is fresh within a minute; the cost is a periodic miss. Shorter TTL means fresher pages and a busier database."
+      ],
+      "callout": {
+        "kind": "tip",
+        "text": "Pick the longest TTL your users can tolerate, not the shortest you can afford."
+      },
+      "changes": [
+        "+ TTL note",
+        "~ Fresh no → yes",
+        "~ Hit rate 85% → 70%",
+        "~ DB load 15% → 30%"
+      ],
+      "metrics": {
+        "hitRate": 70,
+        "dbLoad": 30,
+        "p95": 70,
+        "fresh": "yes"
+      },
+      "scene": {
+        "entities": {
+          "users": {
+            "type": "people",
+            "x": -12.14,
+            "y": -9.29,
+            "count": 12000,
+            "label": "shoppers",
+            "color": "green"
+          },
+          "app": {
+            "type": "block",
+            "x": -5.71,
+            "y": -5.71,
+            "label": "Shop",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "cache": {
+            "type": "block",
+            "x": -0.71,
+            "y": -0.71,
+            "label": "Cache",
+            "glyph": "bolt",
+            "color": "amber",
+            "tags": [
+              {
+                "text": "TTL 60 s",
+                "tone": "blue"
+              }
+            ]
+          },
+          "db": {
+            "type": "db",
+            "x": 5,
+            "y": 5,
+            "label": "products",
+            "color": "violet"
+          },
+          "ttl": {
+            "type": "term",
+            "x": -3.57,
+            "y": -17.86,
+            "label": "expiry is a promise"
+          }
+        },
+        "links": {
+          "ua": {
+            "from": "users",
+            "to": "app",
+            "heads": "end",
+            "label": "views"
+          },
+          "ac": {
+            "from": "app",
+            "to": "cache",
+            "heads": "both",
+            "label": "read",
+            "style": "dashed"
+          },
+          "cd": {
+            "from": "cache",
+            "to": "db",
+            "heads": "end",
+            "label": "on miss"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "ac",
+              "cd"
+            ],
+            "rate": 0.9,
+            "kind": "req"
+          }
+        ]
+      }
+    },
+    {
+      "short": "Cache-aside",
+      "chapter": "technique",
+      "title": "Who fills and who clears",
+      "body": [
+        "In a cache-aside design the app owns the logic: read from cache, fall back to the database, then fill the cache.",
+        "On a write, update the database first, then delete the cache key. The next read rebuilds it with the new value."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "Delete on write beats overwrite: it avoids racing writers."
+      },
+      "changes": [
+        "+ Cache-aside card"
+      ],
+      "metrics": {
+        "hitRate": 70,
+        "dbLoad": 30,
+        "p95": 70,
+        "fresh": "yes"
+      },
+      "scene": {
+        "entities": {
+          "users": {
+            "type": "people",
+            "x": -12.14,
+            "y": -9.29,
+            "count": 12000,
+            "label": "shoppers",
+            "color": "green"
+          },
+          "app": {
+            "type": "block",
+            "x": -5.71,
+            "y": -5.71,
+            "label": "Shop",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "cache": {
+            "type": "block",
+            "x": -0.71,
+            "y": -0.71,
+            "label": "Cache",
+            "glyph": "bolt",
+            "color": "amber",
+            "tags": [
+              {
+                "text": "TTL 60 s",
+                "tone": "blue"
+              }
+            ]
+          },
+          "db": {
+            "type": "db",
+            "x": 5,
+            "y": 5,
+            "label": "products",
+            "color": "violet"
+          },
+          "ttl": {
+            "type": "term",
+            "x": -3.57,
+            "y": -17.86,
+            "label": "expiry is a promise"
+          },
+          "aside": {
+            "type": "card",
+            "x": -15.71,
+            "y": 15.71,
+            "title": "Cache-aside",
+            "lines": [
+              "read: cache → database → fill",
+              "write: database first",
+              "then delete the key"
+            ],
+            "glyph": "book",
+            "color": "paper",
+            "dock": "br"
+          }
+        },
+        "links": {
+          "ua": {
+            "from": "users",
+            "to": "app",
+            "heads": "end",
+            "label": "views"
+          },
+          "ac": {
+            "from": "app",
+            "to": "cache",
+            "heads": "both",
+            "label": "read",
+            "style": "dashed"
+          },
+          "cd": {
+            "from": "cache",
+            "to": "db",
+            "heads": "end",
+            "label": "on miss"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "ac",
+              "cd"
+            ],
+            "rate": 0.9,
+            "kind": "req"
+          }
+        ]
+      }
+    },
+    {
+      "short": "The stampede",
+      "chapter": "problem",
+      "title": "One key expires at noon",
+      "body": [
+        "The hottest key expires at noon. A thousand requests miss at once, and all of them run the same expensive query.",
+        "The cache was supposed to protect the database; for a moment it concentrates the load. That is a stampede."
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "One expiring key can become a denial-of-service attack."
+      },
+      "changes": [
+        "+ Waiting queue",
+        "~ Cache expired",
+        "~ DB load 30% → 100%",
+        "~ p95 70 → 900 ms"
+      ],
+      "metrics": {
+        "hitRate": 70,
+        "dbLoad": 100,
+        "p95": 900,
+        "fresh": "yes"
+      },
+      "scene": {
+        "entities": {
+          "users": {
+            "type": "people",
+            "x": -12.14,
+            "y": -9.29,
+            "count": 12000,
+            "label": "shoppers",
+            "color": "green"
+          },
+          "app": {
+            "type": "block",
+            "x": -5.71,
+            "y": -5.71,
+            "label": "Shop",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "cache": {
+            "type": "block",
+            "x": -0.71,
+            "y": -0.71,
+            "label": "Cache",
+            "glyph": "bolt",
+            "color": "red",
+            "tags": [
+              {
+                "text": "expired",
+                "tone": "red"
+              }
+            ]
+          },
+          "db": {
+            "type": "db",
+            "x": 5,
+            "y": 5,
+            "label": "products",
+            "color": "violet"
+          },
+          "ttl": {
+            "type": "term",
+            "x": -3.57,
+            "y": -17.86,
+            "label": "expiry is a promise"
+          },
+          "aside": {
+            "type": "card",
+            "x": -15.71,
+            "y": 15.71,
+            "title": "Cache-aside",
+            "lines": [
+              "read: cache → database → fill",
+              "write: database first",
+              "then delete the key"
+            ],
+            "glyph": "book",
+            "color": "paper",
+            "dock": "br"
+          },
+          "queue": {
+            "type": "queue",
+            "x": 9.29,
+            "y": -5,
+            "label": "misses",
+            "items": [
+              "req",
+              "req",
+              "req",
+              "req"
+            ],
+            "color": "orange"
+          }
+        },
+        "links": {
+          "ua": {
+            "from": "users",
+            "to": "app",
+            "heads": "end",
+            "label": "views"
+          },
+          "ac": {
+            "from": "app",
+            "to": "cache",
+            "heads": "both",
+            "label": "read",
+            "style": "dashed"
+          },
+          "cd": {
+            "from": "cache",
+            "to": "db",
+            "heads": "end",
+            "label": "on miss"
+          },
+          "aq": {
+            "from": "app",
+            "to": "queue",
+            "heads": "end",
+            "label": "piles up"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "ac"
+            ],
+            "rate": 0.8,
+            "kind": "req"
+          },
+          {
+            "route": [
+              "aq"
+            ],
+            "rate": 0.9,
+            "kind": "heavy",
+            "bounce": true
+          },
+          {
+            "route": [
+              "ac",
+              "cd"
+            ],
+            "rate": 0.8,
+            "kind": "heavy"
+          }
+        ]
+      }
+    },
+    {
+      "short": "Jitter",
+      "chapter": "solution",
+      "title": "Break the synchrony",
+      "body": [
+        "Spread expiry times with a little randomness, and refresh hot keys before they vanish. A background refresher keeps the popular page warm while the old copy still serves.",
+        "Misses stop arriving together, the hit rate climbs to 88%, and the database load settles at 40%."
+      ],
+      "callout": {
+        "kind": "tip",
+        "text": "Jitter turns one synchronized miss into a gentle trickle."
+      },
+      "changes": [
+        "~ Cache gets jittered TTL",
+        "~ Queue drained",
+        "~ Hit rate 70% → 88%",
+        "~ p95 900 → 80 ms"
+      ],
+      "metrics": {
+        "hitRate": 88,
+        "dbLoad": 40,
+        "p95": 80,
+        "fresh": "yes"
+      },
+      "scene": {
+        "entities": {
+          "users": {
+            "type": "people",
+            "x": -12.14,
+            "y": -9.29,
+            "count": 12000,
+            "label": "shoppers",
+            "color": "green"
+          },
+          "app": {
+            "type": "block",
+            "x": -5.71,
+            "y": -5.71,
+            "label": "Shop",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "cache": {
+            "type": "block",
+            "x": -0.71,
+            "y": -0.71,
+            "label": "Cache",
+            "glyph": "bolt",
+            "color": "amber",
+            "tags": [
+              {
+                "text": "TTL + jitter",
+                "tone": "green"
+              }
+            ]
+          },
+          "db": {
+            "type": "db",
+            "x": 5,
+            "y": 5,
+            "label": "products",
+            "color": "violet"
+          },
+          "ttl": {
+            "type": "term",
+            "x": -3.57,
+            "y": -17.86,
+            "label": "expiry is a promise"
+          },
+          "aside": {
+            "type": "card",
+            "x": -15.71,
+            "y": 15.71,
+            "title": "Cache-aside",
+            "lines": [
+              "read: cache → database → fill",
+              "write: database first",
+              "then delete the key"
+            ],
+            "glyph": "book",
+            "color": "paper",
+            "dock": "br"
+          },
+          "queue": {
+            "type": "queue",
+            "x": 9.29,
+            "y": -5,
+            "label": "drained",
+            "items": [
+              "req"
+            ],
+            "color": "green"
+          }
+        },
+        "links": {
+          "ua": {
+            "from": "users",
+            "to": "app",
+            "heads": "end",
+            "label": "views"
+          },
+          "ac": {
+            "from": "app",
+            "to": "cache",
+            "heads": "both",
+            "label": "hit",
+            "style": "dashed"
+          },
+          "cd": {
+            "from": "cache",
+            "to": "db",
+            "heads": "end",
+            "label": "on miss"
+          },
+          "aq": {
+            "from": "app",
+            "to": "queue",
+            "heads": "end",
+            "label": "spill"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "ac"
+            ],
+            "rate": 1.2,
+            "kind": "res",
+            "bounce": true
+          }
+        ]
+      }
+    },
+    {
+      "short": "Recap",
+      "chapter": "recap",
+      "title": "Recap",
+      "body": [
+        "Caching is a bet on repetition: store the answer close, and skip the database when the same question returns.",
+        "But a copy can be wrong. TTLs, invalidation on write, and jitter keep it honest; hit rate and staleness are the two numbers to watch."
+      ],
+      "callout": {
+        "kind": "next",
+        "text": "Coming up: replication and sharding — what to do when one database is still too much."
+      },
+      "metrics": {
+        "hitRate": 88,
+        "dbLoad": 40,
+        "p95": 80,
+        "fresh": "yes"
+      },
+      "scene": {
+        "entities": {
+          "users": {
+            "type": "people",
+            "x": -12.14,
+            "y": -9.29,
+            "count": 12000,
+            "label": "shoppers",
+            "color": "green"
+          },
+          "app": {
+            "type": "block",
+            "x": -5.71,
+            "y": -5.71,
+            "label": "Shop",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "cache": {
+            "type": "block",
+            "x": -0.71,
+            "y": -0.71,
+            "label": "Cache",
+            "glyph": "bolt",
+            "color": "amber",
+            "tags": [
+              {
+                "text": "TTL + jitter",
+                "tone": "green"
+              }
+            ]
+          },
+          "db": {
+            "type": "db",
+            "x": 5,
+            "y": 5,
+            "label": "products",
+            "color": "violet"
+          },
+          "ttl": {
+            "type": "term",
+            "x": -3.57,
+            "y": -17.86,
+            "label": "expiry is a promise"
+          },
+          "aside": {
+            "type": "card",
+            "x": -15.71,
+            "y": 15.71,
+            "title": "Cache-aside",
+            "lines": [
+              "read: cache → database → fill",
+              "write: database first",
+              "then delete the key"
+            ],
+            "glyph": "book",
+            "color": "paper",
+            "dock": "br"
+          },
+          "queue": {
+            "type": "queue",
+            "x": 9.29,
+            "y": -5,
+            "label": "drained",
+            "items": [
+              "req"
+            ],
+            "color": "green"
+          }
+        },
+        "links": {
+          "ua": {
+            "from": "users",
+            "to": "app",
+            "heads": "end",
+            "label": "views"
+          },
+          "ac": {
+            "from": "app",
+            "to": "cache",
+            "heads": "both",
+            "label": "hit",
+            "style": "dashed"
+          },
+          "cd": {
+            "from": "cache",
+            "to": "db",
+            "heads": "end",
+            "label": "on miss"
+          },
+          "aq": {
+            "from": "app",
+            "to": "queue",
+            "heads": "end",
+            "label": "spill"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "ac"
+            ],
+            "rate": 1.2,
+            "kind": "res",
+            "bounce": true
+          }
+        ]
+      }
+    }
+  ]
+}

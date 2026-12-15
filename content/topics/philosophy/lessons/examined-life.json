@@ -1,0 +1,805 @@
+{
+  "id": "examined-life",
+  "title": "The Examined Life",
+  "summary": "Socrates turned questioning into a method and paid for it. What the examined life asks of us, and what it cost him.",
+  "minutes": 8,
+  "level": "beginner",
+  "metrics": [
+    {
+      "key": "questions",
+      "label": "Questions",
+      "fmt": "count"
+    },
+    {
+      "key": "humility",
+      "label": "Humility",
+      "fmt": "pct"
+    },
+    {
+      "key": "cost",
+      "label": "Cost",
+      "fmt": "text"
+    }
+  ],
+  "goals": [
+    {
+      "text": "Explain why the oracle's answer unsettled Socrates",
+      "step": 0
+    },
+    {
+      "text": "Describe the elenchus in three moves",
+      "step": 3
+    },
+    {
+      "text": "Say what aporia is",
+      "step": 4
+    },
+    {
+      "text": "Name what the examined life cost Socrates",
+      "step": 5
+    },
+    {
+      "text": "Put the examined life into a question you can ask yourself",
+      "step": 7
+    }
+  ],
+  "steps": [
+    {
+      "short": "The oracle's answer",
+      "chapter": "setup",
+      "title": "The oracle's answer",
+      "body": [
+        "Plato tells us that Socrates' friend Chaerephon asked the oracle at Delphi whether anyone was wiser than Socrates. The answer was no. Socrates was puzzled rather than pleased.",
+        "He knew he lacked wisdom, so why would a god say otherwise? He decided to test the claim by questioning people who seemed wise."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "A claim from authority is still a claim; it can be examined."
+      },
+      "metrics": {
+        "questions": 1,
+        "humility": 40,
+        "cost": "none yet"
+      },
+      "scene": {
+        "entities": {
+          "socrates": {
+            "type": "people",
+            "x": -12.86,
+            "y": -10,
+            "label": "Socrates",
+            "count": 1
+          },
+          "oracle": {
+            "type": "quote",
+            "x": 9.29,
+            "y": 12.14,
+            "lines": [
+              "No one is wiser",
+              "than Socrates."
+            ],
+            "sub": "Plato, Apology"
+          }
+        },
+        "links": {
+          "ask": {
+            "from": "socrates",
+            "to": "oracle",
+            "heads": "end",
+            "label": "asks"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Testing the wise",
+      "chapter": "problem",
+      "title": "Testing the wise",
+      "body": [
+        "Socrates went to a politician, then a poet, then a craftsman. Each seemed wise to others, and each, under questioning, could not explain what he claimed to know.",
+        "The pattern repeated: confidence survived right up to the first few questions. Socrates concluded that his only advantage was knowing he did not know."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "The first result of questioning is often the discovery of a gap."
+      },
+      "changes": [
+        "+ The people who seemed wise",
+        "~ Questions 1 → 6"
+      ],
+      "metrics": {
+        "questions": 6,
+        "humility": 55,
+        "cost": "none yet"
+      },
+      "scene": {
+        "entities": {
+          "socrates": {
+            "type": "people",
+            "x": -12.86,
+            "y": -10,
+            "label": "Socrates",
+            "count": 1
+          },
+          "oracle": {
+            "type": "quote",
+            "x": 9.29,
+            "y": 12.14,
+            "lines": [
+              "No one is wiser",
+              "than Socrates."
+            ],
+            "sub": "Plato, Apology"
+          },
+          "experts": {
+            "type": "people",
+            "x": -2.14,
+            "y": -16.43,
+            "count": 3,
+            "label": "the confident"
+          }
+        },
+        "links": {
+          "ask": {
+            "from": "socrates",
+            "to": "oracle",
+            "heads": "end",
+            "label": "asks"
+          },
+          "test": {
+            "from": "socrates",
+            "to": "experts",
+            "heads": "end",
+            "label": "questions"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "The social bill",
+      "chapter": "problem",
+      "title": "The social bill",
+      "body": [
+        "The people he questioned did not thank him. They were embarrassed in front of others, and some became enemies. Socrates says the young men copied him and enjoyed the sport.",
+        "Questioning can look like rudeness, especially when the questioner has no title. The method has a social bill."
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "A good question can still be an unwelcome one."
+      },
+      "changes": [
+        "+ The social cost",
+        "~ Humility 55% → 60%",
+        "~ Cost none yet → reputation"
+      ],
+      "metrics": {
+        "questions": 6,
+        "humility": 60,
+        "cost": "reputation"
+      },
+      "scene": {
+        "entities": {
+          "socrates": {
+            "type": "people",
+            "x": -12.86,
+            "y": -10,
+            "label": "Socrates",
+            "count": 1
+          },
+          "oracle": {
+            "type": "quote",
+            "x": 9.29,
+            "y": 12.14,
+            "lines": [
+              "No one is wiser",
+              "than Socrates."
+            ],
+            "sub": "Plato, Apology"
+          },
+          "experts": {
+            "type": "people",
+            "x": -2.14,
+            "y": -16.43,
+            "count": 3,
+            "label": "the confident"
+          },
+          "cost": {
+            "type": "card",
+            "x": -15.71,
+            "y": 15.71,
+            "title": "The social bill",
+            "lines": [
+              "Embarrassed men.",
+              "New enemies."
+            ],
+            "glyph": "bolt",
+            "color": "red"
+          }
+        },
+        "links": {
+          "ask": {
+            "from": "socrates",
+            "to": "oracle",
+            "heads": "end",
+            "label": "asks"
+          },
+          "test": {
+            "from": "socrates",
+            "to": "experts",
+            "heads": "end",
+            "label": "questions"
+          },
+          "resent": {
+            "from": "experts",
+            "to": "cost",
+            "heads": "end",
+            "label": "resents",
+            "style": "dashed"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "The elenchus",
+      "chapter": "technique",
+      "title": "The elenchus",
+      "body": [
+        "The method is simple enough to describe. Ask a question; take the answer seriously; draw out its consequences; and see whether they contradict something else the person believes.",
+        "When they do, the belief must be revised. The <span class=\"term\">elenchus</span> is not a trap; it is a shared test of consistency."
+      ],
+      "callout": {
+        "kind": "tip",
+        "text": "Test a belief by following it to where it leads, not by attacking the person who holds it."
+      },
+      "changes": [
+        "+ The method",
+        "~ Humility 60% → 70%"
+      ],
+      "metrics": {
+        "questions": 8,
+        "humility": 70,
+        "cost": "reputation"
+      },
+      "scene": {
+        "entities": {
+          "socrates": {
+            "type": "people",
+            "x": -12.86,
+            "y": -10,
+            "label": "Socrates",
+            "count": 1
+          },
+          "oracle": {
+            "type": "quote",
+            "x": 9.29,
+            "y": 12.14,
+            "lines": [
+              "No one is wiser",
+              "than Socrates."
+            ],
+            "sub": "Plato, Apology"
+          },
+          "experts": {
+            "type": "people",
+            "x": -2.14,
+            "y": -16.43,
+            "count": 3,
+            "label": "the confident"
+          },
+          "cost": {
+            "type": "card",
+            "x": -15.71,
+            "y": 15.71,
+            "title": "The social bill",
+            "lines": [
+              "Embarrassed men.",
+              "New enemies."
+            ],
+            "glyph": "bolt",
+            "color": "red"
+          },
+          "elenchus": {
+            "type": "card",
+            "x": -24.29,
+            "y": 1.43,
+            "title": "The elenchus",
+            "lines": [
+              "Ask.",
+              "Draw out the consequences.",
+              "Test consistency."
+            ],
+            "glyph": "search",
+            "color": "blue"
+          }
+        },
+        "links": {
+          "ask": {
+            "from": "socrates",
+            "to": "oracle",
+            "heads": "end",
+            "label": "asks"
+          },
+          "test": {
+            "from": "socrates",
+            "to": "experts",
+            "heads": "end",
+            "label": "questions"
+          },
+          "resent": {
+            "from": "experts",
+            "to": "cost",
+            "heads": "end",
+            "label": "resents",
+            "style": "dashed"
+          },
+          "method": {
+            "from": "socrates",
+            "to": "elenchus",
+            "heads": "end",
+            "label": "uses"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Aporia, not victory",
+      "chapter": "solution",
+      "title": "Aporia, not victory",
+      "body": [
+        "The typical dialogue ends without a definition. Socrates rarely supplies the answer; the company arrives at <span class=\"term\">aporia</span>, a state of knowing they do not know.",
+        "That is the gain. Once false confidence is cleared, inquiry can begin on honest ground."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "Recognized ignorance is not the same as ignorance; it has been tested."
+      },
+      "changes": [
+        "+ The result",
+        "~ Humility 70% → 85%"
+      ],
+      "metrics": {
+        "questions": 9,
+        "humility": 85,
+        "cost": "reputation"
+      },
+      "scene": {
+        "entities": {
+          "socrates": {
+            "type": "people",
+            "x": -12.86,
+            "y": -10,
+            "label": "Socrates",
+            "count": 1
+          },
+          "oracle": {
+            "type": "quote",
+            "x": 9.29,
+            "y": 12.14,
+            "lines": [
+              "No one is wiser",
+              "than Socrates."
+            ],
+            "sub": "Plato, Apology"
+          },
+          "experts": {
+            "type": "people",
+            "x": -2.14,
+            "y": -16.43,
+            "count": 3,
+            "label": "the confident"
+          },
+          "cost": {
+            "type": "card",
+            "x": -15.71,
+            "y": 15.71,
+            "title": "The social bill",
+            "lines": [
+              "Embarrassed men.",
+              "New enemies."
+            ],
+            "glyph": "bolt",
+            "color": "red"
+          },
+          "elenchus": {
+            "type": "card",
+            "x": -24.29,
+            "y": 1.43,
+            "title": "The elenchus",
+            "lines": [
+              "Ask.",
+              "Draw out the consequences.",
+              "Test consistency."
+            ],
+            "glyph": "search",
+            "color": "blue"
+          },
+          "aporia": {
+            "type": "term",
+            "x": 18.57,
+            "y": -7.14,
+            "label": "aporia"
+          }
+        },
+        "links": {
+          "ask": {
+            "from": "socrates",
+            "to": "oracle",
+            "heads": "end",
+            "label": "asks"
+          },
+          "test": {
+            "from": "socrates",
+            "to": "experts",
+            "heads": "end",
+            "label": "questions"
+          },
+          "resent": {
+            "from": "experts",
+            "to": "cost",
+            "heads": "end",
+            "label": "resents",
+            "style": "dashed"
+          },
+          "method": {
+            "from": "socrates",
+            "to": "elenchus",
+            "heads": "end",
+            "label": "uses"
+          },
+          "yield": {
+            "from": "elenchus",
+            "to": "aporia",
+            "heads": "end",
+            "label": "yields"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "The hemlock",
+      "chapter": "tradeoff",
+      "title": "The hemlock",
+      "body": [
+        "Athens eventually put Socrates on trial for impiety and corrupting the young. He was convicted and, in 399 BCE, drank hemlock.",
+        "He could have left or flattered the jury. He argued that a life spent avoiding hard questions would not be his life. The method is not free."
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "This is the extreme case, not the normal price. Most examined lives cost less and still cost something."
+      },
+      "changes": [
+        "~ The bill grows",
+        "~ Humility 85% → 90%",
+        "~ Cost reputation → life"
+      ],
+      "metrics": {
+        "questions": 10,
+        "humility": 90,
+        "cost": "life"
+      },
+      "scene": {
+        "entities": {
+          "socrates": {
+            "type": "people",
+            "x": -12.86,
+            "y": -10,
+            "label": "Socrates",
+            "count": 1
+          },
+          "oracle": {
+            "type": "quote",
+            "x": 9.29,
+            "y": 12.14,
+            "lines": [
+              "No one is wiser",
+              "than Socrates."
+            ],
+            "sub": "Plato, Apology"
+          },
+          "experts": {
+            "type": "people",
+            "x": -2.14,
+            "y": -16.43,
+            "count": 3,
+            "label": "the confident"
+          },
+          "cost": {
+            "type": "card",
+            "x": -15.71,
+            "y": 15.71,
+            "title": "The social bill",
+            "lines": [
+              "Embarrassed men.",
+              "New enemies.",
+              "Trial. Hemlock, 399 BCE."
+            ],
+            "glyph": "bolt",
+            "color": "red"
+          },
+          "elenchus": {
+            "type": "card",
+            "x": -24.29,
+            "y": 1.43,
+            "title": "The elenchus",
+            "lines": [
+              "Ask.",
+              "Draw out the consequences.",
+              "Test consistency."
+            ],
+            "glyph": "search",
+            "color": "blue"
+          },
+          "aporia": {
+            "type": "term",
+            "x": 18.57,
+            "y": -7.14,
+            "label": "aporia"
+          }
+        },
+        "links": {
+          "ask": {
+            "from": "socrates",
+            "to": "oracle",
+            "heads": "end",
+            "label": "asks"
+          },
+          "test": {
+            "from": "socrates",
+            "to": "experts",
+            "heads": "end",
+            "label": "questions"
+          },
+          "resent": {
+            "from": "experts",
+            "to": "cost",
+            "heads": "end",
+            "label": "resents",
+            "style": "dashed"
+          },
+          "method": {
+            "from": "socrates",
+            "to": "elenchus",
+            "heads": "end",
+            "label": "uses"
+          },
+          "yield": {
+            "from": "elenchus",
+            "to": "aporia",
+            "heads": "end",
+            "label": "yields"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Worth living",
+      "chapter": "insight",
+      "title": "Worth living",
+      "body": [
+        "Socrates' defense is compressed into one famous sentence: <em>the unexamined life is not worth living</em>. He does not mean that everyone must become a philosopher.",
+        "He means that a life held together by unexamined habits is not fully a human life. The claim is strong, and he paid for it."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "The sentence is a provocation, not a rule: it asks you to test the habits you inherited."
+      },
+      "changes": [
+        "+ The sentence",
+        "~ Humility 90% → 95%"
+      ],
+      "metrics": {
+        "questions": 10,
+        "humility": 95,
+        "cost": "life"
+      },
+      "scene": {
+        "entities": {
+          "socrates": {
+            "type": "people",
+            "x": -12.86,
+            "y": -10,
+            "label": "Socrates",
+            "count": 1
+          },
+          "oracle": {
+            "type": "quote",
+            "x": 9.29,
+            "y": 12.14,
+            "lines": [
+              "No one is wiser",
+              "than Socrates."
+            ],
+            "sub": "Plato, Apology"
+          },
+          "experts": {
+            "type": "people",
+            "x": -2.14,
+            "y": -16.43,
+            "count": 3,
+            "label": "the confident"
+          },
+          "cost": {
+            "type": "card",
+            "x": -15.71,
+            "y": 15.71,
+            "title": "The social bill",
+            "lines": [
+              "Embarrassed men.",
+              "New enemies.",
+              "Trial. Hemlock, 399 BCE."
+            ],
+            "glyph": "bolt",
+            "color": "red"
+          },
+          "elenchus": {
+            "type": "card",
+            "x": -24.29,
+            "y": 1.43,
+            "title": "The elenchus",
+            "lines": [
+              "Ask.",
+              "Draw out the consequences.",
+              "Test consistency."
+            ],
+            "glyph": "search",
+            "color": "blue"
+          },
+          "aporia": {
+            "type": "term",
+            "x": 18.57,
+            "y": -7.14,
+            "label": "aporia"
+          },
+          "maxim": {
+            "type": "quote",
+            "x": 12.86,
+            "y": -12.86,
+            "lines": [
+              "The unexamined life",
+              "is not worth living."
+            ],
+            "sub": "Socrates, in Plato's Apology 38a"
+          }
+        },
+        "links": {
+          "ask": {
+            "from": "socrates",
+            "to": "oracle",
+            "heads": "end",
+            "label": "asks"
+          },
+          "test": {
+            "from": "socrates",
+            "to": "experts",
+            "heads": "end",
+            "label": "questions"
+          },
+          "resent": {
+            "from": "experts",
+            "to": "cost",
+            "heads": "end",
+            "label": "resents",
+            "style": "dashed"
+          },
+          "method": {
+            "from": "socrates",
+            "to": "elenchus",
+            "heads": "end",
+            "label": "uses"
+          },
+          "yield": {
+            "from": "elenchus",
+            "to": "aporia",
+            "heads": "end",
+            "label": "yields"
+          },
+          "defend": {
+            "from": "socrates",
+            "to": "maxim",
+            "heads": "end",
+            "label": "says"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Recap",
+      "chapter": "recap",
+      "title": "Recap",
+      "body": [
+        "Socrates tested wisdom by questioning it, exposed false confidence, and accepted the cost. His method leaves us with a habit rather than a doctrine.",
+        "Ask what you believe, why you believe it, and what would change your mind. That habit is the examined life."
+      ],
+      "callout": {
+        "kind": "next",
+        "text": "Coming up: if we examine everything, what can we still claim to know?"
+      },
+      "metrics": {
+        "questions": 10,
+        "humility": 95,
+        "cost": "life"
+      },
+      "scene": {
+        "entities": {
+          "socrates": {
+            "type": "people",
+            "x": -12.86,
+            "y": -10,
+            "label": "Socrates",
+            "count": 1
+          },
+          "cost": {
+            "type": "card",
+            "x": -15.71,
+            "y": 15.71,
+            "title": "The social bill",
+            "lines": [
+              "Embarrassed men.",
+              "New enemies.",
+              "Trial. Hemlock, 399 BCE."
+            ],
+            "glyph": "bolt",
+            "color": "red"
+          },
+          "elenchus": {
+            "type": "card",
+            "x": -24.29,
+            "y": 1.43,
+            "title": "The elenchus",
+            "lines": [
+              "Ask.",
+              "Draw out the consequences.",
+              "Test consistency."
+            ],
+            "glyph": "search",
+            "color": "blue"
+          },
+          "aporia": {
+            "type": "term",
+            "x": 18.57,
+            "y": -7.14,
+            "label": "aporia"
+          },
+          "maxim": {
+            "type": "quote",
+            "x": 12.86,
+            "y": -12.86,
+            "lines": [
+              "The unexamined life",
+              "is not worth living."
+            ],
+            "sub": "Socrates, in Plato's Apology 38a"
+          }
+        },
+        "links": {
+          "method": {
+            "from": "socrates",
+            "to": "elenchus",
+            "heads": "end",
+            "label": "uses"
+          },
+          "yield": {
+            "from": "elenchus",
+            "to": "aporia",
+            "heads": "end",
+            "label": "yields"
+          },
+          "defend": {
+            "from": "socrates",
+            "to": "maxim",
+            "heads": "end",
+            "label": "says"
+          }
+        },
+        "flows": []
+      }
+    }
+  ]
+}

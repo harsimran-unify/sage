@@ -1,0 +1,127 @@
+{
+  "id": "spot-induction",
+  "kind": "spot",
+  "title": "Spot the weak point: the sun will rise",
+  "blurb": "An argument map of an ordinary prediction. Find the part that does the most work without support.",
+  "lesson": "what-can-we-know",
+  "minutes": 3,
+  "brief": [
+    "Here is an ordinary argument: the sun has risen every day so far; therefore it will rise tomorrow. The steps look obvious, which is why the gap is easy to miss.",
+    "One part of this map is doing work that nothing before it licenses. Find it."
+  ],
+  "ask": "Click the premise that the argument needs but never supports.",
+  "start": {
+    "entities": {
+      "past": {
+        "type": "card",
+        "x": -8,
+        "y": -4,
+        "title": "The record",
+        "lines": [
+          "The sun rose",
+          "every day so far."
+        ],
+        "glyph": "book",
+        "color": "sand"
+      },
+      "future": {
+        "type": "card",
+        "x": 8,
+        "y": 4,
+        "title": "The prediction",
+        "lines": [
+          "The sun will rise",
+          "tomorrow."
+        ],
+        "glyph": "idea",
+        "color": "violet"
+      },
+      "uniformity": {
+        "type": "card",
+        "x": 0,
+        "y": 8,
+        "title": "The bridge",
+        "lines": [
+          "The future will resemble",
+          "the past."
+        ],
+        "glyph": "route",
+        "color": "amber"
+      },
+      "evidence": {
+        "type": "card",
+        "x": 0,
+        "y": -8,
+        "title": "The evidence",
+        "lines": [
+          "Every observation",
+          "is from the past."
+        ],
+        "glyph": "search",
+        "color": "blue"
+      }
+    },
+    "links": {
+      "infer": {
+        "from": "past",
+        "to": "future",
+        "heads": "end",
+        "label": "so"
+      },
+      "bridge": {
+        "from": "uniformity",
+        "to": "future",
+        "heads": "end",
+        "label": "needed for",
+        "style": "dashed"
+      },
+      "supports": {
+        "from": "evidence",
+        "to": "past",
+        "heads": "end",
+        "label": "supports",
+        "style": "dashed"
+      }
+    },
+    "flows": []
+  },
+  "targets": {
+    "past": {
+      "name": "The record",
+      "right": false,
+      "title": "Accurate evidence",
+      "why": [
+        "The record is accurate as far as it goes. The problem is not the observation but what the argument asks it to support."
+      ],
+      "see": "what-can-we-know/7"
+    },
+    "future": {
+      "name": "The prediction",
+      "right": false,
+      "title": "The conclusion",
+      "why": [
+        "This is the conclusion that needs support. Clicking it names the claim, but not the missing support beneath it."
+      ],
+      "see": "what-can-we-know/7"
+    },
+    "uniformity": {
+      "name": "The bridge",
+      "right": true,
+      "title": "The hidden premise",
+      "why": [
+        "The inference needs the premise that the future will resemble the past. That premise is neither observed nor deducible, so the argument assumes exactly what it needs to prove.",
+        "Hume's point is that the gap sits here, in the bridge between past and future."
+      ],
+      "see": "what-can-we-know/7"
+    },
+    "evidence": {
+      "name": "The evidence",
+      "right": false,
+      "title": "A true observation",
+      "why": [
+        "It is true that all our observations are from the past. That describes the input to the argument, not the missing license to project it forward."
+      ],
+      "see": "what-can-we-know/7"
+    }
+  }
+}

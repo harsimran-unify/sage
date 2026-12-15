@@ -1,0 +1,1071 @@
+{
+  "id": "latency-throughput",
+  "title": "Latency & Throughput",
+  "summary": "Why a healthy median can still hide a site that hurts its worst users.",
+  "minutes": 9,
+  "level": "beginner",
+  "metrics": [
+    {
+      "key": "p50",
+      "label": "p50",
+      "fmt": "ms"
+    },
+    {
+      "key": "p99",
+      "label": "p99",
+      "fmt": "ms"
+    },
+    {
+      "key": "throughput",
+      "label": "Throughput",
+      "fmt": "rate"
+    },
+    {
+      "key": "util",
+      "label": "Utilization",
+      "fmt": "pct"
+    }
+  ],
+  "goals": [
+    {
+      "text": "Tell a median apart from a tail",
+      "step": 0
+    },
+    {
+      "text": "Read p50 and p99 on the same chart",
+      "step": 2
+    },
+    {
+      "text": "See utilization push latency upward",
+      "step": 5
+    },
+    {
+      "text": "Use Little's law to size a queue",
+      "step": 7
+    },
+    {
+      "text": "Choose headroom before an outage",
+      "step": 8
+    }
+  ],
+  "steps": [
+    {
+      "short": "The average",
+      "chapter": "setup",
+      "title": "The average looks fine",
+      "body": [
+        "A photo feed serves 18,000 readers. Most requests finish in 45 ms, so the average looks healthy and the dashboard stays green.",
+        "But one user in a hundred waits over a second. This lesson is about the difference between the typical request and the promise you make to everyone."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "An average describes nobody. A percentile describes a group."
+      },
+      "changes": [
+        "+ Readers and the feed app"
+      ],
+      "metrics": {
+        "p50": 45,
+        "p99": 900,
+        "throughput": 800,
+        "util": 35
+      },
+      "scene": {
+        "entities": {
+          "users": {
+            "type": "people",
+            "x": -10.71,
+            "y": -10.71,
+            "count": 18000,
+            "label": "readers",
+            "color": "green"
+          },
+          "app": {
+            "type": "block",
+            "x": -10,
+            "y": -2.86,
+            "label": "App A",
+            "glyph": "server",
+            "color": "blue"
+          }
+        },
+        "links": {
+          "ua": {
+            "from": "users",
+            "to": "app",
+            "heads": "end",
+            "label": "feed"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "ua"
+            ],
+            "rate": 1,
+            "kind": "req"
+          }
+        ]
+      }
+    },
+    {
+      "short": "The slow query",
+      "chapter": "problem",
+      "title": "One query falls off a cliff",
+      "body": [
+        "One feed query hits a photo table without an index. It is fine for most rows, then falls off a cliff for popular accounts.",
+        "The median barely moves. The tail stretches, because a few requests pay for everyone's shortcuts. That is the shape of a tail problem."
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "A healthy median can hide a broken minority."
+      },
+      "changes": [
+        "+ Photo database",
+        "~ p99 900 → 1,200 ms"
+      ],
+      "metrics": {
+        "p50": 45,
+        "p99": 1200,
+        "throughput": 800,
+        "util": 35
+      },
+      "scene": {
+        "entities": {
+          "users": {
+            "type": "people",
+            "x": -10.71,
+            "y": -10.71,
+            "count": 18000,
+            "label": "readers",
+            "color": "green"
+          },
+          "app": {
+            "type": "block",
+            "x": -10,
+            "y": -2.86,
+            "label": "App A",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "db": {
+            "type": "db",
+            "x": 0.71,
+            "y": 0.71,
+            "label": "photos",
+            "color": "violet"
+          }
+        },
+        "links": {
+          "ua": {
+            "from": "users",
+            "to": "app",
+            "heads": "end",
+            "label": "feed"
+          },
+          "ad": {
+            "from": "app",
+            "to": "db",
+            "heads": "end",
+            "label": "query"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "ua",
+              "ad"
+            ],
+            "rate": 1,
+            "kind": "req"
+          }
+        ]
+      }
+    },
+    {
+      "short": "Percentiles",
+      "chapter": "technique",
+      "title": "Sort the requests",
+      "body": [
+        "Sort every request by duration. p50 is the middle one; p99 is the one slower than 99 out of 100.",
+        "The p99 is what your loudest users feel, and often what retries and timeouts amplify. Watch the panel: the tail is the promise."
+      ],
+      "callout": {
+        "kind": "tip",
+        "text": "Measure p50, p95 and p99 separately. One number is never enough."
+      },
+      "changes": [
+        "+ Percentile card"
+      ],
+      "metrics": {
+        "p50": 45,
+        "p99": 1200,
+        "throughput": 800,
+        "util": 35
+      },
+      "scene": {
+        "entities": {
+          "users": {
+            "type": "people",
+            "x": -10.71,
+            "y": -10.71,
+            "count": 18000,
+            "label": "readers",
+            "color": "green"
+          },
+          "app": {
+            "type": "block",
+            "x": -10,
+            "y": -2.86,
+            "label": "App A",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "db": {
+            "type": "db",
+            "x": 0.71,
+            "y": 0.71,
+            "label": "photos",
+            "color": "violet"
+          },
+          "chart": {
+            "type": "card",
+            "x": -15,
+            "y": 15,
+            "title": "Percentiles",
+            "lines": [
+              "p50 — the typical visit",
+              "p99 — 1 in 100 users",
+              "the tail is the promise"
+            ],
+            "glyph": "scale",
+            "color": "paper",
+            "dock": "br"
+          }
+        },
+        "links": {
+          "ua": {
+            "from": "users",
+            "to": "app",
+            "heads": "end",
+            "label": "feed"
+          },
+          "ad": {
+            "from": "app",
+            "to": "db",
+            "heads": "end",
+            "label": "query"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "ua",
+              "ad"
+            ],
+            "rate": 1,
+            "kind": "req"
+          }
+        ]
+      }
+    },
+    {
+      "short": "Growth",
+      "chapter": "problem",
+      "title": "Traffic doubles",
+      "body": [
+        "A launch doubles the feed's traffic overnight. Throughput rises to 1,600 requests per second, and the same two machines now run at 70% utilization.",
+        "Utilization is not a percentage of health. As it approaches the limit, waits grow faster than traffic does."
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "Headroom is not wasted capacity; it is the space that absorbs spikes."
+      },
+      "changes": [
+        "~ 18,000 → 36,000 readers",
+        "~ p99 1,200 → 1,400 ms"
+      ],
+      "metrics": {
+        "p50": 55,
+        "p99": 1400,
+        "throughput": 1600,
+        "util": 70
+      },
+      "scene": {
+        "entities": {
+          "users": {
+            "type": "people",
+            "x": -10.71,
+            "y": -10.71,
+            "count": 36000,
+            "label": "readers",
+            "color": "green"
+          },
+          "app": {
+            "type": "block",
+            "x": -10,
+            "y": -2.86,
+            "label": "App A",
+            "glyph": "server",
+            "color": "blue",
+            "tags": [
+              {
+                "text": "70% busy",
+                "tone": "amber"
+              }
+            ]
+          },
+          "db": {
+            "type": "db",
+            "x": 0.71,
+            "y": 0.71,
+            "label": "photos",
+            "color": "violet"
+          },
+          "chart": {
+            "type": "card",
+            "x": -15,
+            "y": 15,
+            "title": "Percentiles",
+            "lines": [
+              "p50 — the typical visit",
+              "p99 — 1 in 100 users",
+              "the tail is the promise"
+            ],
+            "glyph": "scale",
+            "color": "paper",
+            "dock": "br"
+          }
+        },
+        "links": {
+          "ua": {
+            "from": "users",
+            "to": "app",
+            "heads": "end",
+            "label": "feed"
+          },
+          "ad": {
+            "from": "app",
+            "to": "db",
+            "heads": "end",
+            "label": "query"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "ua",
+              "ad"
+            ],
+            "rate": 1.4,
+            "kind": "req"
+          }
+        ]
+      }
+    },
+    {
+      "short": "Second server",
+      "chapter": "solution",
+      "title": "Add a second server",
+      "body": [
+        "Add a second app server and put both behind the same entry point. Each now carries half the traffic, so utilization drops and the tail relaxes.",
+        "The database still serves both. Adding app servers helps only until the shared dependency becomes the next ceiling."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "Scale the bottleneck, not the tier that is easy to copy."
+      },
+      "changes": [
+        "+ App server B",
+        "~ p99 1,400 → 750 ms"
+      ],
+      "metrics": {
+        "p50": 48,
+        "p99": 750,
+        "throughput": 1600,
+        "util": 40
+      },
+      "scene": {
+        "entities": {
+          "users": {
+            "type": "people",
+            "x": -10.71,
+            "y": -10.71,
+            "count": 36000,
+            "label": "readers",
+            "color": "green"
+          },
+          "app": {
+            "type": "block",
+            "x": -10,
+            "y": -2.86,
+            "label": "App A",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "app2": {
+            "type": "block",
+            "x": -3.57,
+            "y": -9.29,
+            "label": "App B",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "db": {
+            "type": "db",
+            "x": 0.71,
+            "y": 0.71,
+            "label": "photos",
+            "color": "violet"
+          },
+          "chart": {
+            "type": "card",
+            "x": -15,
+            "y": 15,
+            "title": "Percentiles",
+            "lines": [
+              "p50 — the typical visit",
+              "p99 — 1 in 100 users",
+              "the tail is the promise"
+            ],
+            "glyph": "scale",
+            "color": "paper",
+            "dock": "br"
+          }
+        },
+        "links": {
+          "ua": {
+            "from": "users",
+            "to": "app",
+            "heads": "end",
+            "label": "half"
+          },
+          "ub": {
+            "from": "users",
+            "to": "app2",
+            "heads": "end",
+            "label": "half"
+          },
+          "ad": {
+            "from": "app",
+            "to": "db",
+            "heads": "end",
+            "label": "query"
+          },
+          "bd": {
+            "from": "app2",
+            "to": "db",
+            "heads": "end",
+            "label": "query"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "ua"
+            ],
+            "rate": 0.8,
+            "kind": "req"
+          },
+          {
+            "route": [
+              "ub"
+            ],
+            "rate": 0.8,
+            "kind": "req"
+          }
+        ]
+      }
+    },
+    {
+      "short": "The knee",
+      "chapter": "tradeoff",
+      "title": "Utilization has a knee",
+      "body": [
+        "Traffic keeps climbing to 2,400 requests per second. Two servers at nearly 80% are still faster than one overloaded server, but the queue is starting to form.",
+        "Every system has a knee: the point where a little more load costs a lot more latency. Capacity planning is the art of staying left of it."
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "At high utilization, latency stops being linear."
+      },
+      "changes": [
+        "~ 36,000 → 54,000 readers",
+        "~ p99 750 → 1,100 ms"
+      ],
+      "metrics": {
+        "p50": 52,
+        "p99": 1100,
+        "throughput": 2400,
+        "util": 78
+      },
+      "scene": {
+        "entities": {
+          "users": {
+            "type": "people",
+            "x": -10.71,
+            "y": -10.71,
+            "count": 54000,
+            "label": "readers",
+            "color": "green"
+          },
+          "app": {
+            "type": "block",
+            "x": -10,
+            "y": -2.86,
+            "label": "App A",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "app2": {
+            "type": "block",
+            "x": -3.57,
+            "y": -9.29,
+            "label": "App B",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "db": {
+            "type": "db",
+            "x": 0.71,
+            "y": 0.71,
+            "label": "photos",
+            "color": "violet"
+          },
+          "chart": {
+            "type": "card",
+            "x": -15,
+            "y": 15,
+            "title": "Percentiles",
+            "lines": [
+              "p50 — the typical visit",
+              "p99 — 1 in 100 users",
+              "the tail is the promise"
+            ],
+            "glyph": "scale",
+            "color": "paper",
+            "dock": "br"
+          }
+        },
+        "links": {
+          "ua": {
+            "from": "users",
+            "to": "app",
+            "heads": "end",
+            "label": "half"
+          },
+          "ub": {
+            "from": "users",
+            "to": "app2",
+            "heads": "end",
+            "label": "half"
+          },
+          "ad": {
+            "from": "app",
+            "to": "db",
+            "heads": "end",
+            "label": "query"
+          },
+          "bd": {
+            "from": "app2",
+            "to": "db",
+            "heads": "end",
+            "label": "query"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "ua"
+            ],
+            "rate": 1.1,
+            "kind": "req"
+          },
+          {
+            "route": [
+              "ub"
+            ],
+            "rate": 1.1,
+            "kind": "req"
+          }
+        ]
+      }
+    },
+    {
+      "short": "The queue",
+      "chapter": "problem",
+      "title": "The waiting line becomes the system",
+      "body": [
+        "A celebrity photo lands and requests pile up faster than the servers finish them. The waiting line is now part of the system, and it has its own cost.",
+        "One slow dependency becomes a full queue: each request holds a worker, and the next one waits behind it. The tail is no longer a few users; it is everyone."
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "A queue converts a latency problem into a capacity problem."
+      },
+      "changes": [
+        "+ Waiting queue",
+        "~ p99 1,100 → 2,600 ms",
+        "~ Utilization 78% → 92%"
+      ],
+      "metrics": {
+        "p50": 90,
+        "p99": 2600,
+        "throughput": 2400,
+        "util": 92
+      },
+      "scene": {
+        "entities": {
+          "users": {
+            "type": "people",
+            "x": -10.71,
+            "y": -10.71,
+            "count": 54000,
+            "label": "readers",
+            "color": "green"
+          },
+          "app": {
+            "type": "block",
+            "x": -10,
+            "y": -2.86,
+            "label": "App A",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "app2": {
+            "type": "block",
+            "x": -3.57,
+            "y": -9.29,
+            "label": "App B",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "db": {
+            "type": "db",
+            "x": 0.71,
+            "y": 0.71,
+            "label": "photos",
+            "color": "violet"
+          },
+          "queue": {
+            "type": "queue",
+            "x": 10.71,
+            "y": 2.14,
+            "label": "waiting",
+            "items": [
+              "req",
+              "req",
+              "req",
+              "req"
+            ],
+            "color": "orange"
+          },
+          "chart": {
+            "type": "card",
+            "x": -15,
+            "y": 15,
+            "title": "Percentiles",
+            "lines": [
+              "p50 — the typical visit",
+              "p99 — 1 in 100 users",
+              "the tail is the promise"
+            ],
+            "glyph": "scale",
+            "color": "paper",
+            "dock": "br"
+          }
+        },
+        "links": {
+          "ua": {
+            "from": "users",
+            "to": "app",
+            "heads": "end",
+            "label": "half"
+          },
+          "ub": {
+            "from": "users",
+            "to": "app2",
+            "heads": "end",
+            "label": "half"
+          },
+          "ad": {
+            "from": "app",
+            "to": "db",
+            "heads": "end",
+            "label": "query"
+          },
+          "bd": {
+            "from": "app2",
+            "to": "db",
+            "heads": "end",
+            "label": "query"
+          },
+          "aq": {
+            "from": "app",
+            "to": "queue",
+            "heads": "end",
+            "label": "spill"
+          },
+          "bq": {
+            "from": "app2",
+            "to": "queue",
+            "heads": "end",
+            "label": "spill"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "ua"
+            ],
+            "rate": 1.2,
+            "kind": "req"
+          },
+          {
+            "route": [
+              "ub"
+            ],
+            "rate": 1.2,
+            "kind": "req"
+          },
+          {
+            "route": [
+              "aq"
+            ],
+            "rate": 0.6,
+            "kind": "heavy",
+            "bounce": true
+          }
+        ]
+      }
+    },
+    {
+      "short": "Little's law",
+      "chapter": "insight",
+      "title": "Multiply rate by wait",
+      "body": [
+        "Little's law says the average number waiting equals arrival rate times average wait. At 2,400 requests per second, one extra second of wait means 2,400 requests in flight.",
+        "A third server adds headroom, and the queue drains. The lesson is not 'add servers'; it is 'know which number is multiplying'."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "Queue length is traffic times wait. Fix either factor."
+      },
+      "changes": [
+        "+ App server C",
+        "~ Queue drained",
+        "~ p99 2,600 → 620 ms"
+      ],
+      "metrics": {
+        "p50": 46,
+        "p99": 620,
+        "throughput": 2400,
+        "util": 58
+      },
+      "scene": {
+        "entities": {
+          "users": {
+            "type": "people",
+            "x": -10.71,
+            "y": -10.71,
+            "count": 54000,
+            "label": "readers",
+            "color": "green"
+          },
+          "app": {
+            "type": "block",
+            "x": -10,
+            "y": -2.86,
+            "label": "App A",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "app2": {
+            "type": "block",
+            "x": -3.57,
+            "y": -9.29,
+            "label": "App B",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "app3": {
+            "type": "block",
+            "x": 2.86,
+            "y": -15.71,
+            "label": "App C",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "db": {
+            "type": "db",
+            "x": 0.71,
+            "y": 0.71,
+            "label": "photos",
+            "color": "violet"
+          },
+          "queue": {
+            "type": "queue",
+            "x": 10.71,
+            "y": 2.14,
+            "label": "drained",
+            "items": [
+              "req"
+            ],
+            "color": "green"
+          },
+          "chart": {
+            "type": "card",
+            "x": -15,
+            "y": 15,
+            "title": "Percentiles",
+            "lines": [
+              "p50 — the typical visit",
+              "p99 — 1 in 100 users",
+              "the tail is the promise"
+            ],
+            "glyph": "scale",
+            "color": "paper",
+            "dock": "br"
+          }
+        },
+        "links": {
+          "ua": {
+            "from": "users",
+            "to": "app",
+            "heads": "end",
+            "label": "third"
+          },
+          "ub": {
+            "from": "users",
+            "to": "app2",
+            "heads": "end",
+            "label": "third"
+          },
+          "uc": {
+            "from": "users",
+            "to": "app3",
+            "heads": "end",
+            "label": "third"
+          },
+          "ad": {
+            "from": "app",
+            "to": "db",
+            "heads": "end",
+            "label": "query"
+          },
+          "bd": {
+            "from": "app2",
+            "to": "db",
+            "heads": "end",
+            "label": "query"
+          },
+          "cd": {
+            "from": "app3",
+            "to": "db",
+            "heads": "end",
+            "label": "query"
+          },
+          "aq": {
+            "from": "app",
+            "to": "queue",
+            "heads": "end",
+            "label": "spill"
+          },
+          "bq": {
+            "from": "app2",
+            "to": "queue",
+            "heads": "end",
+            "label": "spill"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "ua"
+            ],
+            "rate": 0.8,
+            "kind": "req"
+          },
+          {
+            "route": [
+              "ub"
+            ],
+            "rate": 0.8,
+            "kind": "req"
+          },
+          {
+            "route": [
+              "uc"
+            ],
+            "rate": 0.8,
+            "kind": "req"
+          }
+        ]
+      },
+      "motion": {
+        "focus": [
+          "queue"
+        ]
+      }
+    },
+    {
+      "short": "Recap",
+      "chapter": "recap",
+      "title": "Recap",
+      "body": [
+        "Latency is a distribution, not a number. p50 tells you about the typical visit; p99 tells you who is suffering.",
+        "Throughput is set by the slowest shared resource, and utilization near the limit turns small waits into queues. Add headroom before the knee, not after the outage."
+      ],
+      "callout": {
+        "kind": "next",
+        "text": "Coming up: load balancing — how a crowd of requests reaches two servers without a fight."
+      },
+      "metrics": {
+        "p50": 46,
+        "p99": 620,
+        "throughput": 2400,
+        "util": 58
+      },
+      "scene": {
+        "entities": {
+          "users": {
+            "type": "people",
+            "x": -10.71,
+            "y": -10.71,
+            "count": 54000,
+            "label": "readers",
+            "color": "green"
+          },
+          "app": {
+            "type": "block",
+            "x": -10,
+            "y": -2.86,
+            "label": "App A",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "app2": {
+            "type": "block",
+            "x": -3.57,
+            "y": -9.29,
+            "label": "App B",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "app3": {
+            "type": "block",
+            "x": 2.86,
+            "y": -15.71,
+            "label": "App C",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "db": {
+            "type": "db",
+            "x": 0.71,
+            "y": 0.71,
+            "label": "photos",
+            "color": "violet"
+          },
+          "queue": {
+            "type": "queue",
+            "x": 10.71,
+            "y": 2.14,
+            "label": "drained",
+            "items": [
+              "req"
+            ],
+            "color": "green"
+          },
+          "chart": {
+            "type": "card",
+            "x": -15,
+            "y": 15,
+            "title": "Percentiles",
+            "lines": [
+              "p50 — the typical visit",
+              "p99 — 1 in 100 users",
+              "the tail is the promise"
+            ],
+            "glyph": "scale",
+            "color": "paper",
+            "dock": "br"
+          }
+        },
+        "links": {
+          "ua": {
+            "from": "users",
+            "to": "app",
+            "heads": "end",
+            "label": "third"
+          },
+          "ub": {
+            "from": "users",
+            "to": "app2",
+            "heads": "end",
+            "label": "third"
+          },
+          "uc": {
+            "from": "users",
+            "to": "app3",
+            "heads": "end",
+            "label": "third"
+          },
+          "ad": {
+            "from": "app",
+            "to": "db",
+            "heads": "end",
+            "label": "query"
+          },
+          "bd": {
+            "from": "app2",
+            "to": "db",
+            "heads": "end",
+            "label": "query"
+          },
+          "cd": {
+            "from": "app3",
+            "to": "db",
+            "heads": "end",
+            "label": "query"
+          },
+          "aq": {
+            "from": "app",
+            "to": "queue",
+            "heads": "end",
+            "label": "spill"
+          },
+          "bq": {
+            "from": "app2",
+            "to": "queue",
+            "heads": "end",
+            "label": "spill"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "ua"
+            ],
+            "rate": 0.8,
+            "kind": "req"
+          },
+          {
+            "route": [
+              "ub"
+            ],
+            "rate": 0.8,
+            "kind": "req"
+          },
+          {
+            "route": [
+              "uc"
+            ],
+            "rate": 0.8,
+            "kind": "req"
+          }
+        ]
+      }
+    }
+  ]
+}

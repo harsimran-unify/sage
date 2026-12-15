@@ -1,0 +1,1157 @@
+{
+  "id": "nouns-articles",
+  "title": "Nouns & Articles",
+  "summary": "Every German noun travels with an article: learn der, die and das, handle ein and eine, and spot the plural.",
+  "minutes": 11,
+  "level": "beginner",
+  "metrics": [
+    {
+      "key": "nouns",
+      "label": "Nouns",
+      "fmt": "count"
+    },
+    {
+      "key": "articles",
+      "label": "Articles",
+      "fmt": "text"
+    },
+    {
+      "key": "accuracy",
+      "label": "Accuracy",
+      "fmt": "pct"
+    }
+  ],
+  "goals": [
+    {
+      "text": "See that every noun carries an article",
+      "step": 0
+    },
+    {
+      "text": "Tell der, die and das apart",
+      "step": 2
+    },
+    {
+      "text": "Handle the Mädchen exception",
+      "step": 3
+    },
+    {
+      "text": "Use ein, eine and ein",
+      "step": 6
+    },
+    {
+      "text": "Store a noun with its plural",
+      "step": 7
+    }
+  ],
+  "steps": [
+    {
+      "short": "Article attached",
+      "chapter": "setup",
+      "title": "Nouns wear articles",
+      "body": [
+        "Every German noun is a <span class=\"term\">Nomen</span>, and every Nomen wears a small article: <b>der</b>, <b>die</b> or <b>das</b>. The article tells you the noun's grammatical gender.",
+        "English says <em>the man</em>; German says <b>der Mann</b>. Learn the article with the noun from day one."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "The article is part of the word, not decoration; learn der Mann, not Mann."
+      },
+      "changes": [
+        "+ Gender card",
+        "+ Nomen pill"
+      ],
+      "metrics": {
+        "nouns": 1,
+        "articles": "der / die / das",
+        "accuracy": 20
+      },
+      "scene": {
+        "entities": {
+          "gender": {
+            "type": "card",
+            "x": -22.86,
+            "y": 2.86,
+            "title": "Three genders",
+            "glyph": "book",
+            "color": "green",
+            "lines": [
+              "der — masculine",
+              "die — feminine",
+              "das — neuter"
+            ]
+          },
+          "nomen": {
+            "type": "term",
+            "x": 0,
+            "y": 0,
+            "label": "Nomen"
+          }
+        },
+        "links": {
+          "wear": {
+            "from": "nomen",
+            "to": "gender",
+            "heads": "end",
+            "label": "article",
+            "style": "dashed"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "der and die",
+      "chapter": "technique",
+      "title": "Masculine and feminine",
+      "body": [
+        "<b>der Mann</b> is masculine and <b>die Frau</b> is feminine. These labels are grammar, not a description: <b>der Tisch</b> (table), <b>die Wand</b> (wall) and <b>das Fenster</b> (window) show all three.",
+        "About half of German nouns are feminine, so <em>die</em> is a useful default when you truly must guess."
+      ],
+      "callout": {
+        "kind": "tip",
+        "text": "Learn each noun as two words: article plus noun. The pair is the vocabulary item."
+      },
+      "changes": [
+        "+ der Mann",
+        "+ die Frau"
+      ],
+      "metrics": {
+        "nouns": 2,
+        "articles": "der · die",
+        "accuracy": 35
+      },
+      "scene": {
+        "entities": {
+          "gender": {
+            "type": "card",
+            "x": -22.86,
+            "y": 2.86,
+            "title": "Three genders",
+            "glyph": "book",
+            "color": "green",
+            "lines": [
+              "der — masculine",
+              "die — feminine",
+              "das — neuter"
+            ]
+          },
+          "nomen": {
+            "type": "term",
+            "x": 0,
+            "y": 0,
+            "label": "Nomen"
+          },
+          "mann": {
+            "type": "term",
+            "x": -10,
+            "y": 0,
+            "label": "der Mann"
+          },
+          "frau": {
+            "type": "term",
+            "x": 0,
+            "y": 10,
+            "label": "die Frau"
+          }
+        },
+        "links": {
+          "wear": {
+            "from": "nomen",
+            "to": "gender",
+            "heads": "end",
+            "label": "article",
+            "style": "dashed"
+          },
+          "m": {
+            "from": "mann",
+            "to": "gender",
+            "heads": "end",
+            "label": "der",
+            "style": "dashed"
+          },
+          "f": {
+            "from": "frau",
+            "to": "gender",
+            "heads": "end",
+            "label": "die",
+            "style": "dashed"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "das",
+      "chapter": "technique",
+      "title": "The third gender",
+      "body": [
+        "Neuter is the third gender: <b>das Kind</b>, <b>das Buch</b>, <b>das Haus</b>. Roughly a third of nouns are masculine, a fifth neuter, and the rest feminine.",
+        "Because the ending often decides, patterns beat guessing. Later endings such as <b>-ung</b> and <b>-chen</b> will give you real clues."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "Frequency helps you guess, but the article you memorize is the one that counts."
+      },
+      "changes": [
+        "+ das Kind"
+      ],
+      "metrics": {
+        "nouns": 3,
+        "articles": "der · die · das",
+        "accuracy": 45
+      },
+      "scene": {
+        "entities": {
+          "gender": {
+            "type": "card",
+            "x": -22.86,
+            "y": 2.86,
+            "title": "Three genders",
+            "glyph": "book",
+            "color": "green",
+            "lines": [
+              "der — masculine",
+              "die — feminine",
+              "das — neuter"
+            ]
+          },
+          "nomen": {
+            "type": "term",
+            "x": 0,
+            "y": 0,
+            "label": "Nomen"
+          },
+          "mann": {
+            "type": "term",
+            "x": -10,
+            "y": 0,
+            "label": "der Mann"
+          },
+          "frau": {
+            "type": "term",
+            "x": 0,
+            "y": 10,
+            "label": "die Frau"
+          },
+          "kind": {
+            "type": "term",
+            "x": 0,
+            "y": -10,
+            "label": "das Kind"
+          }
+        },
+        "links": {
+          "wear": {
+            "from": "nomen",
+            "to": "gender",
+            "heads": "end",
+            "label": "article",
+            "style": "dashed"
+          },
+          "m": {
+            "from": "mann",
+            "to": "gender",
+            "heads": "end",
+            "label": "der",
+            "style": "dashed"
+          },
+          "f": {
+            "from": "frau",
+            "to": "gender",
+            "heads": "end",
+            "label": "die",
+            "style": "dashed"
+          },
+          "k": {
+            "from": "kind",
+            "to": "gender",
+            "heads": "end",
+            "label": "das",
+            "style": "dashed"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "The trap",
+      "chapter": "problem",
+      "title": "The Mädchen trap",
+      "body": [
+        "Here is the snag: <b>das Mädchen</b> means <em>the girl</em>, but the word is neuter. The ending <b>-chen</b> makes every noun neuter, whatever the person's gender.",
+        "<b>das Fräulein</b> uses the diminutive <b>-lein</b> and now sounds old-fashioned. Grammar and meaning pull in different directions."
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "Never change an article to match real-world gender; the ending wins."
+      },
+      "changes": [
+        "+ das Mädchen",
+        "+ The -chen trap"
+      ],
+      "metrics": {
+        "nouns": 4,
+        "articles": "das Mädchen",
+        "accuracy": 35
+      },
+      "scene": {
+        "entities": {
+          "gender": {
+            "type": "card",
+            "x": -22.86,
+            "y": 2.86,
+            "title": "Three genders",
+            "glyph": "book",
+            "color": "green",
+            "lines": [
+              "der — masculine",
+              "die — feminine",
+              "das — neuter"
+            ]
+          },
+          "nomen": {
+            "type": "term",
+            "x": 0,
+            "y": 0,
+            "label": "Nomen"
+          },
+          "mann": {
+            "type": "term",
+            "x": -10,
+            "y": 0,
+            "label": "der Mann"
+          },
+          "frau": {
+            "type": "term",
+            "x": 0,
+            "y": 10,
+            "label": "die Frau"
+          },
+          "kind": {
+            "type": "term",
+            "x": 0,
+            "y": -10,
+            "label": "das Kind"
+          },
+          "maedchen": {
+            "type": "term",
+            "x": 10,
+            "y": 0,
+            "label": "das Mädchen"
+          },
+          "trap": {
+            "type": "card",
+            "x": -2.86,
+            "y": 22.86,
+            "title": "The -chen trap",
+            "glyph": "bolt",
+            "color": "red",
+            "lines": [
+              "das Mädchen — the girl",
+              "-chen makes every noun neuter",
+              "das Fräulein — old-fashioned"
+            ]
+          }
+        },
+        "links": {
+          "wear": {
+            "from": "nomen",
+            "to": "gender",
+            "heads": "end",
+            "label": "article",
+            "style": "dashed"
+          },
+          "m": {
+            "from": "mann",
+            "to": "gender",
+            "heads": "end",
+            "label": "der",
+            "style": "dashed"
+          },
+          "f": {
+            "from": "frau",
+            "to": "gender",
+            "heads": "end",
+            "label": "die",
+            "style": "dashed"
+          },
+          "k": {
+            "from": "kind",
+            "to": "gender",
+            "heads": "end",
+            "label": "das",
+            "style": "dashed"
+          },
+          "ma": {
+            "from": "maedchen",
+            "to": "trap",
+            "heads": "end",
+            "label": "exception",
+            "style": "dashed"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Learn the pair",
+      "chapter": "solution",
+      "title": "Store two words, not one",
+      "body": [
+        "The fix is a habit: store every noun with its article. Learn <b>der Tisch</b>, <b>die Tür</b>, <b>das Fenster</b> — never the noun alone.",
+        "When you recall the phrase, the gender arrives with it. A small card with two words on it is more useful than a long list of nouns."
+      ],
+      "callout": {
+        "kind": "tip",
+        "text": "Write new nouns as article + noun; the pair is the vocabulary item."
+      },
+      "changes": [
+        "+ Article-and-noun card"
+      ],
+      "metrics": {
+        "nouns": 5,
+        "articles": "article + noun",
+        "accuracy": 55
+      },
+      "scene": {
+        "entities": {
+          "gender": {
+            "type": "card",
+            "x": -22.86,
+            "y": 2.86,
+            "title": "Three genders",
+            "glyph": "book",
+            "color": "green",
+            "lines": [
+              "der — masculine",
+              "die — feminine",
+              "das — neuter"
+            ]
+          },
+          "nomen": {
+            "type": "term",
+            "x": 0,
+            "y": 0,
+            "label": "Nomen"
+          },
+          "mann": {
+            "type": "term",
+            "x": -10,
+            "y": 0,
+            "label": "der Mann"
+          },
+          "frau": {
+            "type": "term",
+            "x": 0,
+            "y": 10,
+            "label": "die Frau"
+          },
+          "kind": {
+            "type": "term",
+            "x": 0,
+            "y": -10,
+            "label": "das Kind"
+          },
+          "maedchen": {
+            "type": "term",
+            "x": 10,
+            "y": 0,
+            "label": "das Mädchen"
+          },
+          "trap": {
+            "type": "card",
+            "x": -2.86,
+            "y": 22.86,
+            "title": "The -chen trap",
+            "glyph": "bolt",
+            "color": "red",
+            "lines": [
+              "das Mädchen — the girl",
+              "-chen makes every noun neuter",
+              "das Fräulein — old-fashioned"
+            ]
+          },
+          "pair": {
+            "type": "card",
+            "x": 2.86,
+            "y": -22.86,
+            "title": "The learning unit",
+            "glyph": "idea",
+            "color": "sand",
+            "lines": [
+              "der Tisch",
+              "die Tür",
+              "das Fenster"
+            ]
+          }
+        },
+        "links": {
+          "wear": {
+            "from": "nomen",
+            "to": "gender",
+            "heads": "end",
+            "label": "article",
+            "style": "dashed"
+          },
+          "m": {
+            "from": "mann",
+            "to": "gender",
+            "heads": "end",
+            "label": "der",
+            "style": "dashed"
+          },
+          "f": {
+            "from": "frau",
+            "to": "gender",
+            "heads": "end",
+            "label": "die",
+            "style": "dashed"
+          },
+          "k": {
+            "from": "kind",
+            "to": "gender",
+            "heads": "end",
+            "label": "das",
+            "style": "dashed"
+          },
+          "ma": {
+            "from": "maedchen",
+            "to": "trap",
+            "heads": "end",
+            "label": "exception",
+            "style": "dashed"
+          },
+          "pairLink": {
+            "from": "pair",
+            "to": "gender",
+            "heads": "none",
+            "label": "learn together",
+            "style": "dashed"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Definite article",
+      "chapter": "technique",
+      "title": "The definite article table",
+      "body": [
+        "The definite article in the nominative is <b>der</b> (masculine), <b>die</b> (feminine), <b>das</b> (neuter), and <b>die</b> again for all plurals.",
+        "That is four words and only three spellings. Plural <em>die</em> is the friendly one: it never changes in this case. Say the row until it rings."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "Singular gender matters; in the plural, every noun takes die."
+      },
+      "changes": [
+        "− Gender card",
+        "− Gender links",
+        "+ Definite article table"
+      ],
+      "metrics": {
+        "nouns": 5,
+        "articles": "der/die/das",
+        "accuracy": 65
+      },
+      "scene": {
+        "entities": {
+          "nomen": {
+            "type": "term",
+            "x": 0,
+            "y": 0,
+            "label": "Nomen"
+          },
+          "mann": {
+            "type": "term",
+            "x": -10,
+            "y": 0,
+            "label": "der Mann"
+          },
+          "frau": {
+            "type": "term",
+            "x": 0,
+            "y": 10,
+            "label": "die Frau"
+          },
+          "kind": {
+            "type": "term",
+            "x": 0,
+            "y": -10,
+            "label": "das Kind"
+          },
+          "maedchen": {
+            "type": "term",
+            "x": 10,
+            "y": 0,
+            "label": "das Mädchen"
+          },
+          "trap": {
+            "type": "card",
+            "x": -2.86,
+            "y": 22.86,
+            "title": "The -chen trap",
+            "glyph": "bolt",
+            "color": "red",
+            "lines": [
+              "das Mädchen — the girl",
+              "-chen makes every noun neuter",
+              "das Fräulein — old-fashioned"
+            ]
+          },
+          "pair": {
+            "type": "card",
+            "x": 2.86,
+            "y": -22.86,
+            "title": "The learning unit",
+            "glyph": "idea",
+            "color": "sand",
+            "lines": [
+              "der Tisch",
+              "die Tür",
+              "das Fenster"
+            ]
+          },
+          "table": {
+            "type": "card",
+            "x": 22.86,
+            "y": -2.86,
+            "title": "Nominative articles",
+            "glyph": "book",
+            "color": "green",
+            "lines": [
+              "der Mann",
+              "die Frau",
+              "das Kind",
+              "die Kinder — plural"
+            ]
+          }
+        },
+        "links": {
+          "dm": {
+            "from": "table",
+            "to": "mann",
+            "heads": "end",
+            "label": "der",
+            "style": "dashed"
+          },
+          "df": {
+            "from": "table",
+            "to": "frau",
+            "heads": "end",
+            "label": "die",
+            "style": "dashed"
+          },
+          "dk": {
+            "from": "table",
+            "to": "kind",
+            "heads": "end",
+            "label": "das",
+            "style": "dashed"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Indefinite article",
+      "chapter": "technique",
+      "title": "A man, a woman, a child",
+      "body": [
+        "The indefinite article works the same way: <b>ein</b> Mann, <b>eine</b> Frau, <b>ein</b> Kind. There is no plural form, so <em>Kinder</em> stands alone or takes <b>keine</b> when you mean <em>no children</em>.",
+        "Use <b>ein/eine</b> when you introduce something for the first time."
+      ],
+      "callout": {
+        "kind": "tip",
+        "text": "ein Mann, eine Frau, ein Kind — the ending follows the noun's gender, not the speaker."
+      },
+      "changes": [
+        "− Nomen pill",
+        "+ ein / eine / ein"
+      ],
+      "metrics": {
+        "nouns": 5,
+        "articles": "ein/eine/ein",
+        "accuracy": 75
+      },
+      "scene": {
+        "entities": {
+          "mann": {
+            "type": "term",
+            "x": -10,
+            "y": 0,
+            "label": "der Mann"
+          },
+          "frau": {
+            "type": "term",
+            "x": 0,
+            "y": 10,
+            "label": "die Frau"
+          },
+          "kind": {
+            "type": "term",
+            "x": 0,
+            "y": -10,
+            "label": "das Kind"
+          },
+          "maedchen": {
+            "type": "term",
+            "x": 10,
+            "y": 0,
+            "label": "das Mädchen"
+          },
+          "ein": {
+            "type": "term",
+            "x": 0,
+            "y": 0,
+            "label": "ein / eine / ein"
+          },
+          "trap": {
+            "type": "card",
+            "x": -2.86,
+            "y": 22.86,
+            "title": "The -chen trap",
+            "glyph": "bolt",
+            "color": "red",
+            "lines": [
+              "das Mädchen — the girl",
+              "-chen makes every noun neuter",
+              "das Fräulein — old-fashioned"
+            ]
+          },
+          "pair": {
+            "type": "card",
+            "x": 2.86,
+            "y": -22.86,
+            "title": "The learning unit",
+            "glyph": "idea",
+            "color": "sand",
+            "lines": [
+              "der Tisch",
+              "die Tür",
+              "das Fenster"
+            ]
+          },
+          "table": {
+            "type": "card",
+            "x": 22.86,
+            "y": -2.86,
+            "title": "Nominative articles",
+            "glyph": "book",
+            "color": "green",
+            "lines": [
+              "der Mann",
+              "die Frau",
+              "das Kind",
+              "die Kinder — plural"
+            ]
+          }
+        },
+        "links": {
+          "dm": {
+            "from": "table",
+            "to": "mann",
+            "heads": "end",
+            "label": "der",
+            "style": "dashed"
+          },
+          "df": {
+            "from": "table",
+            "to": "frau",
+            "heads": "end",
+            "label": "die",
+            "style": "dashed"
+          },
+          "dk": {
+            "from": "table",
+            "to": "kind",
+            "heads": "end",
+            "label": "das",
+            "style": "dashed"
+          },
+          "indef": {
+            "from": "ein",
+            "to": "table",
+            "heads": "none",
+            "label": "indefinite",
+            "style": "dashed"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Plurals",
+      "chapter": "technique",
+      "title": "Plural patterns",
+      "body": [
+        "Plurals are a pattern game. Common endings are <b>-e</b> (<em>Tische</em>), <b>-en</b> (<em>Frauen</em>), <b>-er</b> (<em>Kinder</em>) and <b>-s</b> (<em>Autos</em>).",
+        "Many nouns also change their vowel: <b>der Apfel</b> becomes <b>die Äpfel</b>. Learn the plural with the noun when you can. It is part of the word."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "There are patterns, but no single rule; store the plural with the article."
+      },
+      "changes": [
+        "~ Definite table becomes plural patterns"
+      ],
+      "metrics": {
+        "nouns": 8,
+        "articles": "plural endings",
+        "accuracy": 85
+      },
+      "scene": {
+        "entities": {
+          "mann": {
+            "type": "term",
+            "x": -10,
+            "y": 0,
+            "label": "der Mann"
+          },
+          "frau": {
+            "type": "term",
+            "x": 0,
+            "y": 10,
+            "label": "die Frau"
+          },
+          "kind": {
+            "type": "term",
+            "x": 0,
+            "y": -10,
+            "label": "das Kind"
+          },
+          "maedchen": {
+            "type": "term",
+            "x": 10,
+            "y": 0,
+            "label": "das Mädchen"
+          },
+          "ein": {
+            "type": "term",
+            "x": 0,
+            "y": 0,
+            "label": "ein / eine / ein"
+          },
+          "trap": {
+            "type": "card",
+            "x": -2.86,
+            "y": 22.86,
+            "title": "The -chen trap",
+            "glyph": "bolt",
+            "color": "red",
+            "lines": [
+              "das Mädchen — the girl",
+              "-chen makes every noun neuter",
+              "das Fräulein — old-fashioned"
+            ]
+          },
+          "pair": {
+            "type": "card",
+            "x": 2.86,
+            "y": -22.86,
+            "title": "The learning unit",
+            "glyph": "idea",
+            "color": "sand",
+            "lines": [
+              "der Tisch",
+              "die Tür",
+              "das Fenster"
+            ]
+          },
+          "table": {
+            "type": "card",
+            "x": 22.86,
+            "y": -2.86,
+            "title": "Plural patterns",
+            "glyph": "book",
+            "color": "green",
+            "lines": [
+              "-e: Tische",
+              "-en: Frauen",
+              "-er: Kinder",
+              "-s: Autos"
+            ]
+          }
+        },
+        "links": {
+          "dm": {
+            "from": "table",
+            "to": "mann",
+            "heads": "end",
+            "label": "der",
+            "style": "dashed"
+          },
+          "df": {
+            "from": "table",
+            "to": "frau",
+            "heads": "end",
+            "label": "die",
+            "style": "dashed"
+          },
+          "dk": {
+            "from": "table",
+            "to": "kind",
+            "heads": "end",
+            "label": "das",
+            "style": "dashed"
+          },
+          "indef": {
+            "from": "ein",
+            "to": "table",
+            "heads": "none",
+            "label": "indefinite",
+            "style": "dashed"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Word, not thing",
+      "chapter": "insight",
+      "title": "Gender belongs to the word",
+      "body": [
+        "Pull back: gender belongs to the word, not to the object. The same table is <em>la table</em> in French and <b>der Tisch</b> in German.",
+        "Your job is not to explain the gender but to remember the pair. A noun without its article is half a word."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "Memorize the pair and you have memorized the gender."
+      },
+      "changes": [
+        "~ Plural table becomes the takeaway"
+      ],
+      "metrics": {
+        "nouns": 8,
+        "articles": "word gender",
+        "accuracy": 95
+      },
+      "scene": {
+        "entities": {
+          "mann": {
+            "type": "term",
+            "x": -10,
+            "y": 0,
+            "label": "der Mann"
+          },
+          "frau": {
+            "type": "term",
+            "x": 0,
+            "y": 10,
+            "label": "die Frau"
+          },
+          "kind": {
+            "type": "term",
+            "x": 0,
+            "y": -10,
+            "label": "das Kind"
+          },
+          "maedchen": {
+            "type": "term",
+            "x": 10,
+            "y": 0,
+            "label": "das Mädchen"
+          },
+          "ein": {
+            "type": "term",
+            "x": 0,
+            "y": 0,
+            "label": "ein / eine / ein"
+          },
+          "trap": {
+            "type": "card",
+            "x": -2.86,
+            "y": 22.86,
+            "title": "The -chen trap",
+            "glyph": "bolt",
+            "color": "red",
+            "lines": [
+              "das Mädchen — the girl",
+              "-chen makes every noun neuter",
+              "das Fräulein — old-fashioned"
+            ]
+          },
+          "pair": {
+            "type": "card",
+            "x": 2.86,
+            "y": -22.86,
+            "title": "The learning unit",
+            "glyph": "idea",
+            "color": "sand",
+            "lines": [
+              "der Tisch",
+              "die Tür",
+              "das Fenster"
+            ]
+          },
+          "table": {
+            "type": "card",
+            "x": 22.86,
+            "y": -2.86,
+            "title": "Remember the pair",
+            "glyph": "check",
+            "color": "green",
+            "lines": [
+              "gender belongs to the word",
+              "not to the object",
+              "learn article + noun"
+            ]
+          }
+        },
+        "links": {
+          "dm": {
+            "from": "table",
+            "to": "mann",
+            "heads": "end",
+            "label": "der",
+            "style": "dashed"
+          },
+          "df": {
+            "from": "table",
+            "to": "frau",
+            "heads": "end",
+            "label": "die",
+            "style": "dashed"
+          },
+          "dk": {
+            "from": "table",
+            "to": "kind",
+            "heads": "end",
+            "label": "das",
+            "style": "dashed"
+          },
+          "indef": {
+            "from": "ein",
+            "to": "table",
+            "heads": "none",
+            "label": "indefinite",
+            "style": "dashed"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Recap",
+      "chapter": "recap",
+      "title": "Recap: nouns and articles",
+      "body": [
+        "Every noun carries <b>der</b>, <b>die</b> or <b>das</b>, and the article belongs to the word. Learn article plus noun as one item, watch useful endings such as <b>-chen</b> and <b>-ung</b>, and keep the plural nearby.",
+        "<b>das Mädchen</b> is the reminder: grammar outranks expectation."
+      ],
+      "callout": {
+        "kind": "next",
+        "text": "Coming up: German sentences put the verb in second position — even when something else takes first place."
+      },
+      "metrics": {
+        "nouns": 8,
+        "articles": "word gender",
+        "accuracy": 100
+      },
+      "scene": {
+        "entities": {
+          "mann": {
+            "type": "term",
+            "x": -10,
+            "y": 0,
+            "label": "der Mann"
+          },
+          "frau": {
+            "type": "term",
+            "x": 0,
+            "y": 10,
+            "label": "die Frau"
+          },
+          "kind": {
+            "type": "term",
+            "x": 0,
+            "y": -10,
+            "label": "das Kind"
+          },
+          "maedchen": {
+            "type": "term",
+            "x": 10,
+            "y": 0,
+            "label": "das Mädchen"
+          },
+          "ein": {
+            "type": "term",
+            "x": 0,
+            "y": 0,
+            "label": "ein / eine / ein"
+          },
+          "trap": {
+            "type": "card",
+            "x": -2.86,
+            "y": 22.86,
+            "title": "The -chen trap",
+            "glyph": "bolt",
+            "color": "red",
+            "lines": [
+              "das Mädchen — the girl",
+              "-chen makes every noun neuter",
+              "das Fräulein — old-fashioned"
+            ]
+          },
+          "pair": {
+            "type": "card",
+            "x": 2.86,
+            "y": -22.86,
+            "title": "The learning unit",
+            "glyph": "idea",
+            "color": "sand",
+            "lines": [
+              "der Tisch",
+              "die Tür",
+              "das Fenster"
+            ]
+          },
+          "table": {
+            "type": "card",
+            "x": 22.86,
+            "y": -2.86,
+            "title": "Remember the pair",
+            "glyph": "check",
+            "color": "green",
+            "lines": [
+              "gender belongs to the word",
+              "not to the object",
+              "learn article + noun"
+            ]
+          }
+        },
+        "links": {
+          "dm": {
+            "from": "table",
+            "to": "mann",
+            "heads": "end",
+            "label": "der",
+            "style": "dashed"
+          },
+          "df": {
+            "from": "table",
+            "to": "frau",
+            "heads": "end",
+            "label": "die",
+            "style": "dashed"
+          },
+          "dk": {
+            "from": "table",
+            "to": "kind",
+            "heads": "end",
+            "label": "das",
+            "style": "dashed"
+          },
+          "indef": {
+            "from": "ein",
+            "to": "table",
+            "heads": "none",
+            "label": "indefinite",
+            "style": "dashed"
+          }
+        },
+        "flows": []
+      }
+    }
+  ]
+}

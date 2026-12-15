@@ -1,0 +1,45 @@
+{
+  "id": "check-cases",
+  "kind": "quiz",
+  "title": "Quick check: cases",
+  "blurb": "Five questions on the nominative and the accusative.",
+  "module": "cases",
+  "minutes": 3,
+  "questions": [
+    {
+      "q": "Which sentence is correct?",
+      "options": ["Der Mann kauft den Apfel.", "Den Mann kauft der Apfel.", "Der Mann kauft der Apfel."],
+      "answer": 0,
+      "why": "Der Mann is the subject (nominative); den Apfel is the object (accusative).",
+      "see": "nominative-accusative/5"
+    },
+    {
+      "q": "What does Den Mann sieht die Frau mean?",
+      "options": ["The man sees the woman.", "The man sees himself.", "The woman sees the man."],
+      "answer": 2,
+      "why": "Den marks the masculine object; die Frau is the subject even at the end.",
+      "see": "nominative-accusative/7"
+    },
+    {
+      "q": "Which article form is accusative masculine?",
+      "options": ["den", "der", "dem"],
+      "answer": 0,
+      "why": "der becomes den in the accusative; dem belongs to the dative.",
+      "see": "nominative-accusative/3"
+    },
+    {
+      "q": "Complete the sentence: Ich kaufe ___ Apfel.",
+      "options": ["ein", "eine", "einen"],
+      "answer": 2,
+      "why": "Apfel is masculine, and the accusative masculine indefinite article is einen.",
+      "see": "nominative-accusative/4"
+    },
+    {
+      "q": "Which noun's article changes in the accusative?",
+      "options": ["der Mann", "die Frau", "das Kind"],
+      "answer": 0,
+      "why": "Only masculine singular der and ein change to den and einen.",
+      "see": "nominative-accusative/9"
+    }
+  ]
+}

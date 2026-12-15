@@ -1,0 +1,32 @@
+{
+  "name": "sage",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Sage — a private multi-topic interactive course platform",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run validate && tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "validate": "tsx scripts/validate.ts",
+    "stats": "tsx scripts/stats.ts",
+    "map:build": "tsx scripts/build-map.ts",
+    "layout:cards": "tsx scripts/layout-cards.ts",
+    "layout:lesson": "tsx scripts/layout-lesson.ts",
+    "new:topic": "tsx scripts/new-topic.ts",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "screenshots": "tsx scripts/screenshots.ts",
+    "motion:report": "tsx scripts/motion-report.ts"
+  },
+  "devDependencies": {
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2",
+    "zod": "^4.6.7"
+  }
+}

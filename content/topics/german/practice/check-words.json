@@ -1,0 +1,45 @@
+{
+  "id": "check-words",
+  "kind": "quiz",
+  "title": "Quick check: first words",
+  "blurb": "Five questions on greetings, pronouns and noun articles.",
+  "module": "first-words",
+  "minutes": 3,
+  "questions": [
+    {
+      "q": "Which greeting fits a shop at two in the afternoon?",
+      "options": ["Guten Tag", "Guten Morgen", "Gute Nacht"],
+      "answer": 0,
+      "why": "Guten Tag covers the working day and is safe with strangers.",
+      "see": "greetings/2"
+    },
+    {
+      "q": "You meet your friend's grandmother for the first time. Which pronoun do you start with?",
+      "options": ["du", "ihr", "Sie"],
+      "answer": 2,
+      "why": "Formal Sie is the safe choice with an adult you have just met.",
+      "see": "greetings/3"
+    },
+    {
+      "q": "Which article belongs to Mädchen?",
+      "options": ["der", "die", "das"],
+      "answer": 2,
+      "why": "The ending -chen makes every noun neuter, even a word for a girl.",
+      "see": "nouns-articles/4"
+    },
+    {
+      "q": "How do you say the woman in the nominative?",
+      "options": ["die Frau", "der Frau", "das Frau"],
+      "answer": 0,
+      "why": "Frau is feminine, so the nominative definite article is die.",
+      "see": "nouns-articles/6"
+    },
+    {
+      "q": "Which is the correct vocabulary item to memorize?",
+      "options": ["Tisch", "die Tisch", "der Tisch"],
+      "answer": 2,
+      "why": "Store the article with the noun; Tisch is masculine, so der Tisch.",
+      "see": "nouns-articles/5"
+    }
+  ]
+}

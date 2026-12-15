@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Test artifacts (Playwright traces, reports)
+test-results/
+playwright-report/
+
+# Generated screenshots
+screenshots/
+
+# Local scratch: audit shots, one-off probes, content backups
+.animation-audit/
+_analysis/
+research/
+
+# Env & local overrides
+.env
+.env.*
+*.local
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# OS junk
+.DS_Store
+Thumbs.db

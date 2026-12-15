@@ -1,0 +1,895 @@
+{
+  "id": "questions",
+  "title": "Asking Questions",
+  "summary": "Yes/no questions start with the verb; W-questions start with a question word and keep the verb second.",
+  "minutes": 9,
+  "level": "beginner",
+  "metrics": [
+    {
+      "key": "questions",
+      "label": "Question words",
+      "fmt": "count"
+    },
+    {
+      "key": "order",
+      "label": "Order",
+      "fmt": "text"
+    },
+    {
+      "key": "confidence",
+      "label": "Confidence",
+      "fmt": "pct"
+    }
+  ],
+  "goals": [
+    {
+      "text": "Tell a statement from a yes/no question",
+      "step": 1
+    },
+    {
+      "text": "Ask without the English do",
+      "step": 2
+    },
+    {
+      "text": "Build a W-question",
+      "step": 3
+    },
+    {
+      "text": "Use the six core W-words",
+      "step": 4
+    },
+    {
+      "text": "Keep the verb second in subject questions",
+      "step": 5
+    }
+  ],
+  "steps": [
+    {
+      "short": "Same words",
+      "chapter": "setup",
+      "title": "Word order asks",
+      "body": [
+        "A German statement and a German question can use the same words. Word order, not just intonation, does the work.",
+        "<b>Du sprichst Deutsch</b> states a fact; move the verb and the sentence asks something. That move is the whole trick."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "In German, a question is often a statement with the verb moved to the front."
+      },
+      "changes": [
+        "+ Statement quote",
+        "+ Two speakers"
+      ],
+      "metrics": {
+        "questions": 2,
+        "order": "statement",
+        "confidence": 20
+      },
+      "scene": {
+        "entities": {
+          "pair": {
+            "type": "people",
+            "x": -8.57,
+            "y": 8.57,
+            "count": 2,
+            "label": "Anna & Ben",
+            "color": "green"
+          },
+          "statement": {
+            "type": "quote",
+            "x": 2.14,
+            "y": 19.29,
+            "lines": [
+              "Du sprichst Deutsch."
+            ],
+            "sub": "a statement",
+            "color": "sand"
+          }
+        },
+        "links": {
+          "say": {
+            "from": "pair",
+            "to": "statement",
+            "heads": "end",
+            "label": "statement",
+            "style": "dashed"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Verb first",
+      "chapter": "technique",
+      "title": "Yes or no?",
+      "body": [
+        "For a yes/no question, put the conjugated verb in slot one: <b>Sprichst du Deutsch?</b> The subject follows in slot two.",
+        "The answer can be <b>Ja</b>, <b>Nein</b>, or a short phrase such as <em>ein bisschen</em>. The verb leads; everything else queues behind it."
+      ],
+      "callout": {
+        "kind": "tip",
+        "text": "Yes/no questions start with the verb; there is no extra question word."
+      },
+      "changes": [
+        "+ Yes/no quote",
+        "+ Flip link"
+      ],
+      "metrics": {
+        "questions": 2,
+        "order": "verb first",
+        "confidence": 40
+      },
+      "scene": {
+        "entities": {
+          "pair": {
+            "type": "people",
+            "x": -8.57,
+            "y": 8.57,
+            "count": 2,
+            "label": "Anna & Ben",
+            "color": "green"
+          },
+          "statement": {
+            "type": "quote",
+            "x": 2.14,
+            "y": 19.29,
+            "lines": [
+              "Du sprichst Deutsch."
+            ],
+            "sub": "a statement",
+            "color": "sand"
+          },
+          "yesno": {
+            "type": "quote",
+            "x": -19.29,
+            "y": -2.14,
+            "lines": [
+              "Sprichst du Deutsch?",
+              "Ja, ein bisschen."
+            ],
+            "sub": "a yes/no question",
+            "color": "green"
+          }
+        },
+        "links": {
+          "say": {
+            "from": "pair",
+            "to": "statement",
+            "heads": "end",
+            "label": "statement",
+            "style": "dashed"
+          },
+          "flip": {
+            "from": "statement",
+            "to": "yesno",
+            "heads": "end",
+            "label": "verb first",
+            "style": "dashed"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "No do",
+      "chapter": "problem",
+      "title": "German has no do",
+      "body": [
+        "English uses <em>do</em> to ask: <em>Do you speak German?</em> German has no such helper. The verb itself moves to the front.",
+        "So <em>Do you speak German?</em> becomes <b>Sprichst du Deutsch?</b> — one verb, one move, no <em>do</em>. Do not translate the helper."
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "Never insert a German do; move the verb instead."
+      },
+      "changes": [
+        "+ No-do card"
+      ],
+      "metrics": {
+        "questions": 2,
+        "order": "no do-support",
+        "confidence": 35
+      },
+      "scene": {
+        "entities": {
+          "pair": {
+            "type": "people",
+            "x": -8.57,
+            "y": 8.57,
+            "count": 2,
+            "label": "Anna & Ben",
+            "color": "green"
+          },
+          "statement": {
+            "type": "quote",
+            "x": 2.14,
+            "y": 19.29,
+            "lines": [
+              "Du sprichst Deutsch."
+            ],
+            "sub": "a statement",
+            "color": "sand"
+          },
+          "yesno": {
+            "type": "quote",
+            "x": -19.29,
+            "y": -2.14,
+            "lines": [
+              "Sprichst du Deutsch?",
+              "Ja, ein bisschen."
+            ],
+            "sub": "a yes/no question",
+            "color": "green"
+          },
+          "nodo": {
+            "type": "card",
+            "x": 16.43,
+            "y": 5,
+            "title": "No do-support",
+            "glyph": "bolt",
+            "color": "amber",
+            "lines": [
+              "English: Do you speak German?",
+              "German: Sprichst du Deutsch?",
+              "the verb moves itself"
+            ]
+          }
+        },
+        "links": {
+          "say": {
+            "from": "pair",
+            "to": "statement",
+            "heads": "end",
+            "label": "statement",
+            "style": "dashed"
+          },
+          "flip": {
+            "from": "statement",
+            "to": "yesno",
+            "heads": "end",
+            "label": "verb first",
+            "style": "dashed"
+          },
+          "no": {
+            "from": "nodo",
+            "to": "yesno",
+            "heads": "none",
+            "label": "no do",
+            "style": "dashed"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "W-question",
+      "chapter": "solution",
+      "title": "Question word first",
+      "body": [
+        "For a W-question, a question word takes slot one and the verb takes slot two: <b>Wo wohnst du?</b> The subject follows.",
+        "<b>Wo</b> means where, and the answer is a normal statement: <b>Ich wohne in Berlin</b>. Question word first, verb second, subject third."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "A W-question is a statement with a question word pushed to the front."
+      },
+      "changes": [
+        "+ W-question quote",
+        "+ Ask link"
+      ],
+      "metrics": {
+        "questions": 3,
+        "order": "W-word first",
+        "confidence": 55
+      },
+      "scene": {
+        "entities": {
+          "pair": {
+            "type": "people",
+            "x": -8.57,
+            "y": 8.57,
+            "count": 2,
+            "label": "Anna & Ben",
+            "color": "green"
+          },
+          "statement": {
+            "type": "quote",
+            "x": 2.14,
+            "y": 19.29,
+            "lines": [
+              "Du sprichst Deutsch."
+            ],
+            "sub": "a statement",
+            "color": "sand"
+          },
+          "yesno": {
+            "type": "quote",
+            "x": -19.29,
+            "y": -2.14,
+            "lines": [
+              "Sprichst du Deutsch?",
+              "Ja, ein bisschen."
+            ],
+            "sub": "a yes/no question",
+            "color": "green"
+          },
+          "nodo": {
+            "type": "card",
+            "x": 16.43,
+            "y": 5,
+            "title": "No do-support",
+            "glyph": "bolt",
+            "color": "amber",
+            "lines": [
+              "English: Do you speak German?",
+              "German: Sprichst du Deutsch?",
+              "the verb moves itself"
+            ]
+          },
+          "wq": {
+            "type": "quote",
+            "x": -5,
+            "y": -16.43,
+            "lines": [
+              "Wo wohnst du?",
+              "Ich wohne in Berlin."
+            ],
+            "sub": "a W-question",
+            "color": "green"
+          }
+        },
+        "links": {
+          "say": {
+            "from": "pair",
+            "to": "statement",
+            "heads": "end",
+            "label": "statement",
+            "style": "dashed"
+          },
+          "flip": {
+            "from": "statement",
+            "to": "yesno",
+            "heads": "end",
+            "label": "verb first",
+            "style": "dashed"
+          },
+          "no": {
+            "from": "nodo",
+            "to": "yesno",
+            "heads": "none",
+            "label": "no do",
+            "style": "dashed"
+          },
+          "ask": {
+            "from": "wq",
+            "to": "pair",
+            "heads": "end",
+            "label": "W-question",
+            "style": "dashed"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "The W-words",
+      "chapter": "technique",
+      "title": "Six question words",
+      "body": [
+        "The core question words are <b>wer</b> (who), <b>was</b> (what), <b>wo</b> (where), <b>wann</b> (when), <b>wie</b> (how) and <b>warum</b> (why).",
+        "All six begin with <b>w</b>, which makes the set easy to recognize. Learn them as a chant: wer, was, wo, wann, wie, warum."
+      ],
+      "callout": {
+        "kind": "tip",
+        "text": "Six W-words cover most beginner questions; the w is your visual clue."
+      },
+      "changes": [
+        "~ No-do card becomes the W-word list"
+      ],
+      "metrics": {
+        "questions": 6,
+        "order": "six W-words",
+        "confidence": 70
+      },
+      "scene": {
+        "entities": {
+          "pair": {
+            "type": "people",
+            "x": -8.57,
+            "y": 8.57,
+            "count": 2,
+            "label": "Anna & Ben",
+            "color": "green"
+          },
+          "statement": {
+            "type": "quote",
+            "x": 2.14,
+            "y": 19.29,
+            "lines": [
+              "Du sprichst Deutsch."
+            ],
+            "sub": "a statement",
+            "color": "sand"
+          },
+          "yesno": {
+            "type": "quote",
+            "x": -19.29,
+            "y": -2.14,
+            "lines": [
+              "Sprichst du Deutsch?",
+              "Ja, ein bisschen."
+            ],
+            "sub": "a yes/no question",
+            "color": "green"
+          },
+          "wq": {
+            "type": "quote",
+            "x": -5,
+            "y": -16.43,
+            "lines": [
+              "Wo wohnst du?",
+              "Ich wohne in Berlin."
+            ],
+            "sub": "a W-question",
+            "color": "green"
+          },
+          "nodo": {
+            "type": "card",
+            "x": 16.43,
+            "y": 5,
+            "title": "Six W-words",
+            "glyph": "chat",
+            "color": "violet",
+            "lines": [
+              "wer — who",
+              "was — what",
+              "wo — where",
+              "wann — when",
+              "wie — how",
+              "warum — why"
+            ]
+          }
+        },
+        "links": {
+          "say": {
+            "from": "pair",
+            "to": "statement",
+            "heads": "end",
+            "label": "statement",
+            "style": "dashed"
+          },
+          "flip": {
+            "from": "statement",
+            "to": "yesno",
+            "heads": "end",
+            "label": "verb first",
+            "style": "dashed"
+          },
+          "no": {
+            "from": "nodo",
+            "to": "yesno",
+            "heads": "none",
+            "label": "W-words",
+            "style": "dashed"
+          },
+          "ask": {
+            "from": "wq",
+            "to": "pair",
+            "heads": "end",
+            "label": "W-question",
+            "style": "dashed"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "W as subject",
+      "chapter": "problem",
+      "title": "When W is the subject",
+      "body": [
+        "Sometimes the question word is the subject itself: <b>Wer kommt?</b> or <b>Was kostet das?</b> The verb still sits in slot two, right after the question word.",
+        "Nothing else needs to move. <b>Wer</b> asks for a person; <b>was</b> asks for a thing."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "Even when the W-word is the subject, the verb is still second."
+      },
+      "changes": [
+        "+ Subject-question pill"
+      ],
+      "metrics": {
+        "questions": 7,
+        "order": "W-word = subject",
+        "confidence": 80
+      },
+      "scene": {
+        "entities": {
+          "pair": {
+            "type": "people",
+            "x": -8.57,
+            "y": 8.57,
+            "count": 2,
+            "label": "Anna & Ben",
+            "color": "green"
+          },
+          "statement": {
+            "type": "quote",
+            "x": 2.14,
+            "y": 19.29,
+            "lines": [
+              "Du sprichst Deutsch."
+            ],
+            "sub": "a statement",
+            "color": "sand"
+          },
+          "yesno": {
+            "type": "quote",
+            "x": -19.29,
+            "y": -2.14,
+            "lines": [
+              "Sprichst du Deutsch?",
+              "Ja, ein bisschen."
+            ],
+            "sub": "a yes/no question",
+            "color": "green"
+          },
+          "wq": {
+            "type": "quote",
+            "x": -5,
+            "y": -16.43,
+            "lines": [
+              "Wo wohnst du?",
+              "Ich wohne in Berlin."
+            ],
+            "sub": "a W-question",
+            "color": "green"
+          },
+          "nodo": {
+            "type": "card",
+            "x": 16.43,
+            "y": 5,
+            "title": "Six W-words",
+            "glyph": "chat",
+            "color": "violet",
+            "lines": [
+              "wer — who",
+              "was — what",
+              "wo — where",
+              "wann — when",
+              "wie — how",
+              "warum — why"
+            ]
+          },
+          "subjectQ": {
+            "type": "term",
+            "x": 4.29,
+            "y": -4.29,
+            "label": "Wer kommt?"
+          }
+        },
+        "links": {
+          "say": {
+            "from": "pair",
+            "to": "statement",
+            "heads": "end",
+            "label": "statement",
+            "style": "dashed"
+          },
+          "flip": {
+            "from": "statement",
+            "to": "yesno",
+            "heads": "end",
+            "label": "verb first",
+            "style": "dashed"
+          },
+          "no": {
+            "from": "nodo",
+            "to": "yesno",
+            "heads": "none",
+            "label": "W-words",
+            "style": "dashed"
+          },
+          "ask": {
+            "from": "wq",
+            "to": "pair",
+            "heads": "end",
+            "label": "W-question",
+            "style": "dashed"
+          },
+          "sq": {
+            "from": "subjectQ",
+            "to": "wq",
+            "heads": "end",
+            "label": "subject",
+            "style": "dashed"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Two shapes",
+      "chapter": "insight",
+      "title": "Two question shapes",
+      "body": [
+        "Two shapes cover every beginner question. Yes/no: verb in slot one, subject in slot two — <b>Trinkst du Kaffee?</b> W-question: question word in slot one, verb in slot two — <b>Was trinkst du?</b>",
+        "Statements keep the verb in slot two, with the subject in slot one."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "Learn the two shapes; then you only need the words."
+      },
+      "changes": [
+        "+ Pattern timeline"
+      ],
+      "metrics": {
+        "questions": 8,
+        "order": "two shapes",
+        "confidence": 90
+      },
+      "scene": {
+        "entities": {
+          "pair": {
+            "type": "people",
+            "x": -8.57,
+            "y": 8.57,
+            "count": 2,
+            "label": "Anna & Ben",
+            "color": "green"
+          },
+          "statement": {
+            "type": "quote",
+            "x": 2.14,
+            "y": 19.29,
+            "lines": [
+              "Du sprichst Deutsch."
+            ],
+            "sub": "a statement",
+            "color": "sand"
+          },
+          "yesno": {
+            "type": "quote",
+            "x": -19.29,
+            "y": -2.14,
+            "lines": [
+              "Sprichst du Deutsch?",
+              "Ja, ein bisschen."
+            ],
+            "sub": "a yes/no question",
+            "color": "green"
+          },
+          "wq": {
+            "type": "quote",
+            "x": -5,
+            "y": -16.43,
+            "lines": [
+              "Wo wohnst du?",
+              "Ich wohne in Berlin."
+            ],
+            "sub": "a W-question",
+            "color": "green"
+          },
+          "nodo": {
+            "type": "card",
+            "x": 16.43,
+            "y": 5,
+            "title": "Six W-words",
+            "glyph": "chat",
+            "color": "violet",
+            "lines": [
+              "wer — who",
+              "was — what",
+              "wo — where",
+              "wann — when",
+              "wie — how",
+              "warum — why"
+            ]
+          },
+          "subjectQ": {
+            "type": "term",
+            "x": 4.29,
+            "y": -4.29,
+            "label": "Wer kommt?"
+          },
+          "patterns": {
+            "type": "timeline",
+            "x": 15.71,
+            "y": -15.71,
+            "items": [
+              "statement",
+              "yes/no",
+              "W-question"
+            ],
+            "label": "verb position: 2 · 1 · 2"
+          }
+        },
+        "links": {
+          "say": {
+            "from": "pair",
+            "to": "statement",
+            "heads": "end",
+            "label": "statement",
+            "style": "dashed"
+          },
+          "flip": {
+            "from": "statement",
+            "to": "yesno",
+            "heads": "end",
+            "label": "verb first",
+            "style": "dashed"
+          },
+          "no": {
+            "from": "nodo",
+            "to": "yesno",
+            "heads": "none",
+            "label": "W-words",
+            "style": "dashed"
+          },
+          "ask": {
+            "from": "wq",
+            "to": "pair",
+            "heads": "end",
+            "label": "W-question",
+            "style": "dashed"
+          },
+          "sq": {
+            "from": "subjectQ",
+            "to": "wq",
+            "heads": "end",
+            "label": "subject",
+            "style": "dashed"
+          },
+          "pat": {
+            "from": "patterns",
+            "to": "yesno",
+            "heads": "none",
+            "label": "patterns",
+            "style": "dashed"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Recap",
+      "chapter": "recap",
+      "title": "Recap: asking",
+      "body": [
+        "Statements put the verb in slot two. Yes/no questions move it to slot one. W-questions keep it in slot two and put a question word in slot one.",
+        "With <b>sein</b>, <b>haben</b> and one ordinary verb, you can ask for almost anything."
+      ],
+      "callout": {
+        "kind": "next",
+        "text": "Coming up: the subject and the object wear different articles — der becomes den in the accusative."
+      },
+      "metrics": {
+        "questions": 8,
+        "order": "two shapes",
+        "confidence": 100
+      },
+      "scene": {
+        "entities": {
+          "pair": {
+            "type": "people",
+            "x": -8.57,
+            "y": 8.57,
+            "count": 2,
+            "label": "Anna & Ben",
+            "color": "green"
+          },
+          "statement": {
+            "type": "quote",
+            "x": 2.14,
+            "y": 19.29,
+            "lines": [
+              "Du sprichst Deutsch."
+            ],
+            "sub": "a statement",
+            "color": "sand"
+          },
+          "yesno": {
+            "type": "quote",
+            "x": -19.29,
+            "y": -2.14,
+            "lines": [
+              "Sprichst du Deutsch?",
+              "Ja, ein bisschen."
+            ],
+            "sub": "a yes/no question",
+            "color": "green"
+          },
+          "wq": {
+            "type": "quote",
+            "x": -5,
+            "y": -16.43,
+            "lines": [
+              "Wo wohnst du?",
+              "Ich wohne in Berlin."
+            ],
+            "sub": "a W-question",
+            "color": "green"
+          },
+          "nodo": {
+            "type": "card",
+            "x": 16.43,
+            "y": 5,
+            "title": "Six W-words",
+            "glyph": "chat",
+            "color": "violet",
+            "lines": [
+              "wer — who",
+              "was — what",
+              "wo — where",
+              "wann — when",
+              "wie — how",
+              "warum — why"
+            ]
+          },
+          "subjectQ": {
+            "type": "term",
+            "x": 4.29,
+            "y": -4.29,
+            "label": "Wer kommt?"
+          },
+          "patterns": {
+            "type": "timeline",
+            "x": 15.71,
+            "y": -15.71,
+            "items": [
+              "statement",
+              "yes/no",
+              "W-question"
+            ],
+            "label": "verb position: 2 · 1 · 2"
+          }
+        },
+        "links": {
+          "say": {
+            "from": "pair",
+            "to": "statement",
+            "heads": "end",
+            "label": "statement",
+            "style": "dashed"
+          },
+          "flip": {
+            "from": "statement",
+            "to": "yesno",
+            "heads": "end",
+            "label": "verb first",
+            "style": "dashed"
+          },
+          "no": {
+            "from": "nodo",
+            "to": "yesno",
+            "heads": "none",
+            "label": "W-words",
+            "style": "dashed"
+          },
+          "ask": {
+            "from": "wq",
+            "to": "pair",
+            "heads": "end",
+            "label": "W-question",
+            "style": "dashed"
+          },
+          "sq": {
+            "from": "subjectQ",
+            "to": "wq",
+            "heads": "end",
+            "label": "subject",
+            "style": "dashed"
+          },
+          "pat": {
+            "from": "patterns",
+            "to": "yesno",
+            "heads": "none",
+            "label": "patterns",
+            "style": "dashed"
+          }
+        },
+        "flows": []
+      }
+    }
+  ]
+}

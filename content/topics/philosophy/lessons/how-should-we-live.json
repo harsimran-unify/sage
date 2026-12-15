@@ -1,0 +1,998 @@
+{
+  "id": "how-should-we-live",
+  "title": "How Should We Live?",
+  "summary": "Three ethical lenses, one concrete promise, and a practical procedure for deciding when the lenses disagree.",
+  "minutes": 9,
+  "level": "beginner",
+  "metrics": [
+    {
+      "key": "options",
+      "label": "Options",
+      "fmt": "count"
+    },
+    {
+      "key": "lenses",
+      "label": "Lenses",
+      "fmt": "count"
+    },
+    {
+      "key": "conflict",
+      "label": "Conflict",
+      "fmt": "pct"
+    }
+  ],
+  "goals": [
+    {
+      "text": "See why the promise dilemma pulls both ways",
+      "step": 1
+    },
+    {
+      "text": "State the question each of the three lenses asks",
+      "step": 4
+    },
+    {
+      "text": "Explain what each lens costs",
+      "step": 6
+    },
+    {
+      "text": "Use the three lenses on your own decision",
+      "step": 7
+    }
+  ],
+  "steps": [
+    {
+      "short": "A small dilemma",
+      "chapter": "setup",
+      "title": "A small dilemma",
+      "body": [
+        "You promised to help a friend move on Saturday. On Friday a dream interview is scheduled for the same morning. Your friend can find someone else, but it will be hard.",
+        "The question is not what you feel like doing. It is what you have most reason to do."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "Ethics begins when a choice has a real cost either way."
+      },
+      "metrics": {
+        "options": 2,
+        "lenses": 0,
+        "conflict": 20
+      },
+      "scene": {
+        "entities": {
+          "you": {
+            "type": "people",
+            "x": -10.71,
+            "y": -10.71,
+            "label": "you",
+            "count": 1
+          },
+          "choice": {
+            "type": "card",
+            "x": 0,
+            "y": 0,
+            "title": "Saturday",
+            "lines": [
+              "A promise to a friend.",
+              "A dream interview.",
+              "Same morning."
+            ],
+            "glyph": "clock",
+            "color": "sand"
+          }
+        },
+        "links": {
+          "face": {
+            "from": "you",
+            "to": "choice",
+            "heads": "end",
+            "label": "faces"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Two instincts",
+      "chapter": "problem",
+      "title": "Two instincts",
+      "body": [
+        "One instinct says keep the promise: you gave your word. The other says take the interview: more good may come from it, for you and for others you could help later.",
+        "Both instincts point at something real. That is why the dilemma is a dilemma."
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "A gut feeling is evidence about your values, not a proof that your choice is right."
+      },
+      "changes": [
+        "+ The pull in both directions",
+        "~ Conflict 20% → 60%"
+      ],
+      "metrics": {
+        "options": 2,
+        "lenses": 0,
+        "conflict": 60
+      },
+      "scene": {
+        "entities": {
+          "you": {
+            "type": "people",
+            "x": -10.71,
+            "y": -10.71,
+            "label": "you",
+            "count": 1
+          },
+          "choice": {
+            "type": "card",
+            "x": 0,
+            "y": 0,
+            "title": "Saturday",
+            "lines": [
+              "A promise to a friend.",
+              "A dream interview.",
+              "Same morning."
+            ],
+            "glyph": "clock",
+            "color": "sand"
+          },
+          "pull": {
+            "type": "term",
+            "x": -8.57,
+            "y": 8.57,
+            "label": "promise vs outcome"
+          }
+        },
+        "links": {
+          "face": {
+            "from": "you",
+            "to": "choice",
+            "heads": "end",
+            "label": "faces"
+          },
+          "pulls": {
+            "from": "choice",
+            "to": "pull",
+            "heads": "end",
+            "label": "pulls both ways",
+            "labelAt": 0.85
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Virtue ethics",
+      "chapter": "technique",
+      "title": "Virtue ethics",
+      "body": [
+        "<span class=\"term\">Virtue ethics</span> asks what a person of good character would do. Honesty, loyalty, and practical wisdom are traits, not rules.",
+        "Aristotle's answer is that the good action is the one a wise and decent person would choose, here and now. Character is trained by habit."
+      ],
+      "callout": {
+        "kind": "tip",
+        "text": "Ask: what would this choice make me habitually become?"
+      },
+      "changes": [
+        "+ The first lens",
+        "~ Lenses 0 → 1"
+      ],
+      "metrics": {
+        "options": 2,
+        "lenses": 1,
+        "conflict": 60
+      },
+      "scene": {
+        "entities": {
+          "you": {
+            "type": "people",
+            "x": -10.71,
+            "y": -10.71,
+            "label": "you",
+            "count": 1
+          },
+          "choice": {
+            "type": "card",
+            "x": 0,
+            "y": 0,
+            "title": "Saturday",
+            "lines": [
+              "A promise to a friend.",
+              "A dream interview.",
+              "Same morning."
+            ],
+            "glyph": "clock",
+            "color": "sand"
+          },
+          "pull": {
+            "type": "term",
+            "x": -8.57,
+            "y": 8.57,
+            "label": "promise vs outcome"
+          },
+          "virtue": {
+            "type": "term",
+            "x": -6.43,
+            "y": -6.43,
+            "label": "virtue"
+          }
+        },
+        "links": {
+          "face": {
+            "from": "you",
+            "to": "choice",
+            "heads": "end",
+            "label": "faces"
+          },
+          "pulls": {
+            "from": "choice",
+            "to": "pull",
+            "heads": "end",
+            "label": "pulls both ways",
+            "labelAt": 0.85
+          },
+          "askv": {
+            "from": "pull",
+            "to": "virtue",
+            "heads": "end",
+            "label": "ask"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Deontology",
+      "chapter": "technique",
+      "title": "Deontology",
+      "body": [
+        "<span class=\"term\">Deontology</span> asks about the action itself. Kant's test is whether you could will your reason for acting as a universal law.",
+        "His second formula says: treat humanity, in yourself and others, always as an end, never merely as a means. Some acts are ruled out whatever the results."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "A promise is not just a prediction; it is a claim another person is entitled to rely on."
+      },
+      "changes": [
+        "+ The second lens",
+        "~ Lenses 1 → 2"
+      ],
+      "metrics": {
+        "options": 2,
+        "lenses": 2,
+        "conflict": 60
+      },
+      "scene": {
+        "entities": {
+          "you": {
+            "type": "people",
+            "x": -10.71,
+            "y": -10.71,
+            "label": "you",
+            "count": 1
+          },
+          "choice": {
+            "type": "card",
+            "x": 0,
+            "y": 0,
+            "title": "Saturday",
+            "lines": [
+              "A promise to a friend.",
+              "A dream interview.",
+              "Same morning."
+            ],
+            "glyph": "clock",
+            "color": "sand"
+          },
+          "pull": {
+            "type": "term",
+            "x": -8.57,
+            "y": 8.57,
+            "label": "promise vs outcome"
+          },
+          "virtue": {
+            "type": "term",
+            "x": -6.43,
+            "y": -6.43,
+            "label": "virtue"
+          },
+          "duty": {
+            "type": "term",
+            "x": -16.43,
+            "y": 6.43,
+            "label": "duty"
+          }
+        },
+        "links": {
+          "face": {
+            "from": "you",
+            "to": "choice",
+            "heads": "end",
+            "label": "faces"
+          },
+          "pulls": {
+            "from": "choice",
+            "to": "pull",
+            "heads": "end",
+            "label": "pulls both ways",
+            "labelAt": 0.85
+          },
+          "askv": {
+            "from": "pull",
+            "to": "virtue",
+            "heads": "end",
+            "label": "ask",
+            "labelAt": 0.85
+          },
+          "askd": {
+            "from": "pull",
+            "to": "duty",
+            "heads": "end",
+            "label": "ask"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Consequentialism",
+      "chapter": "technique",
+      "title": "Consequentialism",
+      "body": [
+        "<span class=\"term\">Consequentialism</span> judges the action by its results. The utilitarian version, from Bentham and Mill, says we should choose the act that produces the greatest overall well-being.",
+        "On this view, the interview may win: one disappointed friend against a life changed. But the calculation is not always friendly."
+      ],
+      "callout": {
+        "kind": "tip",
+        "text": "Include the costs you would rather not count, especially the ones paid by other people."
+      },
+      "changes": [
+        "+ The third lens",
+        "~ Options 2 → 3",
+        "~ Lenses 2 → 3"
+      ],
+      "metrics": {
+        "options": 3,
+        "lenses": 3,
+        "conflict": 60
+      },
+      "scene": {
+        "entities": {
+          "you": {
+            "type": "people",
+            "x": -10.71,
+            "y": -10.71,
+            "label": "you",
+            "count": 1
+          },
+          "choice": {
+            "type": "card",
+            "x": 0,
+            "y": 0,
+            "title": "Saturday",
+            "lines": [
+              "A promise to a friend.",
+              "A dream interview.",
+              "Same morning."
+            ],
+            "glyph": "clock",
+            "color": "sand"
+          },
+          "pull": {
+            "type": "term",
+            "x": -8.57,
+            "y": 8.57,
+            "label": "promise vs outcome"
+          },
+          "virtue": {
+            "type": "term",
+            "x": -6.43,
+            "y": -6.43,
+            "label": "virtue"
+          },
+          "duty": {
+            "type": "term",
+            "x": -16.43,
+            "y": 6.43,
+            "label": "duty"
+          },
+          "consequence": {
+            "type": "term",
+            "x": 5.71,
+            "y": 8.57,
+            "label": "consequences"
+          }
+        },
+        "links": {
+          "face": {
+            "from": "you",
+            "to": "choice",
+            "heads": "end",
+            "label": "faces"
+          },
+          "pulls": {
+            "from": "choice",
+            "to": "pull",
+            "heads": "end",
+            "label": "pulls both ways",
+            "labelAt": 0.85
+          },
+          "askv": {
+            "from": "pull",
+            "to": "virtue",
+            "heads": "end",
+            "label": "ask",
+            "labelAt": 0.85
+          },
+          "askd": {
+            "from": "pull",
+            "to": "duty",
+            "heads": "end",
+            "label": "ask",
+            "labelAt": 0.85
+          },
+          "askc": {
+            "from": "pull",
+            "to": "consequence",
+            "heads": "end",
+            "label": "ask"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "The verdicts clash",
+      "chapter": "problem",
+      "title": "The verdicts clash",
+      "body": [
+        "Run the dilemma through all three. Virtue may say a loyal person keeps the promise. Duty may say the promise is binding. Consequences may say the interview does more good.",
+        "Three respectable lenses, three different answers. The theories do not remove the judgment; they structure it."
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "A theory that always agrees with you is probably not doing any work."
+      },
+      "changes": [
+        "+ Where the lenses meet",
+        "~ Conflict 60% → 100%"
+      ],
+      "metrics": {
+        "options": 3,
+        "lenses": 3,
+        "conflict": 100
+      },
+      "scene": {
+        "entities": {
+          "you": {
+            "type": "people",
+            "x": -10.71,
+            "y": -10.71,
+            "label": "you",
+            "count": 1
+          },
+          "choice": {
+            "type": "card",
+            "x": 0,
+            "y": 0,
+            "title": "Saturday",
+            "lines": [
+              "A promise to a friend.",
+              "A dream interview.",
+              "Same morning."
+            ],
+            "glyph": "clock",
+            "color": "sand"
+          },
+          "pull": {
+            "type": "term",
+            "x": -8.57,
+            "y": 8.57,
+            "label": "promise vs outcome"
+          },
+          "virtue": {
+            "type": "term",
+            "x": -6.43,
+            "y": -6.43,
+            "label": "virtue"
+          },
+          "duty": {
+            "type": "term",
+            "x": -16.43,
+            "y": 6.43,
+            "label": "duty"
+          },
+          "consequence": {
+            "type": "term",
+            "x": 5.71,
+            "y": 8.57,
+            "label": "consequences"
+          },
+          "clash": {
+            "type": "node",
+            "x": 14.29,
+            "y": -5.71,
+            "label": "clash",
+            "glyph": "bolt"
+          }
+        },
+        "links": {
+          "face": {
+            "from": "you",
+            "to": "choice",
+            "heads": "end",
+            "label": "faces"
+          },
+          "pulls": {
+            "from": "choice",
+            "to": "pull",
+            "heads": "end",
+            "label": "pulls both ways",
+            "labelAt": 0.85
+          },
+          "askv": {
+            "from": "pull",
+            "to": "virtue",
+            "heads": "end",
+            "label": "ask",
+            "labelAt": 0.85
+          },
+          "askd": {
+            "from": "pull",
+            "to": "duty",
+            "heads": "end",
+            "label": "ask",
+            "labelAt": 0.85
+          },
+          "askc": {
+            "from": "pull",
+            "to": "consequence",
+            "heads": "end",
+            "label": "ask",
+            "labelAt": 0.85
+          },
+          "vclash": {
+            "from": "virtue",
+            "to": "clash",
+            "heads": "end",
+            "label": "keep it",
+            "labelAt": 0.1
+          },
+          "dclash": {
+            "from": "duty",
+            "to": "clash",
+            "heads": "end",
+            "label": "bound",
+            "labelAt": 0.1
+          },
+          "cclash": {
+            "from": "consequence",
+            "to": "clash",
+            "heads": "end",
+            "label": "more good"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "What each lens costs",
+      "chapter": "tradeoff",
+      "title": "What each lens costs",
+      "body": [
+        "Virtue ethics can be vague: what would a wise person do? Deontology can be rigid: a rule may demand a terrible outcome. Consequentialism can justify using one person for the good of many.",
+        "None of the lenses is free. The choice is not which theory is flawless, but which mistake you can best defend."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "Every ethical theory buys its clarity with a blind spot."
+      },
+      "changes": [
+        "+ The price of each",
+        "~ Conflict 100% → 70%"
+      ],
+      "metrics": {
+        "options": 3,
+        "lenses": 3,
+        "conflict": 70
+      },
+      "scene": {
+        "entities": {
+          "you": {
+            "type": "people",
+            "x": -10.71,
+            "y": -10.71,
+            "label": "you",
+            "count": 1
+          },
+          "choice": {
+            "type": "card",
+            "x": 0,
+            "y": 0,
+            "title": "Saturday",
+            "lines": [
+              "A promise to a friend.",
+              "A dream interview.",
+              "Same morning."
+            ],
+            "glyph": "clock",
+            "color": "sand"
+          },
+          "pull": {
+            "type": "term",
+            "x": -8.57,
+            "y": 8.57,
+            "label": "promise vs outcome"
+          },
+          "virtue": {
+            "type": "term",
+            "x": -6.43,
+            "y": -6.43,
+            "label": "virtue"
+          },
+          "duty": {
+            "type": "term",
+            "x": -16.43,
+            "y": 6.43,
+            "label": "duty"
+          },
+          "consequence": {
+            "type": "term",
+            "x": 5.71,
+            "y": 8.57,
+            "label": "consequences"
+          },
+          "clash": {
+            "type": "node",
+            "x": 14.29,
+            "y": -5.71,
+            "label": "clash",
+            "glyph": "bolt"
+          },
+          "cost": {
+            "type": "term",
+            "x": 18.93,
+            "y": -1.07,
+            "label": "each lens costs"
+          }
+        },
+        "links": {
+          "face": {
+            "from": "you",
+            "to": "choice",
+            "heads": "end",
+            "label": "faces"
+          },
+          "pulls": {
+            "from": "choice",
+            "to": "pull",
+            "heads": "end",
+            "label": "pulls both ways",
+            "labelAt": 0.85
+          },
+          "askv": {
+            "from": "pull",
+            "to": "virtue",
+            "heads": "end",
+            "label": "ask",
+            "labelAt": 0.85
+          },
+          "askd": {
+            "from": "pull",
+            "to": "duty",
+            "heads": "end",
+            "label": "ask",
+            "labelAt": 0.85
+          },
+          "askc": {
+            "from": "pull",
+            "to": "consequence",
+            "heads": "end",
+            "label": "ask",
+            "labelAt": 0.85
+          },
+          "vclash": {
+            "from": "virtue",
+            "to": "clash",
+            "heads": "end",
+            "label": "keep it",
+            "labelAt": 0.1
+          },
+          "dclash": {
+            "from": "duty",
+            "to": "clash",
+            "heads": "end",
+            "label": "bound",
+            "labelAt": 0.1
+          },
+          "cclash": {
+            "from": "consequence",
+            "to": "clash",
+            "heads": "end",
+            "label": "more good",
+            "labelAt": 0.1
+          },
+          "price": {
+            "from": "clash",
+            "to": "cost",
+            "heads": "end"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Use them as questions",
+      "chapter": "solution",
+      "title": "Use them as questions",
+      "body": [
+        "The practical move is to use the lenses as questions, not machines. What would a good person do? What am I treating as a mere means? What are all the consequences?",
+        "When the answers converge, act with confidence. When they clash, decide which value you are willing to rank first, and say why."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "You are responsible for the ranking, not just for the theory you picked."
+      },
+      "changes": [
+        "+ A way to decide",
+        "~ Conflict 70% → 30%"
+      ],
+      "metrics": {
+        "options": 3,
+        "lenses": 3,
+        "conflict": 30
+      },
+      "scene": {
+        "entities": {
+          "you": {
+            "type": "people",
+            "x": -10.71,
+            "y": -10.71,
+            "label": "you",
+            "count": 1
+          },
+          "choice": {
+            "type": "card",
+            "x": 0,
+            "y": 0,
+            "title": "Saturday",
+            "lines": [
+              "A promise to a friend.",
+              "A dream interview.",
+              "Same morning."
+            ],
+            "glyph": "clock",
+            "color": "sand"
+          },
+          "pull": {
+            "type": "term",
+            "x": -8.57,
+            "y": 8.57,
+            "label": "promise vs outcome"
+          },
+          "virtue": {
+            "type": "term",
+            "x": -6.43,
+            "y": -6.43,
+            "label": "virtue"
+          },
+          "duty": {
+            "type": "term",
+            "x": -16.43,
+            "y": 6.43,
+            "label": "duty"
+          },
+          "consequence": {
+            "type": "term",
+            "x": 5.71,
+            "y": 8.57,
+            "label": "consequences"
+          },
+          "clash": {
+            "type": "node",
+            "x": 14.29,
+            "y": -5.71,
+            "label": "clash",
+            "glyph": "bolt"
+          },
+          "cost": {
+            "type": "term",
+            "x": 18.93,
+            "y": -1.07,
+            "label": "each lens costs"
+          },
+          "verdict": {
+            "type": "card",
+            "x": -19.29,
+            "y": 19.29,
+            "title": "A workable procedure",
+            "lines": [
+              "1. Ask all three.",
+              "2. Rank the values.",
+              "3. Act and own it."
+            ],
+            "glyph": "check",
+            "color": "violet"
+          }
+        },
+        "links": {
+          "face": {
+            "from": "you",
+            "to": "choice",
+            "heads": "end",
+            "label": "faces"
+          },
+          "pulls": {
+            "from": "choice",
+            "to": "pull",
+            "heads": "end",
+            "label": "pulls both ways",
+            "labelAt": 0.85
+          },
+          "askv": {
+            "from": "pull",
+            "to": "virtue",
+            "heads": "end",
+            "label": "ask",
+            "labelAt": 0.85
+          },
+          "askd": {
+            "from": "pull",
+            "to": "duty",
+            "heads": "end",
+            "label": "ask",
+            "labelAt": 0.85
+          },
+          "askc": {
+            "from": "pull",
+            "to": "consequence",
+            "heads": "end",
+            "label": "ask",
+            "labelAt": 0.85
+          },
+          "vclash": {
+            "from": "virtue",
+            "to": "clash",
+            "heads": "end",
+            "label": "keep it",
+            "labelAt": 0.1
+          },
+          "dclash": {
+            "from": "duty",
+            "to": "clash",
+            "heads": "end",
+            "label": "bound",
+            "labelAt": 0.1
+          },
+          "cclash": {
+            "from": "consequence",
+            "to": "clash",
+            "heads": "end",
+            "label": "more good",
+            "labelAt": 0.1
+          },
+          "price": {
+            "from": "clash",
+            "to": "cost",
+            "heads": "end"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Recap",
+      "chapter": "recap",
+      "title": "Recap",
+      "body": [
+        "Three lenses ask different questions: character, duty, and consequences. Each has a blind spot, and none replaces your judgment.",
+        "The procedure is simple: run all three, rank the values when they clash, act, and take responsibility for the ranking. That is ethics in practice."
+      ],
+      "callout": {
+        "kind": "next",
+        "text": "Coming up: what makes the 'you' who decides the same person over time?"
+      },
+      "metrics": {
+        "options": 3,
+        "lenses": 3,
+        "conflict": 30
+      },
+      "scene": {
+        "entities": {
+          "you": {
+            "type": "people",
+            "x": -10.71,
+            "y": -10.71,
+            "label": "you",
+            "count": 1
+          },
+          "choice": {
+            "type": "card",
+            "x": 0,
+            "y": 0,
+            "title": "Saturday",
+            "lines": [
+              "A promise to a friend.",
+              "A dream interview.",
+              "Same morning."
+            ],
+            "glyph": "clock",
+            "color": "sand"
+          },
+          "virtue": {
+            "type": "term",
+            "x": -6.43,
+            "y": -6.43,
+            "label": "virtue"
+          },
+          "duty": {
+            "type": "term",
+            "x": -16.43,
+            "y": 6.43,
+            "label": "duty"
+          },
+          "consequence": {
+            "type": "term",
+            "x": 5.71,
+            "y": 8.57,
+            "label": "consequences"
+          },
+          "clash": {
+            "type": "node",
+            "x": 14.29,
+            "y": -5.71,
+            "label": "clash",
+            "glyph": "bolt"
+          },
+          "verdict": {
+            "type": "card",
+            "x": -19.29,
+            "y": 19.29,
+            "title": "A workable procedure",
+            "lines": [
+              "1. Ask all three.",
+              "2. Rank the values.",
+              "3. Act and own it."
+            ],
+            "glyph": "check",
+            "color": "violet"
+          }
+        },
+        "links": {
+          "face": {
+            "from": "you",
+            "to": "choice",
+            "heads": "end",
+            "label": "faces"
+          },
+          "vclash": {
+            "from": "virtue",
+            "to": "clash",
+            "heads": "end",
+            "label": "keep it",
+            "labelAt": 0.1
+          },
+          "dclash": {
+            "from": "duty",
+            "to": "clash",
+            "heads": "end",
+            "label": "bound",
+            "labelAt": 0.1
+          },
+          "cclash": {
+            "from": "consequence",
+            "to": "clash",
+            "heads": "end",
+            "label": "more good",
+            "labelAt": 0.1
+          },
+          "verdictlink": {
+            "from": "clash",
+            "to": "verdict",
+            "heads": "end",
+            "label": "settles on"
+          }
+        },
+        "flows": []
+      }
+    }
+  ]
+}

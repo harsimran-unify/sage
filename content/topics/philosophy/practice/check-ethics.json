@@ -1,0 +1,70 @@
+{
+  "id": "check-ethics",
+  "kind": "quiz",
+  "title": "Quick check: ethics and self",
+  "blurb": "Five questions on the three ethical lenses and the memory view of personal identity.",
+  "module": "ethics-and-self",
+  "minutes": 3,
+  "questions": [
+    {
+      "q": "Virtue ethics asks what?",
+      "options": [
+        "What a person of good character would do",
+        "Which rule can be universalized",
+        "Which act maximizes well-being",
+        "What the law requires"
+      ],
+      "answer": 0,
+      "why": "Virtue ethics starts from character: honesty, loyalty, and practical wisdom are traits trained by habit, not rules applied from outside.",
+      "see": "how-should-we-live/3"
+    },
+    {
+      "q": "Kant's formula of humanity says what?",
+      "options": [
+        "Treat people as tools when it is useful",
+        "Never treat humanity merely as a means",
+        "Maximize happiness",
+        "Follow your feelings"
+      ],
+      "answer": 1,
+      "why": "Kant says we must treat humanity, in ourselves and others, always as an end and never merely as a means.",
+      "see": "how-should-we-live/4"
+    },
+    {
+      "q": "Consequentialism judges an action by what?",
+      "options": [
+        "Its motive",
+        "Its results",
+        "Its popularity",
+        "Its intention"
+      ],
+      "answer": 1,
+      "why": "Consequentialism evaluates the act by the outcomes it produces, such as overall well-being, rather than by its motive or its rule.",
+      "see": "how-should-we-live/5"
+    },
+    {
+      "q": "Locke's memory criterion says personal identity depends on what?",
+      "options": [
+        "The same body",
+        "Continuity of memory and awareness",
+        "A simple soul",
+        "Social roles"
+      ],
+      "answer": 1,
+      "why": "Locke ties the person to continuity of consciousness and memory. In his example, the prince's mind in the cobbler's body is still the prince.",
+      "see": "what-is-a-person/4"
+    },
+    {
+      "q": "Hume's bundle view says the self is what?",
+      "options": [
+        "A simple substance",
+        "A collection of perceptions",
+        "The brain",
+        "A story told by others"
+      ],
+      "answer": 1,
+      "why": "Hume looks inward and finds a bundle of changing perceptions, never an observed simple self that owns them.",
+      "see": "what-is-a-person/8"
+    }
+  ]
+}

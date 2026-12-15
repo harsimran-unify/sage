@@ -1,0 +1,1204 @@
+{
+  "id": "request-lifecycle",
+  "title": "How a Request Travels",
+  "summary": "Follow one page visit from the address bar to the database and back.",
+  "minutes": 9,
+  "level": "beginner",
+  "metrics": [
+    {
+      "key": "dns",
+      "label": "DNS",
+      "fmt": "ms"
+    },
+    {
+      "key": "connect",
+      "label": "Connect",
+      "fmt": "ms"
+    },
+    {
+      "key": "request",
+      "label": "Request",
+      "fmt": "ms"
+    },
+    {
+      "key": "download",
+      "label": "Download",
+      "fmt": "ms"
+    },
+    {
+      "key": "total",
+      "label": "Total",
+      "fmt": "ms"
+    }
+  ],
+  "goals": [
+    {
+      "text": "Trace a request from URL to database",
+      "step": 0
+    },
+    {
+      "text": "Explain what DNS adds to a first visit",
+      "step": 1
+    },
+    {
+      "text": "Name the phases that make up the total",
+      "step": 6
+    },
+    {
+      "text": "See how connection reuse removes a round trip",
+      "step": 7
+    },
+    {
+      "text": "Read a latency budget line by line",
+      "step": 8
+    }
+  ],
+  "steps": [
+    {
+      "short": "The address",
+      "chapter": "setup",
+      "title": "You type a shop's address",
+      "body": [
+        "You type a shop's address, <code>teashop.example</code>, into a browser and press Enter. The page feels instant, yet behind that name sits a short chain of machines, each adding a few milliseconds.",
+        "This lesson follows one request down that chain and back. The running example is a small tea shop, and the numbers describe an ordinary 4G visit."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "Every phase on the chain has a cost. The total is the sum, not the slowest part."
+      },
+      "changes": [
+        "+ Browser and the address"
+      ],
+      "metrics": {
+        "dns": "—",
+        "connect": "—",
+        "request": "—",
+        "download": "—",
+        "total": "—"
+      },
+      "scene": {
+        "entities": {
+          "browser": {
+            "type": "device",
+            "x": -10,
+            "y": -3,
+            "label": "Browser",
+            "glyph": "globe",
+            "color": "sand"
+          },
+          "url": {
+            "type": "term",
+            "x": -16,
+            "y": -8,
+            "label": "teashop.example"
+          }
+        },
+        "links": {},
+        "flows": []
+      }
+    },
+    {
+      "short": "Name lookup",
+      "chapter": "problem",
+      "title": "The name means nothing yet",
+      "body": [
+        "The browser cannot send a request to a name; it needs an address. So it first asks the DNS resolver, a phone book spread across the internet, where the shop lives.",
+        "That lookup is a full round trip before any shop is contacted. Watch the first milliseconds go to finding the building, not opening the door."
+      ],
+      "callout": {
+        "kind": "tip",
+        "text": "A DNS cache keeps the answer for a while, so the second visit skips this trip."
+      },
+      "changes": [
+        "+ DNS resolver",
+        "~ DNS — → 22 ms"
+      ],
+      "metrics": {
+        "dns": 22,
+        "connect": "—",
+        "request": "—",
+        "download": "—",
+        "total": "—"
+      },
+      "scene": {
+        "entities": {
+          "browser": {
+            "type": "device",
+            "x": -10,
+            "y": -3,
+            "label": "Browser",
+            "glyph": "globe",
+            "color": "sand"
+          },
+          "url": {
+            "type": "term",
+            "x": -16,
+            "y": -8,
+            "label": "teashop.example"
+          },
+          "dns": {
+            "type": "block",
+            "x": -5,
+            "y": 0,
+            "label": "DNS",
+            "glyph": "globe",
+            "color": "blue"
+          }
+        },
+        "links": {
+          "bd": {
+            "from": "browser",
+            "to": "dns",
+            "heads": "end",
+            "label": "lookup"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "bd"
+            ],
+            "rate": 0.8,
+            "kind": "req",
+            "bounce": true
+          }
+        ]
+      }
+    },
+    {
+      "short": "The answer",
+      "chapter": "technique",
+      "title": "The answer points to an edge",
+      "body": [
+        "The resolver returns the address of a nearby edge server, a machine close to you. On a repeat visit the answer is cached, so the lookup costs almost nothing.",
+        "Now the browser knows where to go. The edge is not the shop itself; it is a front desk that can answer many requests without calling the back office."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "DNS is fast because it is cacheable, not because the lookup is cheap."
+      },
+      "changes": [
+        "+ Edge server",
+        "~ DNS 22 → 4 ms (cached)"
+      ],
+      "metrics": {
+        "dns": 4,
+        "connect": "—",
+        "request": "—",
+        "download": "—",
+        "total": "—"
+      },
+      "scene": {
+        "entities": {
+          "browser": {
+            "type": "device",
+            "x": -10,
+            "y": -3,
+            "label": "Browser",
+            "glyph": "globe",
+            "color": "sand"
+          },
+          "url": {
+            "type": "term",
+            "x": -16,
+            "y": -8,
+            "label": "teashop.example"
+          },
+          "dns": {
+            "type": "block",
+            "x": -5,
+            "y": 0,
+            "label": "DNS",
+            "glyph": "globe",
+            "color": "blue",
+            "tags": [
+              {
+                "text": "cached",
+                "tone": "green"
+              }
+            ]
+          },
+          "edge": {
+            "type": "block",
+            "x": 2,
+            "y": 1,
+            "label": "Edge",
+            "sub": "nearby",
+            "glyph": "server",
+            "color": "teal"
+          }
+        },
+        "links": {
+          "bd": {
+            "from": "browser",
+            "to": "dns",
+            "heads": "end",
+            "label": "lookup"
+          },
+          "de": {
+            "from": "dns",
+            "to": "edge",
+            "heads": "end",
+            "label": "address",
+            "style": "dashed"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "de"
+            ],
+            "rate": 0.8,
+            "kind": "res",
+            "bounce": true
+          }
+        ]
+      }
+    },
+    {
+      "short": "The handshake",
+      "chapter": "technique",
+      "title": "Browser and edge shake hands",
+      "body": [
+        "Before page bytes can flow, browser and edge agree on a connection. TCP checks that both ends are reachable, then TLS settles the encryption keys.",
+        "That is two round trips of setup, and on a fresh connection it can rival the page itself. The connect metric counts only this phase."
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "Encryption is not free. The first visit pays for the handshake; reuse pays once."
+      },
+      "changes": [
+        "+ TLS setup",
+        "~ Connect — → 38 ms"
+      ],
+      "metrics": {
+        "dns": 4,
+        "connect": 38,
+        "request": "—",
+        "download": "—",
+        "total": "—"
+      },
+      "scene": {
+        "entities": {
+          "browser": {
+            "type": "device",
+            "x": -10,
+            "y": -3,
+            "label": "Browser",
+            "glyph": "globe",
+            "color": "sand"
+          },
+          "url": {
+            "type": "term",
+            "x": -16,
+            "y": -8,
+            "label": "teashop.example"
+          },
+          "dns": {
+            "type": "block",
+            "x": -5,
+            "y": 0,
+            "label": "DNS",
+            "glyph": "globe",
+            "color": "blue",
+            "tags": [
+              {
+                "text": "cached",
+                "tone": "green"
+              }
+            ]
+          },
+          "edge": {
+            "type": "block",
+            "x": 2,
+            "y": 1,
+            "label": "Edge",
+            "sub": "nearby",
+            "glyph": "server",
+            "color": "teal"
+          },
+          "tls": {
+            "type": "term",
+            "x": 0,
+            "y": -7,
+            "label": "TLS keys"
+          }
+        },
+        "links": {
+          "bd": {
+            "from": "browser",
+            "to": "dns",
+            "heads": "end",
+            "label": "lookup"
+          },
+          "de": {
+            "from": "dns",
+            "to": "edge",
+            "heads": "end",
+            "label": "address",
+            "style": "dashed"
+          },
+          "be": {
+            "from": "browser",
+            "to": "edge",
+            "heads": "both",
+            "label": "connect",
+            "style": "dashed"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "be"
+            ],
+            "rate": 0.9,
+            "kind": "ping",
+            "bounce": true
+          }
+        ]
+      }
+    },
+    {
+      "short": "The request",
+      "chapter": "technique",
+      "title": "The request asks for a page",
+      "body": [
+        "With the pipe open, the browser sends a small HTTP request: a method, a path, and headers. It names the page and asks the edge to return it.",
+        "The edge checks its own cache first. This time it has no copy, so it forwards the request inward to the origin server."
+      ],
+      "callout": {
+        "kind": "tip",
+        "text": "Request headers are tiny. Most of the wait is the server deciding what to send."
+      },
+      "changes": [
+        "+ Origin server",
+        "~ Request — → 95 ms"
+      ],
+      "metrics": {
+        "dns": 4,
+        "connect": 38,
+        "request": 95,
+        "download": "—",
+        "total": "—"
+      },
+      "scene": {
+        "entities": {
+          "browser": {
+            "type": "device",
+            "x": -10,
+            "y": -3,
+            "label": "Browser",
+            "glyph": "globe",
+            "color": "sand"
+          },
+          "url": {
+            "type": "term",
+            "x": -16,
+            "y": -8,
+            "label": "teashop.example"
+          },
+          "dns": {
+            "type": "block",
+            "x": -5,
+            "y": 0,
+            "label": "DNS",
+            "glyph": "globe",
+            "color": "blue",
+            "tags": [
+              {
+                "text": "cached",
+                "tone": "green"
+              }
+            ]
+          },
+          "edge": {
+            "type": "block",
+            "x": 2,
+            "y": 1,
+            "label": "Edge",
+            "sub": "nearby",
+            "glyph": "server",
+            "color": "teal"
+          },
+          "tls": {
+            "type": "term",
+            "x": 0,
+            "y": -7,
+            "label": "TLS keys"
+          },
+          "origin": {
+            "type": "block",
+            "x": 9,
+            "y": 2,
+            "label": "Origin",
+            "glyph": "server",
+            "color": "blue"
+          }
+        },
+        "links": {
+          "bd": {
+            "from": "browser",
+            "to": "dns",
+            "heads": "end",
+            "label": "lookup"
+          },
+          "de": {
+            "from": "dns",
+            "to": "edge",
+            "heads": "end",
+            "label": "address",
+            "style": "dashed"
+          },
+          "be": {
+            "from": "browser",
+            "to": "edge",
+            "heads": "both",
+            "label": "connect",
+            "style": "dashed"
+          },
+          "eo": {
+            "from": "edge",
+            "to": "origin",
+            "heads": "end",
+            "label": "miss"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "be",
+              "eo"
+            ],
+            "rate": 1,
+            "kind": "req"
+          }
+        ]
+      }
+    },
+    {
+      "short": "The query",
+      "chapter": "solution",
+      "title": "The origin asks the database",
+      "body": [
+        "The origin cannot answer alone: it needs the product list. It sends a query to the database and waits for rows to come back.",
+        "This is the first phase that is not network overhead. A slow query here can dominate the whole visit, even when every hop is healthy."
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "The database is often the quietest and slowest part of a request."
+      },
+      "changes": [
+        "+ Database",
+        "~ Request 95 → 140 ms"
+      ],
+      "metrics": {
+        "dns": 4,
+        "connect": 38,
+        "request": 140,
+        "download": "—",
+        "total": "—"
+      },
+      "scene": {
+        "entities": {
+          "browser": {
+            "type": "device",
+            "x": -10,
+            "y": -3,
+            "label": "Browser",
+            "glyph": "globe",
+            "color": "sand"
+          },
+          "url": {
+            "type": "term",
+            "x": -16,
+            "y": -8,
+            "label": "teashop.example"
+          },
+          "dns": {
+            "type": "block",
+            "x": -5,
+            "y": 0,
+            "label": "DNS",
+            "glyph": "globe",
+            "color": "blue",
+            "tags": [
+              {
+                "text": "cached",
+                "tone": "green"
+              }
+            ]
+          },
+          "edge": {
+            "type": "block",
+            "x": 2,
+            "y": 1,
+            "label": "Edge",
+            "sub": "nearby",
+            "glyph": "server",
+            "color": "teal"
+          },
+          "tls": {
+            "type": "term",
+            "x": 0,
+            "y": -7,
+            "label": "TLS keys"
+          },
+          "origin": {
+            "type": "block",
+            "x": 9,
+            "y": 2,
+            "label": "Origin",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "db": {
+            "type": "db",
+            "x": 15,
+            "y": 3,
+            "label": "products",
+            "color": "violet"
+          }
+        },
+        "links": {
+          "bd": {
+            "from": "browser",
+            "to": "dns",
+            "heads": "end",
+            "label": "lookup"
+          },
+          "de": {
+            "from": "dns",
+            "to": "edge",
+            "heads": "end",
+            "label": "address",
+            "style": "dashed"
+          },
+          "be": {
+            "from": "browser",
+            "to": "edge",
+            "heads": "both",
+            "label": "connect",
+            "style": "dashed"
+          },
+          "eo": {
+            "from": "edge",
+            "to": "origin",
+            "heads": "end",
+            "label": "miss"
+          },
+          "od": {
+            "from": "origin",
+            "to": "db",
+            "heads": "end",
+            "label": "query"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "od"
+            ],
+            "rate": 0.9,
+            "kind": "heavy",
+            "bounce": true
+          }
+        ]
+      }
+    },
+    {
+      "short": "The response",
+      "chapter": "solution",
+      "title": "The response travels back",
+      "body": [
+        "Rows return to the origin, the origin builds the page, and bytes travel back through the edge to your browser. The page renders when the last chunk arrives.",
+        "Notice that download is not one number: it includes the origin's work and the trip back."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "Time to first byte and time to last byte are different promises."
+      },
+      "changes": [
+        "+ Return path",
+        "~ Download — → 68 ms",
+        "~ Total — → 250 ms"
+      ],
+      "metrics": {
+        "dns": 4,
+        "connect": 38,
+        "request": 140,
+        "download": 68,
+        "total": 250
+      },
+      "scene": {
+        "entities": {
+          "browser": {
+            "type": "device",
+            "x": -10,
+            "y": -3,
+            "label": "Browser",
+            "glyph": "globe",
+            "color": "sand"
+          },
+          "url": {
+            "type": "term",
+            "x": -16,
+            "y": -8,
+            "label": "teashop.example"
+          },
+          "dns": {
+            "type": "block",
+            "x": -5,
+            "y": 0,
+            "label": "DNS",
+            "glyph": "globe",
+            "color": "blue",
+            "tags": [
+              {
+                "text": "cached",
+                "tone": "green"
+              }
+            ]
+          },
+          "edge": {
+            "type": "block",
+            "x": 2,
+            "y": 1,
+            "label": "Edge",
+            "sub": "nearby",
+            "glyph": "server",
+            "color": "teal"
+          },
+          "tls": {
+            "type": "term",
+            "x": 0,
+            "y": -7,
+            "label": "TLS keys"
+          },
+          "origin": {
+            "type": "block",
+            "x": 9,
+            "y": 2,
+            "label": "Origin",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "db": {
+            "type": "db",
+            "x": 15,
+            "y": 3,
+            "label": "products",
+            "color": "violet"
+          }
+        },
+        "links": {
+          "bd": {
+            "from": "browser",
+            "to": "dns",
+            "heads": "end",
+            "label": "lookup"
+          },
+          "de": {
+            "from": "dns",
+            "to": "edge",
+            "heads": "end",
+            "label": "address",
+            "style": "dashed"
+          },
+          "be": {
+            "from": "browser",
+            "to": "edge",
+            "heads": "both",
+            "label": "connect",
+            "style": "dashed"
+          },
+          "eo": {
+            "from": "edge",
+            "to": "origin",
+            "heads": "end",
+            "label": "miss"
+          },
+          "od": {
+            "from": "origin",
+            "to": "db",
+            "heads": "end",
+            "label": "query"
+          },
+          "eb": {
+            "from": "edge",
+            "to": "browser",
+            "heads": "end",
+            "label": "response",
+            "style": "dashed"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "eb"
+            ],
+            "rate": 1.1,
+            "kind": "res"
+          }
+        ]
+      }
+    },
+    {
+      "short": "Keep-alive",
+      "chapter": "solution",
+      "title": "Keep the connection warm",
+      "body": [
+        "On the next product, the browser reuses the open connection and sends its request over it. The connect phase drops to zero; only the request and download remain.",
+        "A connection pool does the same trick at the edge, so the origin does not pay setup for every user."
+      ],
+      "callout": {
+        "kind": "tip",
+        "text": "Keep-alive trades a little memory at both ends for a saved round trip per request."
+      },
+      "changes": [
+        "~ Edge keeps connections alive",
+        "~ Connect 38 → 0 ms",
+        "~ Total 250 → 212 ms"
+      ],
+      "metrics": {
+        "dns": 4,
+        "connect": 0,
+        "request": 140,
+        "download": 68,
+        "total": 212
+      },
+      "scene": {
+        "entities": {
+          "browser": {
+            "type": "device",
+            "x": -10,
+            "y": -3,
+            "label": "Browser",
+            "glyph": "globe",
+            "color": "sand"
+          },
+          "url": {
+            "type": "term",
+            "x": -16,
+            "y": -8,
+            "label": "teashop.example"
+          },
+          "dns": {
+            "type": "block",
+            "x": -5,
+            "y": 0,
+            "label": "DNS",
+            "glyph": "globe",
+            "color": "blue",
+            "tags": [
+              {
+                "text": "cached",
+                "tone": "green"
+              }
+            ]
+          },
+          "edge": {
+            "type": "block",
+            "x": 2,
+            "y": 1,
+            "label": "Edge",
+            "sub": "nearby",
+            "glyph": "server",
+            "color": "teal",
+            "tags": [
+              {
+                "text": "keep-alive",
+                "tone": "blue"
+              }
+            ]
+          },
+          "tls": {
+            "type": "term",
+            "x": 0,
+            "y": -7,
+            "label": "TLS keys"
+          },
+          "origin": {
+            "type": "block",
+            "x": 9,
+            "y": 2,
+            "label": "Origin",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "db": {
+            "type": "db",
+            "x": 15,
+            "y": 3,
+            "label": "products",
+            "color": "violet"
+          }
+        },
+        "links": {
+          "bd": {
+            "from": "browser",
+            "to": "dns",
+            "heads": "end",
+            "label": "lookup"
+          },
+          "de": {
+            "from": "dns",
+            "to": "edge",
+            "heads": "end",
+            "label": "address",
+            "style": "dashed"
+          },
+          "be": {
+            "from": "browser",
+            "to": "edge",
+            "heads": "both",
+            "label": "reused",
+            "style": "solid"
+          },
+          "eo": {
+            "from": "edge",
+            "to": "origin",
+            "heads": "end",
+            "label": "miss"
+          },
+          "od": {
+            "from": "origin",
+            "to": "db",
+            "heads": "end",
+            "label": "query"
+          },
+          "eb": {
+            "from": "edge",
+            "to": "browser",
+            "heads": "end",
+            "label": "response",
+            "style": "dashed"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "be",
+              "eo"
+            ],
+            "rate": 1,
+            "kind": "req"
+          },
+          {
+            "route": [
+              "eb"
+            ],
+            "rate": 1,
+            "kind": "res"
+          }
+        ]
+      }
+    },
+    {
+      "short": "The budget",
+      "chapter": "insight",
+      "title": "Read the bill line by line",
+      "body": [
+        "The visit is now 212 ms, and the bill is easy to read: DNS 4, connect 0, request 140, download 68.",
+        "Every optimization moves one line of that bill. When someone says the site is slow, ask which line they measured."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "Break a latency number into phases before you optimize it."
+      },
+      "changes": [
+        "+ A 212 ms budget"
+      ],
+      "metrics": {
+        "dns": 4,
+        "connect": 0,
+        "request": 140,
+        "download": 68,
+        "total": 212
+      },
+      "scene": {
+        "entities": {
+          "browser": {
+            "type": "device",
+            "x": -10,
+            "y": -3,
+            "label": "Browser",
+            "glyph": "globe",
+            "color": "sand"
+          },
+          "url": {
+            "type": "term",
+            "x": -16,
+            "y": -8,
+            "label": "teashop.example"
+          },
+          "dns": {
+            "type": "block",
+            "x": -5,
+            "y": 0,
+            "label": "DNS",
+            "glyph": "globe",
+            "color": "blue",
+            "tags": [
+              {
+                "text": "cached",
+                "tone": "green"
+              }
+            ]
+          },
+          "edge": {
+            "type": "block",
+            "x": 2,
+            "y": 1,
+            "label": "Edge",
+            "sub": "nearby",
+            "glyph": "server",
+            "color": "teal",
+            "tags": [
+              {
+                "text": "keep-alive",
+                "tone": "blue"
+              }
+            ]
+          },
+          "tls": {
+            "type": "term",
+            "x": 0,
+            "y": -7,
+            "label": "TLS keys"
+          },
+          "origin": {
+            "type": "block",
+            "x": 9,
+            "y": 2,
+            "label": "Origin",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "db": {
+            "type": "db",
+            "x": 15,
+            "y": 3,
+            "label": "products",
+            "color": "violet"
+          },
+          "budget": {
+            "type": "term",
+            "x": -14,
+            "y": 4,
+            "label": "212 ms budget"
+          }
+        },
+        "links": {
+          "bd": {
+            "from": "browser",
+            "to": "dns",
+            "heads": "end",
+            "label": "lookup"
+          },
+          "de": {
+            "from": "dns",
+            "to": "edge",
+            "heads": "end",
+            "label": "address",
+            "style": "dashed"
+          },
+          "be": {
+            "from": "browser",
+            "to": "edge",
+            "heads": "both",
+            "label": "reused",
+            "style": "solid"
+          },
+          "eo": {
+            "from": "edge",
+            "to": "origin",
+            "heads": "end",
+            "label": "miss"
+          },
+          "od": {
+            "from": "origin",
+            "to": "db",
+            "heads": "end",
+            "label": "query"
+          },
+          "eb": {
+            "from": "edge",
+            "to": "browser",
+            "heads": "end",
+            "label": "response",
+            "style": "dashed"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "be",
+              "eo"
+            ],
+            "rate": 1,
+            "kind": "req"
+          },
+          {
+            "route": [
+              "eb"
+            ],
+            "rate": 1,
+            "kind": "res"
+          }
+        ]
+      }
+    },
+    {
+      "short": "Recap",
+      "chapter": "recap",
+      "title": "Recap",
+      "body": [
+        "A request is a chain: DNS, connection, request, response. Each phase has a price, and caching, keep-alive, and query speed move different prices.",
+        "Carry the habit forward: name the phase before you name the fix. Most slow pages are a sum of small waits, not one broken machine."
+      ],
+      "callout": {
+        "kind": "next",
+        "text": "Coming up: latency and throughput — why a fast median can still hide a slow site."
+      },
+      "metrics": {
+        "dns": 4,
+        "connect": 0,
+        "request": 140,
+        "download": 68,
+        "total": 212
+      },
+      "scene": {
+        "entities": {
+          "browser": {
+            "type": "device",
+            "x": -10,
+            "y": -3,
+            "label": "Browser",
+            "glyph": "globe",
+            "color": "sand"
+          },
+          "url": {
+            "type": "term",
+            "x": -16,
+            "y": -8,
+            "label": "teashop.example"
+          },
+          "dns": {
+            "type": "block",
+            "x": -5,
+            "y": 0,
+            "label": "DNS",
+            "glyph": "globe",
+            "color": "blue",
+            "tags": [
+              {
+                "text": "cached",
+                "tone": "green"
+              }
+            ]
+          },
+          "edge": {
+            "type": "block",
+            "x": 2,
+            "y": 1,
+            "label": "Edge",
+            "sub": "nearby",
+            "glyph": "server",
+            "color": "teal",
+            "tags": [
+              {
+                "text": "keep-alive",
+                "tone": "blue"
+              }
+            ]
+          },
+          "tls": {
+            "type": "term",
+            "x": 0,
+            "y": -7,
+            "label": "TLS keys"
+          },
+          "origin": {
+            "type": "block",
+            "x": 9,
+            "y": 2,
+            "label": "Origin",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "db": {
+            "type": "db",
+            "x": 15,
+            "y": 3,
+            "label": "products",
+            "color": "violet"
+          },
+          "budget": {
+            "type": "term",
+            "x": -14,
+            "y": 4,
+            "label": "212 ms budget"
+          }
+        },
+        "links": {
+          "bd": {
+            "from": "browser",
+            "to": "dns",
+            "heads": "end",
+            "label": "lookup"
+          },
+          "de": {
+            "from": "dns",
+            "to": "edge",
+            "heads": "end",
+            "label": "address",
+            "style": "dashed"
+          },
+          "be": {
+            "from": "browser",
+            "to": "edge",
+            "heads": "both",
+            "label": "reused",
+            "style": "solid"
+          },
+          "eo": {
+            "from": "edge",
+            "to": "origin",
+            "heads": "end",
+            "label": "miss"
+          },
+          "od": {
+            "from": "origin",
+            "to": "db",
+            "heads": "end",
+            "label": "query"
+          },
+          "eb": {
+            "from": "edge",
+            "to": "browser",
+            "heads": "end",
+            "label": "response",
+            "style": "dashed"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "be",
+              "eo"
+            ],
+            "rate": 1,
+            "kind": "req"
+          },
+          {
+            "route": [
+              "eb"
+            ],
+            "rate": 1,
+            "kind": "res"
+          }
+        ]
+      }
+    }
+  ]
+}

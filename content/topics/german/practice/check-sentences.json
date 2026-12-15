@@ -1,0 +1,45 @@
+{
+  "id": "check-sentences",
+  "kind": "quiz",
+  "title": "Quick check: sentences",
+  "blurb": "Five questions on verb position and question order.",
+  "module": "sentences",
+  "minutes": 3,
+  "questions": [
+    {
+      "q": "Which sentence puts the verb in the right place?",
+      "options": ["Heute ich kaufe Brot.", "Heute kaufe Brot ich.", "Heute kaufe ich Brot."],
+      "answer": 2,
+      "why": "The verb kaufe stays in slot two; the subject follows it.",
+      "see": "verb-second/4"
+    },
+    {
+      "q": "Where does the conjugated verb sit in a German main clause?",
+      "options": ["Second", "First", "Last"],
+      "answer": 0,
+      "why": "The verb-second rule puts the verb in slot two, whatever fills slot one.",
+      "see": "verb-second/1"
+    },
+    {
+      "q": "How do you turn Du sprichst Deutsch into a yes/no question?",
+      "options": ["Do du sprichst Deutsch?", "Du sprichst Deutsch?", "Sprichst du Deutsch?"],
+      "answer": 2,
+      "why": "Move the verb to slot one; German has no do-support.",
+      "see": "questions/3"
+    },
+    {
+      "q": "Which is a correct W-question?",
+      "options": ["Wo wohnst du?", "Wo du wohnst?", "Wohnst wo du?"],
+      "answer": 0,
+      "why": "The question word takes slot one and the verb takes slot two.",
+      "see": "questions/4"
+    },
+    {
+      "q": "Which question word means when?",
+      "options": ["wer", "warum", "wann"],
+      "answer": 2,
+      "why": "wann means when; wer is who and warum is why.",
+      "see": "questions/5"
+    }
+  ]
+}

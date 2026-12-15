@@ -1,0 +1,1090 @@
+{
+  "id": "queues-retries",
+  "title": "Queues & Retries",
+  "summary": "Move slow work off the request path, then survive its failures.",
+  "minutes": 9,
+  "level": "intermediate",
+  "metrics": [
+    {
+      "key": "backlog",
+      "label": "Backlog",
+      "fmt": "count"
+    },
+    {
+      "key": "workers",
+      "label": "Workers",
+      "fmt": "count"
+    },
+    {
+      "key": "lost",
+      "label": "Lost",
+      "fmt": "pct"
+    },
+    {
+      "key": "latency",
+      "label": "Checkout p95",
+      "fmt": "ms"
+    }
+  ],
+  "goals": [
+    {
+      "text": "See why a slow receipt blocks checkout",
+      "step": 1
+    },
+    {
+      "text": "Move work behind a queue",
+      "step": 2
+    },
+    {
+      "text": "Set retries with backoff",
+      "step": 5
+    },
+    {
+      "text": "Make duplicate deliveries harmless",
+      "step": 6
+    },
+    {
+      "text": "Use a dead-letter queue for poison jobs",
+      "step": 7
+    }
+  ],
+  "steps": [
+    {
+      "short": "Sync send",
+      "chapter": "setup",
+      "title": "Checkout sends the receipt",
+      "body": [
+        "A shop sends an email receipt after each order. The checkout code calls the email provider before it answers the buyer.",
+        "The provider is usually quick, so the page waits 900 ms and the buyer sees a spinner. One dependency is now inside the critical path."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "Anything on the request path owns your response time."
+      },
+      "changes": [
+        "+ Buyers",
+        "+ Checkout and email provider"
+      ],
+      "metrics": {
+        "backlog": 0,
+        "workers": 0,
+        "lost": "—",
+        "latency": 900
+      },
+      "scene": {
+        "entities": {
+          "users": {
+            "type": "people",
+            "x": -15.71,
+            "y": -10,
+            "count": 15000,
+            "label": "buyers",
+            "color": "green"
+          },
+          "app": {
+            "type": "block",
+            "x": -10,
+            "y": -7.14,
+            "label": "Checkout",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "email": {
+            "type": "block",
+            "x": 5,
+            "y": 7.86,
+            "label": "Email provider",
+            "glyph": "globe",
+            "color": "violet"
+          }
+        },
+        "links": {
+          "ua": {
+            "from": "users",
+            "to": "app",
+            "heads": "end",
+            "label": "orders"
+          },
+          "ae": {
+            "from": "app",
+            "to": "email",
+            "heads": "end",
+            "label": "send"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "ua",
+              "ae"
+            ],
+            "rate": 1,
+            "kind": "req"
+          }
+        ]
+      }
+    },
+    {
+      "short": "Slow provider",
+      "chapter": "problem",
+      "title": "The provider slows down",
+      "body": [
+        "At the evening rush the email provider takes eight seconds per call. Every checkout holds a request thread while it waits, and the queue of waiting buyers grows.",
+        "The shop is healthy; the receipt service is not. But the buyer cannot tell the difference."
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "A slow dependency becomes your outage."
+      },
+      "changes": [
+        "~ Email provider overloaded",
+        "~ Checkout p95 900 → 8,000 ms",
+        "~ 0 → 320 buyers waiting"
+      ],
+      "metrics": {
+        "backlog": 320,
+        "workers": 0,
+        "lost": "—",
+        "latency": 8000
+      },
+      "scene": {
+        "entities": {
+          "users": {
+            "type": "people",
+            "x": -15.71,
+            "y": -10,
+            "count": 15000,
+            "label": "buyers",
+            "color": "green"
+          },
+          "app": {
+            "type": "block",
+            "x": -10,
+            "y": -7.14,
+            "label": "Checkout",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "email": {
+            "type": "block",
+            "x": 5,
+            "y": 7.86,
+            "label": "Email provider",
+            "glyph": "globe",
+            "color": "red",
+            "tags": [
+              {
+                "text": "8 s per call",
+                "tone": "red"
+              }
+            ]
+          }
+        },
+        "links": {
+          "ua": {
+            "from": "users",
+            "to": "app",
+            "heads": "end",
+            "label": "orders"
+          },
+          "ae": {
+            "from": "app",
+            "to": "email",
+            "heads": "end",
+            "label": "blocks"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "ua",
+              "ae"
+            ],
+            "rate": 1.4,
+            "kind": "slow",
+            "bounce": true
+          }
+        ]
+      }
+    },
+    {
+      "short": "The queue",
+      "chapter": "solution",
+      "title": "Put a queue in the middle",
+      "body": [
+        "Move the receipt behind a queue. Checkout writes a small job and returns immediately; a worker picks jobs up later.",
+        "Her checkout returns in 120 ms instead of eight seconds, and 320 jobs wait in line. The queue absorbs the difference between arrival speed and send speed."
+      ],
+      "callout": {
+        "kind": "tip",
+        "text": "A queue is a buffer for time, not for correctness."
+      },
+      "changes": [
+        "+ Job queue",
+        "~ Checkout 8,000 → 120 ms",
+        "~ Checkout returns before sending"
+      ],
+      "metrics": {
+        "backlog": 320,
+        "workers": 0,
+        "lost": "—",
+        "latency": 120
+      },
+      "scene": {
+        "entities": {
+          "users": {
+            "type": "people",
+            "x": -15.71,
+            "y": -10,
+            "count": 15000,
+            "label": "buyers",
+            "color": "green"
+          },
+          "app": {
+            "type": "block",
+            "x": -10,
+            "y": -7.14,
+            "label": "Checkout",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "queue": {
+            "type": "queue",
+            "x": -5,
+            "y": -2.14,
+            "label": "receipts",
+            "items": [
+              "job",
+              "job",
+              "job"
+            ],
+            "color": "orange"
+          },
+          "email": {
+            "type": "block",
+            "x": 5,
+            "y": 7.86,
+            "label": "Email provider",
+            "glyph": "globe",
+            "color": "violet"
+          }
+        },
+        "links": {
+          "ua": {
+            "from": "users",
+            "to": "app",
+            "heads": "end",
+            "label": "orders"
+          },
+          "aq": {
+            "from": "app",
+            "to": "queue",
+            "heads": "end",
+            "label": "enqueue"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "aq"
+            ],
+            "rate": 1.1,
+            "kind": "write"
+          }
+        ]
+      }
+    },
+    {
+      "short": "Workers",
+      "chapter": "technique",
+      "title": "Workers drain the line",
+      "body": [
+        "Start two workers. Each takes a job from the head of the queue, calls the provider, and acknowledges the job when it succeeds.",
+        "The backlog falls from 320 to 40, and the checkout p95 settles at 140 ms. Worker count sets how fast the line moves."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "Throughput is workers divided by time per job."
+      },
+      "changes": [
+        "+ Worker",
+        "~ Workers 0 → 2",
+        "~ Backlog 320 → 40"
+      ],
+      "metrics": {
+        "backlog": 40,
+        "workers": 2,
+        "lost": 0,
+        "latency": 140
+      },
+      "scene": {
+        "entities": {
+          "users": {
+            "type": "people",
+            "x": -15.71,
+            "y": -10,
+            "count": 15000,
+            "label": "buyers",
+            "color": "green"
+          },
+          "app": {
+            "type": "block",
+            "x": -10,
+            "y": -7.14,
+            "label": "Checkout",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "queue": {
+            "type": "queue",
+            "x": -5,
+            "y": -2.14,
+            "label": "receipts",
+            "items": [
+              "job",
+              "job"
+            ],
+            "color": "orange"
+          },
+          "worker": {
+            "type": "block",
+            "x": 0,
+            "y": 2.86,
+            "label": "Worker",
+            "glyph": "gear",
+            "color": "amber"
+          },
+          "email": {
+            "type": "block",
+            "x": 5,
+            "y": 7.86,
+            "label": "Email provider",
+            "glyph": "globe",
+            "color": "violet"
+          }
+        },
+        "links": {
+          "ua": {
+            "from": "users",
+            "to": "app",
+            "heads": "end",
+            "label": "orders"
+          },
+          "aq": {
+            "from": "app",
+            "to": "queue",
+            "heads": "end",
+            "label": "enqueue"
+          },
+          "qw": {
+            "from": "queue",
+            "to": "worker",
+            "heads": "end",
+            "label": "take"
+          },
+          "we": {
+            "from": "worker",
+            "to": "email",
+            "heads": "end",
+            "label": "send"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "aq",
+              "qw",
+              "we"
+            ],
+            "rate": 1.2,
+            "kind": "write"
+          }
+        ]
+      }
+    },
+    {
+      "short": "Errors",
+      "chapter": "problem",
+      "title": "The provider starts failing",
+      "body": [
+        "The provider starts failing one call in five. Workers retry immediately, which triples the load on an already sick service.",
+        "The backlog climbs to 900, retries pile on retries, and 4% of receipts are lost when the worker gives up. Checkout p95 climbs to 400 ms as the queue backs up."
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "Immediate retries turn an error into a storm."
+      },
+      "changes": [
+        "~ Provider errors 20%",
+        "~ Backlog 40 → 900",
+        "~ Lost 0% → 4%",
+        "~ Checkout p95 140 → 400 ms"
+      ],
+      "metrics": {
+        "backlog": 900,
+        "workers": 2,
+        "lost": 4,
+        "latency": 400
+      },
+      "scene": {
+        "entities": {
+          "users": {
+            "type": "people",
+            "x": -15.71,
+            "y": -10,
+            "count": 15000,
+            "label": "buyers",
+            "color": "green"
+          },
+          "app": {
+            "type": "block",
+            "x": -10,
+            "y": -7.14,
+            "label": "Checkout",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "queue": {
+            "type": "queue",
+            "x": -5,
+            "y": -2.14,
+            "label": "receipts",
+            "items": [
+              "job",
+              "job"
+            ],
+            "color": "orange"
+          },
+          "worker": {
+            "type": "block",
+            "x": 0,
+            "y": 2.86,
+            "label": "Worker",
+            "glyph": "gear",
+            "color": "amber"
+          },
+          "email": {
+            "type": "block",
+            "x": 5,
+            "y": 7.86,
+            "label": "Email provider",
+            "glyph": "globe",
+            "color": "red",
+            "tags": [
+              {
+                "text": "20% errors",
+                "tone": "red"
+              }
+            ]
+          }
+        },
+        "links": {
+          "ua": {
+            "from": "users",
+            "to": "app",
+            "heads": "end",
+            "label": "orders"
+          },
+          "aq": {
+            "from": "app",
+            "to": "queue",
+            "heads": "end",
+            "label": "enqueue"
+          },
+          "qw": {
+            "from": "queue",
+            "to": "worker",
+            "heads": "end",
+            "label": "take"
+          },
+          "we": {
+            "from": "worker",
+            "to": "email",
+            "heads": "end",
+            "label": "retry"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "aq",
+              "qw"
+            ],
+            "rate": 1.4,
+            "kind": "write"
+          },
+          {
+            "route": [
+              "we"
+            ],
+            "rate": 1.6,
+            "kind": "heavy",
+            "bounce": true,
+            "pattern": [
+              "heavy",
+              "heavy",
+              "ping"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "short": "Backoff",
+      "chapter": "solution",
+      "title": "Wait longer each time",
+      "body": [
+        "Retry with exponential backoff and a cap: wait 1 second, then 2, then 4, and give up after three tries.",
+        "Retries spread out, the provider recovers, and the backlog drains to 300. About 1% of jobs still fail all three attempts."
+      ],
+      "callout": {
+        "kind": "tip",
+        "text": "Backoff is politeness with a deadline."
+      },
+      "changes": [
+        "+ At-least-once card"
+      ],
+      "metrics": {
+        "backlog": 300,
+        "workers": 2,
+        "lost": 1,
+        "latency": 450
+      },
+      "scene": {
+        "entities": {
+          "users": {
+            "type": "people",
+            "x": -15.71,
+            "y": -10,
+            "count": 15000,
+            "label": "buyers",
+            "color": "green"
+          },
+          "app": {
+            "type": "block",
+            "x": -10,
+            "y": -7.14,
+            "label": "Checkout",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "queue": {
+            "type": "queue",
+            "x": -5,
+            "y": -2.14,
+            "label": "receipts",
+            "items": [
+              "job",
+              "job"
+            ],
+            "color": "orange"
+          },
+          "worker": {
+            "type": "block",
+            "x": 0,
+            "y": 2.86,
+            "label": "Worker",
+            "glyph": "gear",
+            "color": "amber"
+          },
+          "email": {
+            "type": "block",
+            "x": 5,
+            "y": 7.86,
+            "label": "Email provider",
+            "glyph": "globe",
+            "color": "violet"
+          },
+          "backoff": {
+            "type": "term",
+            "x": -18.57,
+            "y": 1.43,
+            "label": "exponential backoff"
+          }
+        },
+        "links": {
+          "ua": {
+            "from": "users",
+            "to": "app",
+            "heads": "end",
+            "label": "orders"
+          },
+          "aq": {
+            "from": "app",
+            "to": "queue",
+            "heads": "end",
+            "label": "enqueue"
+          },
+          "qw": {
+            "from": "queue",
+            "to": "worker",
+            "heads": "end",
+            "label": "take"
+          },
+          "we": {
+            "from": "worker",
+            "to": "email",
+            "heads": "end",
+            "label": "send"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "aq",
+              "qw",
+              "we"
+            ],
+            "rate": 1,
+            "kind": "write",
+            "pattern": [
+              "write",
+              "write",
+              "ping"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "short": "Duplicates",
+      "chapter": "problem",
+      "title": "The same receipt twice",
+      "body": [
+        "A worker sends a receipt, the provider accepts it, then the acknowledgement is lost. The worker retries, and the buyer gets the same receipt twice.",
+        "At-least-once delivery is the normal promise: every job is handled, and some are handled more than once."
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "If a retry is possible, a duplicate is possible."
+      },
+      "changes": [
+        "+ Dead-letter queue",
+        "~ Worker becomes idempotent",
+        "~ Backlog 300 → 0",
+        "~ Lost 1% → 0%"
+      ],
+      "metrics": {
+        "backlog": 300,
+        "workers": 2,
+        "lost": 0,
+        "latency": 450
+      },
+      "scene": {
+        "entities": {
+          "users": {
+            "type": "people",
+            "x": -15.71,
+            "y": -10,
+            "count": 15000,
+            "label": "buyers",
+            "color": "green"
+          },
+          "app": {
+            "type": "block",
+            "x": -10,
+            "y": -7.14,
+            "label": "Checkout",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "queue": {
+            "type": "queue",
+            "x": -5,
+            "y": -2.14,
+            "label": "receipts",
+            "items": [
+              "job",
+              "job"
+            ],
+            "color": "orange"
+          },
+          "worker": {
+            "type": "block",
+            "x": 0,
+            "y": 2.86,
+            "label": "Worker",
+            "glyph": "gear",
+            "color": "amber",
+            "tags": [
+              {
+                "text": "retry 1s · 2s · 4s",
+                "tone": "blue"
+              }
+            ]
+          },
+          "email": {
+            "type": "block",
+            "x": 5,
+            "y": 7.86,
+            "label": "Email provider",
+            "glyph": "globe",
+            "color": "violet"
+          },
+          "backoff": {
+            "type": "term",
+            "x": -18.57,
+            "y": 1.43,
+            "label": "exponential backoff"
+          },
+          "once": {
+            "type": "card",
+            "x": -15.71,
+            "y": 15.71,
+            "title": "At-least-once",
+            "lines": [
+              "a send may repeat",
+              "the receiver must dedupe",
+              "a key makes that possible"
+            ],
+            "glyph": "book",
+            "color": "paper",
+            "dock": "br"
+          }
+        },
+        "links": {
+          "ua": {
+            "from": "users",
+            "to": "app",
+            "heads": "end",
+            "label": "orders"
+          },
+          "aq": {
+            "from": "app",
+            "to": "queue",
+            "heads": "end",
+            "label": "enqueue"
+          },
+          "qw": {
+            "from": "queue",
+            "to": "worker",
+            "heads": "end",
+            "label": "take"
+          },
+          "we": {
+            "from": "worker",
+            "to": "email",
+            "heads": "end",
+            "label": "send"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "aq",
+              "qw",
+              "we"
+            ],
+            "rate": 1,
+            "kind": "write",
+            "pattern": [
+              "write",
+              "write",
+              "ping"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "short": "Idempotency",
+      "chapter": "solution",
+      "title": "Dedupe and park",
+      "body": [
+        "Give each job an idempotency key, and make the provider ignore a second send with the same key. Failures that exhaust their retries go to a dead-letter queue.",
+        "Workers now send each receipt once, the backlog reaches zero, and three workers keep the checkout p95 at 300 ms."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "Retries plus idempotency equals safe delivery."
+      },
+      "changes": [
+        "+ Dead-letter queue",
+        "~ Worker becomes idempotent",
+        "~ Backlog 300 → 0",
+        "~ Workers 2 → 3"
+      ],
+      "metrics": {
+        "backlog": 0,
+        "workers": 3,
+        "lost": 0,
+        "latency": 300
+      },
+      "scene": {
+        "entities": {
+          "users": {
+            "type": "people",
+            "x": -15.71,
+            "y": -10,
+            "count": 15000,
+            "label": "buyers",
+            "color": "green"
+          },
+          "app": {
+            "type": "block",
+            "x": -10,
+            "y": -7.14,
+            "label": "Checkout",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "queue": {
+            "type": "queue",
+            "x": -5,
+            "y": -2.14,
+            "label": "receipts",
+            "items": [
+              "job",
+              "job"
+            ],
+            "color": "orange"
+          },
+          "worker": {
+            "type": "block",
+            "x": 0,
+            "y": 2.86,
+            "label": "Worker",
+            "glyph": "gear",
+            "color": "amber",
+            "tags": [
+              {
+                "text": "idempotent",
+                "tone": "green"
+              }
+            ]
+          },
+          "email": {
+            "type": "block",
+            "x": 5,
+            "y": 7.86,
+            "label": "Email provider",
+            "glyph": "globe",
+            "color": "violet"
+          },
+          "backoff": {
+            "type": "term",
+            "x": -18.57,
+            "y": 1.43,
+            "label": "exponential backoff"
+          },
+          "once": {
+            "type": "card",
+            "x": -15.71,
+            "y": 15.71,
+            "title": "At-least-once",
+            "lines": [
+              "a send may repeat",
+              "the receiver must dedupe",
+              "a key makes that possible"
+            ],
+            "glyph": "book",
+            "color": "paper",
+            "dock": "br"
+          },
+          "dlq": {
+            "type": "queue",
+            "x": 13.57,
+            "y": -0.71,
+            "label": "dead letters",
+            "items": [
+              "job",
+              "job"
+            ],
+            "color": "gray"
+          }
+        },
+        "links": {
+          "ua": {
+            "from": "users",
+            "to": "app",
+            "heads": "end",
+            "label": "orders"
+          },
+          "aq": {
+            "from": "app",
+            "to": "queue",
+            "heads": "end",
+            "label": "enqueue"
+          },
+          "qw": {
+            "from": "queue",
+            "to": "worker",
+            "heads": "end",
+            "label": "take"
+          },
+          "we": {
+            "from": "worker",
+            "to": "email",
+            "heads": "end",
+            "label": "send"
+          },
+          "wd": {
+            "from": "worker",
+            "to": "dlq",
+            "heads": "end",
+            "label": "exhausted",
+            "style": "dashed"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "aq",
+              "qw",
+              "we"
+            ],
+            "rate": 1.1,
+            "kind": "write"
+          }
+        ]
+      }
+    },
+    {
+      "short": "Recap",
+      "chapter": "recap",
+      "title": "Recap",
+      "body": [
+        "Do slow, unreliable work outside the request: put it on a queue and let workers own it.",
+        "Then design for failure: retry with backoff, deduplicate with a key, and park exhausted jobs in a dead-letter queue so nothing disappears silently."
+      ],
+      "callout": {
+        "kind": "next",
+        "text": "Next: the practice sets put these lessons into incidents and quick checks."
+      },
+      "metrics": {
+        "backlog": 0,
+        "workers": 3,
+        "lost": 0,
+        "latency": 300
+      },
+      "scene": {
+        "entities": {
+          "users": {
+            "type": "people",
+            "x": -15.71,
+            "y": -10,
+            "count": 15000,
+            "label": "buyers",
+            "color": "green"
+          },
+          "app": {
+            "type": "block",
+            "x": -10,
+            "y": -7.14,
+            "label": "Checkout",
+            "glyph": "server",
+            "color": "blue"
+          },
+          "queue": {
+            "type": "queue",
+            "x": -5,
+            "y": -2.14,
+            "label": "receipts",
+            "items": [
+              "job",
+              "job"
+            ],
+            "color": "orange"
+          },
+          "worker": {
+            "type": "block",
+            "x": 0,
+            "y": 2.86,
+            "label": "Worker",
+            "glyph": "gear",
+            "color": "amber",
+            "tags": [
+              {
+                "text": "idempotent",
+                "tone": "green"
+              }
+            ]
+          },
+          "email": {
+            "type": "block",
+            "x": 5,
+            "y": 7.86,
+            "label": "Email provider",
+            "glyph": "globe",
+            "color": "violet"
+          },
+          "backoff": {
+            "type": "term",
+            "x": -18.57,
+            "y": 1.43,
+            "label": "exponential backoff"
+          },
+          "once": {
+            "type": "card",
+            "x": -15.71,
+            "y": 15.71,
+            "title": "At-least-once",
+            "lines": [
+              "a send may repeat",
+              "the receiver must dedupe",
+              "a key makes that possible"
+            ],
+            "glyph": "book",
+            "color": "paper",
+            "dock": "br"
+          },
+          "dlq": {
+            "type": "queue",
+            "x": 13.57,
+            "y": -0.71,
+            "label": "dead letters",
+            "items": [
+              "job",
+              "job"
+            ],
+            "color": "gray"
+          }
+        },
+        "links": {
+          "ua": {
+            "from": "users",
+            "to": "app",
+            "heads": "end",
+            "label": "orders"
+          },
+          "aq": {
+            "from": "app",
+            "to": "queue",
+            "heads": "end",
+            "label": "enqueue"
+          },
+          "qw": {
+            "from": "queue",
+            "to": "worker",
+            "heads": "end",
+            "label": "take"
+          },
+          "we": {
+            "from": "worker",
+            "to": "email",
+            "heads": "end",
+            "label": "send"
+          },
+          "wd": {
+            "from": "worker",
+            "to": "dlq",
+            "heads": "end",
+            "label": "exhausted",
+            "style": "dashed"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "aq",
+              "qw",
+              "we"
+            ],
+            "rate": 1.1,
+            "kind": "write"
+          }
+        ]
+      }
+    }
+  ]
+}

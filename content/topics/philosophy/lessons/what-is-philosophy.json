@@ -1,0 +1,975 @@
+{
+  "id": "what-is-philosophy",
+  "title": "What Is Philosophy?",
+  "summary": "Philosophy starts where quick answers run out: with a question, a hidden premise, and the work of making both clear.",
+  "minutes": 9,
+  "level": "beginner",
+  "metrics": [
+    {
+      "key": "questions",
+      "label": "Questions",
+      "fmt": "count"
+    },
+    {
+      "key": "clarity",
+      "label": "Clarity",
+      "fmt": "pct"
+    },
+    {
+      "key": "tools",
+      "label": "Tools",
+      "fmt": "count"
+    }
+  ],
+  "goals": [
+    {
+      "text": "Name what makes a question philosophical",
+      "step": 0
+    },
+    {
+      "text": "Spot the hidden premise in a quick answer",
+      "step": 2
+    },
+    {
+      "text": "Turn a disagreement into an argument",
+      "step": 4
+    },
+    {
+      "text": "Explain why philosophy has no final measurement",
+      "step": 5
+    },
+    {
+      "text": "State the takeaway in one sentence",
+      "step": 7
+    }
+  ],
+  "steps": [
+    {
+      "short": "A question that will not settle",
+      "chapter": "setup",
+      "title": "A question that will not settle",
+      "body": [
+        "Some questions can be settled by looking: is the kettle hot, how far is the door? Others cannot. <em>What is fairness?</em> is not answered by a thermometer or a vote.",
+        "Philosophy begins when we stop assuming we know what the words in a question mean, and start asking for reasons instead."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "A philosophical question is one where the answer must be argued, not looked up."
+      },
+      "metrics": {
+        "questions": 1,
+        "clarity": 20,
+        "tools": 0
+      },
+      "scene": {
+        "entities": {
+          "asker": {
+            "type": "people",
+            "x": -10.71,
+            "y": -10.71,
+            "label": "the asker",
+            "count": 1
+          },
+          "question": {
+            "type": "card",
+            "x": 0,
+            "y": 0,
+            "title": "What is fairness?",
+            "lines": [
+              "Two people, one word.",
+              "What does it mean here?"
+            ],
+            "glyph": "idea",
+            "color": "violet"
+          }
+        },
+        "links": {
+          "ask": {
+            "from": "asker",
+            "to": "question",
+            "heads": "end",
+            "label": "asks"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "The quick answers",
+      "chapter": "problem",
+      "title": "The quick answers",
+      "body": [
+        "Ask what fairness is and answers arrive fast: it is equality; it is giving people what they deserve; it is the law of the land.",
+        "Each answer sounds final. Each also hides a choice about what counts as fair in the first place."
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "An answer repeated often is still an answer that needs a reason."
+      },
+      "changes": [
+        "+ Two ready-made answers",
+        "~ Questions 1 → 3"
+      ],
+      "metrics": {
+        "questions": 3,
+        "clarity": 25,
+        "tools": 0
+      },
+      "scene": {
+        "entities": {
+          "asker": {
+            "type": "people",
+            "x": -10.71,
+            "y": -10.71,
+            "label": "the asker",
+            "count": 1
+          },
+          "question": {
+            "type": "card",
+            "x": 0,
+            "y": 0,
+            "title": "What is fairness?",
+            "lines": [
+              "Two people, one word.",
+              "What does it mean here?"
+            ],
+            "glyph": "idea",
+            "color": "violet"
+          },
+          "answers": {
+            "type": "card",
+            "x": 10.71,
+            "y": 10.71,
+            "title": "Quick answers",
+            "lines": [
+              "It is equality.",
+              "It is what people deserve.",
+              "It is the law."
+            ],
+            "glyph": "chat",
+            "color": "sand"
+          }
+        },
+        "links": {
+          "ask": {
+            "from": "asker",
+            "to": "question",
+            "heads": "end",
+            "label": "asks"
+          },
+          "quick": {
+            "from": "question",
+            "to": "answers",
+            "heads": "end",
+            "label": "first replies"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "The hidden assumption",
+      "chapter": "problem",
+      "title": "The hidden assumption",
+      "body": [
+        "Press on the answers and each one leans on something unstated. <span class=\"term\">Equality</span> assumes people should be treated alike; <span class=\"term\">desert</span> assumes we can agree on who deserves what.",
+        "The unstated part is where the real argument lives. Philosophy slows down exactly there."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "Every quick answer carries a premise it would rather you did not notice."
+      },
+      "changes": [
+        "+ The unstated premise",
+        "~ Clarity 25% → 35%"
+      ],
+      "metrics": {
+        "questions": 4,
+        "clarity": 35,
+        "tools": 0
+      },
+      "scene": {
+        "entities": {
+          "asker": {
+            "type": "people",
+            "x": -10.71,
+            "y": -10.71,
+            "label": "the asker",
+            "count": 1
+          },
+          "question": {
+            "type": "card",
+            "x": 0,
+            "y": 0,
+            "title": "What is fairness?",
+            "lines": [
+              "Two people, one word.",
+              "What does it mean here?"
+            ],
+            "glyph": "idea",
+            "color": "violet"
+          },
+          "answers": {
+            "type": "card",
+            "x": 10.71,
+            "y": 10.71,
+            "title": "Quick answers",
+            "lines": [
+              "It is equality.",
+              "It is what people deserve.",
+              "It is the law."
+            ],
+            "glyph": "chat",
+            "color": "sand"
+          },
+          "assume": {
+            "type": "term",
+            "x": 21.43,
+            "y": 4.29,
+            "label": "unstated premise"
+          }
+        },
+        "links": {
+          "ask": {
+            "from": "asker",
+            "to": "question",
+            "heads": "end",
+            "label": "asks"
+          },
+          "quick": {
+            "from": "question",
+            "to": "answers",
+            "heads": "end",
+            "label": "first replies"
+          },
+          "hidden": {
+            "from": "answers",
+            "to": "assume",
+            "heads": "end",
+            "label": "leans on",
+            "labelAt": 0.8,
+            "style": "dashed"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Examine the words",
+      "chapter": "technique",
+      "title": "Examine the words",
+      "body": [
+        "The first move is boring and powerful: ask what the key word means. Not the dictionary entry, but the work the word is doing in this argument.",
+        "When two people disagree about fairness, they may be using one word for two different jobs. Naming the difference changes the fight."
+      ],
+      "callout": {
+        "kind": "tip",
+        "text": "Define a term by the cases it includes and the cases it leaves out."
+      },
+      "changes": [
+        "+ The key word",
+        "~ Tools 0 → 1"
+      ],
+      "metrics": {
+        "questions": 5,
+        "clarity": 45,
+        "tools": 1
+      },
+      "scene": {
+        "entities": {
+          "asker": {
+            "type": "people",
+            "x": -10.71,
+            "y": -10.71,
+            "label": "the asker",
+            "count": 1
+          },
+          "question": {
+            "type": "card",
+            "x": 0,
+            "y": 0,
+            "title": "What is fairness?",
+            "lines": [
+              "Two people, one word.",
+              "What does it mean here?"
+            ],
+            "glyph": "idea",
+            "color": "violet"
+          },
+          "answers": {
+            "type": "card",
+            "x": 10.71,
+            "y": 10.71,
+            "title": "Quick answers",
+            "lines": [
+              "It is equality.",
+              "It is what people deserve.",
+              "It is the law."
+            ],
+            "glyph": "chat",
+            "color": "sand"
+          },
+          "assume": {
+            "type": "term",
+            "x": 21.43,
+            "y": 4.29,
+            "label": "unstated premise"
+          },
+          "meaning": {
+            "type": "term",
+            "x": 0.36,
+            "y": -16.79,
+            "label": "the key word"
+          }
+        },
+        "links": {
+          "ask": {
+            "from": "asker",
+            "to": "question",
+            "heads": "end",
+            "label": "asks"
+          },
+          "quick": {
+            "from": "question",
+            "to": "answers",
+            "heads": "end",
+            "label": "first replies"
+          },
+          "hidden": {
+            "from": "answers",
+            "to": "assume",
+            "heads": "end",
+            "label": "leans on",
+            "labelAt": 0.8,
+            "style": "dashed"
+          },
+          "unpack": {
+            "from": "meaning",
+            "to": "question",
+            "heads": "end",
+            "label": "unpack",
+            "labelAt": 0.2,
+            "style": "dashed"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Build the argument",
+      "chapter": "technique",
+      "title": "Build the argument",
+      "body": [
+        "Then put the reasoning on the table. An <span class=\"term\">argument</span> is not a quarrel; it is a set of reasons offered for a conclusion.",
+        "Say the premises out loud. Ask which one is doing the work, and whether it is true. A conclusion is only as strong as the support beneath it."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "An argument is a public object: once stated, anyone can test it."
+      },
+      "changes": [
+        "+ The argument itself",
+        "~ Tools 1 → 2",
+        "~ Clarity 35% → 55%"
+      ],
+      "metrics": {
+        "questions": 5,
+        "clarity": 55,
+        "tools": 2
+      },
+      "scene": {
+        "entities": {
+          "asker": {
+            "type": "people",
+            "x": -10.71,
+            "y": -10.71,
+            "label": "the asker",
+            "count": 1
+          },
+          "question": {
+            "type": "card",
+            "x": 0,
+            "y": 0,
+            "title": "What is fairness?",
+            "lines": [
+              "Two people, one word.",
+              "What does it mean here?"
+            ],
+            "glyph": "idea",
+            "color": "violet"
+          },
+          "answers": {
+            "type": "card",
+            "x": 10.71,
+            "y": 10.71,
+            "title": "Quick answers",
+            "lines": [
+              "It is equality.",
+              "It is what people deserve.",
+              "It is the law."
+            ],
+            "glyph": "chat",
+            "color": "sand"
+          },
+          "assume": {
+            "type": "term",
+            "x": 21.43,
+            "y": 4.29,
+            "label": "unstated premise"
+          },
+          "meaning": {
+            "type": "term",
+            "x": 0.36,
+            "y": -16.79,
+            "label": "the key word"
+          },
+          "argument": {
+            "type": "term",
+            "x": 15.71,
+            "y": -1.43,
+            "label": "argument"
+          }
+        },
+        "links": {
+          "ask": {
+            "from": "asker",
+            "to": "question",
+            "heads": "end",
+            "label": "asks"
+          },
+          "quick": {
+            "from": "question",
+            "to": "answers",
+            "heads": "end",
+            "label": "first replies"
+          },
+          "hidden": {
+            "from": "answers",
+            "to": "assume",
+            "heads": "end",
+            "label": "leans on",
+            "labelAt": 0.8,
+            "style": "dashed"
+          },
+          "unpack": {
+            "from": "meaning",
+            "to": "question",
+            "heads": "end",
+            "label": "unpack",
+            "labelAt": 0.2,
+            "style": "dashed"
+          },
+          "build": {
+            "from": "question",
+            "to": "argument",
+            "heads": "end",
+            "label": "stated as reasons"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "No final measurement",
+      "chapter": "tradeoff",
+      "title": "No final measurement",
+      "body": [
+        "Philosophy has no laboratory bench where a definition can be checked off. That is the cost of the subject: disagreement can survive for centuries.",
+        "The gain is that reasons can be examined without a machine. <b>Clarity</b> is the result, not a verdict."
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "Do not mistake an unfinished argument for a failed one. Some questions are hard on purpose."
+      },
+      "changes": [
+        "+ The limit of the method",
+        "~ Clarity 55% → 50%"
+      ],
+      "metrics": {
+        "questions": 5,
+        "clarity": 50,
+        "tools": 2
+      },
+      "scene": {
+        "entities": {
+          "asker": {
+            "type": "people",
+            "x": -10.71,
+            "y": -10.71,
+            "label": "the asker",
+            "count": 1
+          },
+          "question": {
+            "type": "card",
+            "x": 0,
+            "y": 0,
+            "title": "What is fairness?",
+            "lines": [
+              "Two people, one word.",
+              "What does it mean here?"
+            ],
+            "glyph": "idea",
+            "color": "violet"
+          },
+          "answers": {
+            "type": "card",
+            "x": 10.71,
+            "y": 10.71,
+            "title": "Quick answers",
+            "lines": [
+              "It is equality.",
+              "It is what people deserve.",
+              "It is the law."
+            ],
+            "glyph": "chat",
+            "color": "sand"
+          },
+          "assume": {
+            "type": "term",
+            "x": 21.43,
+            "y": 4.29,
+            "label": "unstated premise"
+          },
+          "meaning": {
+            "type": "term",
+            "x": 0.36,
+            "y": -16.79,
+            "label": "the key word"
+          },
+          "argument": {
+            "type": "term",
+            "x": 15.71,
+            "y": -1.43,
+            "label": "argument"
+          },
+          "limit": {
+            "type": "term",
+            "x": -2.5,
+            "y": 14.64,
+            "label": "no measurement"
+          }
+        },
+        "links": {
+          "ask": {
+            "from": "asker",
+            "to": "question",
+            "heads": "end",
+            "label": "asks"
+          },
+          "quick": {
+            "from": "question",
+            "to": "answers",
+            "heads": "end",
+            "label": "first replies"
+          },
+          "hidden": {
+            "from": "answers",
+            "to": "assume",
+            "heads": "end",
+            "label": "leans on",
+            "labelAt": 0.8,
+            "style": "dashed"
+          },
+          "unpack": {
+            "from": "meaning",
+            "to": "question",
+            "heads": "end",
+            "label": "unpack",
+            "labelAt": 0.2,
+            "style": "dashed"
+          },
+          "build": {
+            "from": "question",
+            "to": "argument",
+            "heads": "end",
+            "label": "stated as reasons"
+          },
+          "measure": {
+            "from": "argument",
+            "to": "limit",
+            "heads": "end",
+            "label": "not measured",
+            "style": "dashed"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "The endless conversation",
+      "chapter": "problem",
+      "title": "The endless conversation",
+      "body": [
+        "Here is the objection that stops many beginners: if every answer can be questioned, does the questioning ever end? Philosophy can look like a treadmill.",
+        "It ends in a different sense: not with certainty, but with a clearer question and a reason you can defend. That is progress."
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "Endless questioning is a failure only if clarity is not the point."
+      },
+      "changes": [
+        "+ The objection",
+        "~ Questions 5 → 7",
+        "~ Tools 2 → 3"
+      ],
+      "metrics": {
+        "questions": 7,
+        "clarity": 55,
+        "tools": 3
+      },
+      "scene": {
+        "entities": {
+          "asker": {
+            "type": "people",
+            "x": -10.71,
+            "y": -10.71,
+            "label": "the asker",
+            "count": 1
+          },
+          "question": {
+            "type": "card",
+            "x": 0,
+            "y": 0,
+            "title": "What is fairness?",
+            "lines": [
+              "Two people, one word.",
+              "What does it mean here?"
+            ],
+            "glyph": "idea",
+            "color": "violet"
+          },
+          "answers": {
+            "type": "card",
+            "x": 10.71,
+            "y": 10.71,
+            "title": "Quick answers",
+            "lines": [
+              "It is equality.",
+              "It is what people deserve.",
+              "It is the law."
+            ],
+            "glyph": "chat",
+            "color": "sand"
+          },
+          "assume": {
+            "type": "term",
+            "x": 21.43,
+            "y": 4.29,
+            "label": "unstated premise"
+          },
+          "meaning": {
+            "type": "term",
+            "x": 0.36,
+            "y": -16.79,
+            "label": "the key word"
+          },
+          "argument": {
+            "type": "term",
+            "x": 15.71,
+            "y": -1.43,
+            "label": "argument"
+          },
+          "limit": {
+            "type": "term",
+            "x": -2.5,
+            "y": 14.64,
+            "label": "no measurement"
+          },
+          "loop": {
+            "type": "node",
+            "x": 22.86,
+            "y": -5.71,
+            "label": "again?",
+            "glyph": "route"
+          }
+        },
+        "links": {
+          "ask": {
+            "from": "asker",
+            "to": "question",
+            "heads": "end",
+            "label": "asks"
+          },
+          "quick": {
+            "from": "question",
+            "to": "answers",
+            "heads": "end",
+            "label": "first replies"
+          },
+          "hidden": {
+            "from": "answers",
+            "to": "assume",
+            "heads": "end",
+            "label": "leans on",
+            "labelAt": 0.8,
+            "style": "dashed"
+          },
+          "unpack": {
+            "from": "meaning",
+            "to": "question",
+            "heads": "end",
+            "label": "unpack",
+            "labelAt": 0.2,
+            "style": "dashed"
+          },
+          "build": {
+            "from": "question",
+            "to": "argument",
+            "heads": "end",
+            "label": "stated as reasons"
+          },
+          "measure": {
+            "from": "argument",
+            "to": "limit",
+            "heads": "end",
+            "label": "not measured",
+            "style": "dashed"
+          },
+          "again": {
+            "from": "argument",
+            "to": "loop",
+            "heads": "end",
+            "label": "questioned again",
+            "style": "dashed"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "A discipline, not a verdict",
+      "chapter": "solution",
+      "title": "A discipline, not a verdict",
+      "body": [
+        "The objection lands, but it misses what philosophy is for. A question that stays open can still be made sharper, and a reason can still be tested in public.",
+        "Philosophy is the discipline of doing that carefully. Its reward is not the last word; it is a better hold on the question."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "Philosophy trains you to hold a question open without holding it loosely."
+      },
+      "changes": [
+        "+ The takeaway",
+        "~ Clarity 55% → 80%"
+      ],
+      "metrics": {
+        "questions": 7,
+        "clarity": 80,
+        "tools": 3
+      },
+      "scene": {
+        "entities": {
+          "asker": {
+            "type": "people",
+            "x": -10.71,
+            "y": -10.71,
+            "label": "the asker",
+            "count": 1
+          },
+          "question": {
+            "type": "card",
+            "x": 0,
+            "y": 0,
+            "title": "What is fairness?",
+            "lines": [
+              "Two people, one word.",
+              "What does it mean here?"
+            ],
+            "glyph": "idea",
+            "color": "violet"
+          },
+          "answers": {
+            "type": "card",
+            "x": 10.71,
+            "y": 10.71,
+            "title": "Quick answers",
+            "lines": [
+              "It is equality.",
+              "It is what people deserve.",
+              "It is the law."
+            ],
+            "glyph": "chat",
+            "color": "sand"
+          },
+          "assume": {
+            "type": "term",
+            "x": 21.43,
+            "y": 4.29,
+            "label": "unstated premise"
+          },
+          "meaning": {
+            "type": "term",
+            "x": 0.36,
+            "y": -16.79,
+            "label": "the key word"
+          },
+          "argument": {
+            "type": "term",
+            "x": 15.71,
+            "y": -1.43,
+            "label": "argument"
+          },
+          "limit": {
+            "type": "term",
+            "x": -2.5,
+            "y": 14.64,
+            "label": "no measurement"
+          },
+          "loop": {
+            "type": "node",
+            "x": 22.86,
+            "y": -5.71,
+            "label": "again?",
+            "glyph": "route"
+          },
+          "takeaway": {
+            "type": "quote",
+            "x": -14.29,
+            "y": 14.29,
+            "lines": [
+              "A question made clearer",
+              "is already progress."
+            ],
+            "sub": "the lesson's takeaway"
+          }
+        },
+        "links": {
+          "ask": {
+            "from": "asker",
+            "to": "question",
+            "heads": "end",
+            "label": "asks"
+          },
+          "quick": {
+            "from": "question",
+            "to": "answers",
+            "heads": "end",
+            "label": "first replies"
+          },
+          "hidden": {
+            "from": "answers",
+            "to": "assume",
+            "heads": "end",
+            "label": "leans on",
+            "labelAt": 0.8,
+            "style": "dashed"
+          },
+          "unpack": {
+            "from": "meaning",
+            "to": "question",
+            "heads": "end",
+            "label": "unpack",
+            "labelAt": 0.2,
+            "style": "dashed"
+          },
+          "build": {
+            "from": "question",
+            "to": "argument",
+            "heads": "end",
+            "label": "stated as reasons"
+          },
+          "measure": {
+            "from": "argument",
+            "to": "limit",
+            "heads": "end",
+            "label": "not measured",
+            "style": "dashed"
+          },
+          "again": {
+            "from": "argument",
+            "to": "loop",
+            "heads": "end",
+            "label": "questioned again",
+            "labelAt": 0.8,
+            "style": "dashed"
+          },
+          "practise": {
+            "from": "argument",
+            "to": "takeaway",
+            "heads": "end",
+            "style": "dashed"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Recap",
+      "chapter": "recap",
+      "title": "Recap",
+      "body": [
+        "Philosophy asks conceptual questions and tests the reasons behind the answers. It clarifies terms, builds arguments, and accepts that some questions stay open.",
+        "Carry this move forward: when an answer arrives too fast, ask what it assumes. That habit is the beginning of the examined life."
+      ],
+      "callout": {
+        "kind": "next",
+        "text": "Coming up: Socrates shows what the examined life costs."
+      },
+      "metrics": {
+        "questions": 7,
+        "clarity": 90,
+        "tools": 3
+      },
+      "scene": {
+        "entities": {
+          "question": {
+            "type": "card",
+            "x": 0,
+            "y": 0,
+            "title": "What is fairness?",
+            "lines": [
+              "Two people, one word.",
+              "What does it mean here?"
+            ],
+            "glyph": "idea",
+            "color": "violet"
+          },
+          "argument": {
+            "type": "term",
+            "x": 15.71,
+            "y": -1.43,
+            "label": "argument"
+          },
+          "limit": {
+            "type": "term",
+            "x": -2.5,
+            "y": 14.64,
+            "label": "no measurement"
+          },
+          "takeaway": {
+            "type": "quote",
+            "x": -14.29,
+            "y": 14.29,
+            "lines": [
+              "A question made clearer",
+              "is already progress."
+            ],
+            "sub": "the lesson's takeaway"
+          }
+        },
+        "links": {
+          "build": {
+            "from": "question",
+            "to": "argument",
+            "heads": "end",
+            "label": "stated as reasons"
+          },
+          "measure": {
+            "from": "argument",
+            "to": "limit",
+            "heads": "end",
+            "label": "not measured",
+            "style": "dashed"
+          },
+          "practise": {
+            "from": "argument",
+            "to": "takeaway",
+            "heads": "end",
+            "style": "dashed"
+          }
+        },
+        "flows": []
+      }
+    }
+  ]
+}

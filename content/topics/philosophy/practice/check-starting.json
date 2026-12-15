@@ -1,0 +1,70 @@
+{
+  "id": "check-starting",
+  "kind": "quiz",
+  "title": "Quick check: starting points",
+  "blurb": "Five questions on what philosophy asks and how Socrates tested answers.",
+  "module": "starting-points",
+  "minutes": 3,
+  "questions": [
+    {
+      "q": "What kind of question does philosophy begin with?",
+      "options": [
+        "One that can be settled by measurement",
+        "One whose answer must be argued",
+        "One that has no answer at all",
+        "One that only experts may ask"
+      ],
+      "answer": 1,
+      "why": "Philosophy asks for the reasons behind concepts such as fairness, knowledge, and the good life. Those answers are argued, not looked up.",
+      "see": "what-is-philosophy/1"
+    },
+    {
+      "q": "When a quick answer arrives, what should you look for first?",
+      "options": [
+        "Its popularity",
+        "The hidden premise it assumes",
+        "The speaker's tone of voice",
+        "A counterexample from science"
+      ],
+      "answer": 1,
+      "why": "Quick answers lean on unstated assumptions. The assumptions are where the real argument lives.",
+      "see": "what-is-philosophy/3"
+    },
+    {
+      "q": "What does the elenchus test?",
+      "options": [
+        "Whether a belief is consistent with other beliefs the person holds",
+        "Whether a belief is useful in daily life",
+        "Whether a belief is popular in Athens",
+        "Whether a belief can be measured"
+      ],
+      "answer": 0,
+      "why": "The elenchus draws out the consequences of a belief and checks them against the person's other commitments. Contradiction forces a revision.",
+      "see": "examined-life/4"
+    },
+    {
+      "q": "What is aporia?",
+      "options": [
+        "A final definition",
+        "A recognized state of not knowing",
+        "A political speech",
+        "A written law"
+      ],
+      "answer": 1,
+      "why": "Aporia is the tested awareness that one does not know. It clears false confidence so inquiry can begin honestly.",
+      "see": "examined-life/5"
+    },
+    {
+      "q": "Why did Socrates' questioning make enemies?",
+      "options": [
+        "He charged high fees",
+        "He embarrassed people who seemed wise",
+        "He supported Athens' enemies",
+        "He refused to speak in public"
+      ],
+      "answer": 1,
+      "why": "Socrates questioned people who were confident in their wisdom, and their inability to explain themselves was public and humiliating.",
+      "see": "examined-life/3"
+    }
+  ]
+}

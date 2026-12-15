@@ -1,0 +1,70 @@
+{
+  "id": "check-person",
+  "kind": "quiz",
+  "title": "Quick check: what is a person?",
+  "blurb": "Five questions on bodies, memories, teleporters, and bundles.",
+  "module": "ethics-and-self",
+  "minutes": 3,
+  "questions": [
+    {
+      "q": "Bodily continuity says you persist because what persists?",
+      "options": [
+        "Your body and brain",
+        "Your memories",
+        "Your soul",
+        "Other people's memories of you"
+      ],
+      "answer": 0,
+      "why": "Bodily continuity grounds identity in the persistence of the same living body, with the brain carrying memory and character.",
+      "see": "what-is-a-person/3"
+    },
+    {
+      "q": "What does the ship of Theseus puzzle show?",
+      "options": [
+        "That identity is always obvious",
+        "That 'same' can mean same material or same pattern",
+        "That ships are persons",
+        "That change destroys identity"
+      ],
+      "answer": 1,
+      "why": "Once every plank is replaced, the material criterion says no and the pattern or history criterion may say yes. The word 'same' is doing different work.",
+      "see": "what-is-a-person/2"
+    },
+    {
+      "q": "In the teleporter case, which criterion says you die?",
+      "options": [
+        "Psychological continuity",
+        "Bodily continuity",
+        "Memory continuity",
+        "The bundle view"
+      ],
+      "answer": 1,
+      "why": "The original body is destroyed, so bodily continuity says the person dies; psychological continuity says the copy carries the person on.",
+      "see": "what-is-a-person/6"
+    },
+    {
+      "q": "Parfit's psychological connectedness comes in what?",
+      "options": [
+        "Degrees",
+        "Two kinds only",
+        "A single moment",
+        "Only at death"
+      ],
+      "answer": 0,
+      "why": "Parfit treats identity as a matter of overlapping chains of memory, intention, and character, so continuity can be stronger or weaker.",
+      "see": "what-is-a-person/7"
+    },
+    {
+      "q": "Hume looked inward and found what?",
+      "options": [
+        "A simple self",
+        "A bundle of perceptions",
+        "A soul",
+        "A blank slate"
+      ],
+      "answer": 1,
+      "why": "Hume found only particular perceptions in constant change, with no impression of a simple, unchanging self behind them.",
+      "see": "what-is-a-person/8"
+    }
+  ]
+}
