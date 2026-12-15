@@ -2,6 +2,7 @@ import { readFile, readdir, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { LessonSchema, PracticeSchema, TopicSchema, type Lesson, type Practice, type Topic } from '../src/content/schema';
 import { project } from '../src/engine/iso';
+import { auditScene, FILL_ERROR_SPARSE } from './layout-core';
 
 const ROOT = process.cwd();
 const CONTENT = path.join(ROOT, 'content', 'topics');
@@ -95,6 +96,21 @@ function checkLesson(lesson: Lesson, where: string): void {
           warn(sw, `cards "${aid}" and "${bid}" overlap on screen; move them at least ~6 grid units apart`);
         }
       }
+    }
+
+    const audit = auditScene(step.scene);
+    const entityCount = Object.keys(step.scene.entities).length;
+    if (audit.overlaps.length) {
+      warn(sw, `entities overlap on screen (${audit.overlaps.slice(0, 3).map((o) => `${o.a}/${o.b}`).join(', ')}); run npm run layout:lesson`);
+    }
+    if (audit.minGap < 10) {
+      warn(sw, `crowded: smallest gap ${audit.minGap}px; run npm run layout:lesson`);
+    }
+    if (entityCount >= 3 && audit.fill < FILL_ERROR_SPARSE) {
+      warn(sw, `sparse layout (${Math.round(audit.fill * 100)}% fill); run npm run layout:lesson -- <slug> <lesson>`);
+    }
+    if (audit.strays.length) {
+      warn(sw, `stray entities far from the diagram: ${audit.strays.map((s) => `${s.id} (${s.gap}px)`).join(', ')}; run npm run layout:lesson`);
     }
   });
 }

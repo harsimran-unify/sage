@@ -1,7 +1,7 @@
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { LessonSchema, type Scene } from '../src/content/schema';
-import { auditScene, solveLesson, type LessonLayout } from './layout-core';
+import { solveLesson, type LessonLayout } from './layout-core';
 
 /**
  * Strategic scene layout for lessons.
@@ -38,12 +38,12 @@ function pct(v: number): string {
   return `${Math.round(v * 100)}%`;
 }
 
-async function processLesson(slug: string, file: string): Promise<boolean> {
+async function processLesson(slug: string, file: string): Promise<{ changed: boolean; moved: number }> {
   const filePath = path.join(ROOT, slug, 'lessons', file);
   const parsed = LessonSchema.safeParse(JSON.parse(await readFile(filePath, 'utf8')));
   if (!parsed.success) {
     console.log(`! ${slug}/${file}: schema errors, skipping (run validate)`);
-    return false;
+    return { changed: false, moved: 0 };
   }
   const lesson = parsed.data;
   const scenes: Scene[] = lesson.steps.map((s) => s.scene);
@@ -85,7 +85,7 @@ async function processLesson(slug: string, file: string): Promise<boolean> {
     await writeFile(filePath, `${JSON.stringify(lesson, null, 2)}\n`, 'utf8');
     console.log(`  → written (backup at .animation-audit/layout-backup/${slug}/${file})`);
   }
-  return changed;
+  return { changed, moved: layout.totalMoved };
 }
 
 async function main(): Promise<void> {
@@ -104,8 +104,9 @@ async function main(): Promise<void> {
     const files = (await readdir(lessonDir)).filter((f) => f.endsWith('.json')).sort();
     for (const file of files) {
       if (lessonFilter && !file.startsWith(lessonFilter)) continue;
-      const changed = await processLesson(slug, file);
-      if (changed) touchedLessons++;
+      const result = await processLesson(slug, file);
+      if (result.changed) touchedLessons++;
+      totalMoved += result.moved;
     }
   }
   console.log(

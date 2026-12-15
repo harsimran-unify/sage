@@ -25,6 +25,9 @@ for (const slug of dirs) {
         const added = ids.filter((id) => !prevIds.includes(id));
         const removed = prevIds.filter((id) => !ids.includes(id));
         const changed = ids.filter((id) => prev && ids.includes(id) && JSON.stringify(prev[id]) !== JSON.stringify(entities[id]));
+        const moved = prev
+          ? ids.filter((id) => prev[id] && (prev[id].x !== entities[id].x || prev[id].y !== entities[id].y))
+          : [];
         const cards = Object.values(entities).filter((e) => e.type === 'card' || e.type === 'panel' || e.type === 'quote').length;
         const trafficDefault = topic.domain === 'system-design' && ['problem', 'solution', 'technique'].includes(step.chapter);
         const flags: string[] = [];
@@ -35,7 +38,7 @@ for (const slug of dirs) {
         const focus = [...new Set([...added, ...changed])].slice(0, 5).join(', ') || '—';
         const traffic = step.motion?.quiet ? 'quiet' : step.motion?.traffic === true ? 'traffic (forced)' : trafficDefault ? 'traffic' : 'quiet';
         console.log(
-          `${String(i + 1).padStart(2)} ${step.chapter.padEnd(9)} ${step.short.padEnd(18)} +${String(added.length).padStart(2)} ~${String(changed.length).padStart(2)} -${String(removed.length).padStart(2)}  cards:${cards}  ${traffic.padEnd(9)}  focus: ${focus}${flags.length ? `  FLAG:${flags.join(',')}` : ''}`,
+          `${String(i + 1).padStart(2)} ${step.chapter.padEnd(9)} ${step.short.padEnd(18)} +${String(added.length).padStart(2)} ~${String(changed.length).padStart(2)} -${String(removed.length).padStart(2)} mv:${String(moved.length).padStart(2)}  cards:${cards}  ${traffic.padEnd(9)}  focus: ${focus}${flags.length ? `  FLAG:${flags.join(',')}` : ''}`,
         );
         prev = entities;
       }

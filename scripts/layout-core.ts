@@ -17,7 +17,7 @@ import { project } from '../src/engine/iso';
  * it mirrors the drawn extents (iso box + tags above + label/sub below).
  */
 
-export const GAP_MIN = 26; // px: visual rects must clear by this much (hard constraint)
+export const GAP_MIN = 20; // px: visual rects must clear by this much (hard constraint)
 export const GAP_TARGET = 64; // px: comfortable neighbor distance
 export const GAP_MAX = 150; // px: nearest neighbors further apart than this attract (holes/strays)
 export const FILL_WARN = 0.42; // warn when entity area covers less of the frame than this
@@ -167,8 +167,8 @@ export function auditScene(scene: Scene): SceneAudit {
   const nearest = new Map<string, number>();
   for (let a = 0; a < bodies.length; a++) {
     for (let b = a + 1; b < bodies.length; b++) {
-      const [ida, ea] = bodies[a];
-      const [idb, eb] = bodies[b];
+      const [ida] = bodies[a];
+      const [idb] = bodies[b];
       const gap = rectGap(rects.get(ida)!, rects.get(idb)!);
       if (gap < 0) overlaps.push({ a: ida, b: idb, gap });
       gaps.push(gap);
@@ -226,13 +226,13 @@ function cheapestAlignment(
 ): OffAxisLink['fix'] {
   const from = ents.find(([id]) => id === fromId)![1];
   const to = ents.find(([id]) => id === toId)![1];
-  const candidates: OffAxisLink['fix'][] = [];
+  const candidates: NonNullable<OffAxisLink['fix']>[] = [];
   const consider = (mover: string, moverSpec: Entity, target: Entity, axis: 'x' | 'y') => {
     if (isPinned(moverSpec)) return;
     const units = Math.abs(moverSpec[axis] - target[axis]);
     const moved: Entity = { ...moverSpec, [axis]: target[axis] } as Entity;
     const r = visualRect(moved);
-    for (const [otherId, otherSpec] of ents) {
+    for (const [otherId] of ents) {
       if (otherId === mover || otherId === fromId || otherId === toId) continue;
       if (rectGap(r, rects.get(otherId)!) < GAP_MIN * 0.5) return; // would collide
     }
@@ -263,6 +263,8 @@ interface Node {
 
 const ITERATIONS = 180;
 const MAX_STEP = 2.2; // grid units per iteration
+export const CAP_EXIST = 3.5; // grid units an existing entity may shift during a reflow
+export const CAP_NEW = 6; // grid units a new entity may travel to reach its place
 
 function gridFromScreen(fx: number, fy: number): { dx: number; dy: number } {
   return { dx: fx / 28 + fy / 14, dy: fx / 28 - fy / 14 };
@@ -310,7 +312,7 @@ export function solveLesson(steps: Scene[]): LessonLayout {
     prev = new Map(step.positions.map((p) => [p.id, p]));
     prevScene = scene;
   }
-  return { steps: out, totalMoved: out.reduce((n, s) => s.moved.length, 0) };
+  return { steps: out, totalMoved: out.reduce((sum, s) => sum + s.moved.length, 0) };
 }
 
 function solveStep(prev: Map<string, Placed>, prevScene: Scene | null, scene: Scene): StepLayout {
@@ -354,18 +356,29 @@ function solveStep(prev: Map<string, Placed>, prevScene: Scene | null, scene: Sc
   const structural = first || addedIds.length > 0 || removedIds.length > 0 || newLinkIds.length > 0;
 
   const active = new Set<string>();
-  if (!structural) {
+  const appliedRects = new Map<string, Rect>();
+  for (const n of nodes) appliedRects.set(n.id, visualRect({ ...n.spec, x: n.x, y: n.y }));
+  const appliedOverlaps: { a: Node; b: Node }[] = [];
+  const appliedList = nodes.filter((n) => !isZone(n.spec));
+  for (let a = 0; a < appliedList.length; a++) {
+    for (let b = a + 1; b < appliedList.length; b++) {
+      if (rectGap(appliedRects.get(appliedList[a].id)!, appliedRects.get(appliedList[b].id)!) < 0) {
+        appliedOverlaps.push({ a: appliedList[a], b: appliedList[b] });
+      }
+    }
+  }
+  if (!structural && !appliedOverlaps.length) {
+    // Stability fast path: nothing structurally changed and the inherited
+    // layout is clean — keep the previous layout verbatim (no drift).
     const positions: Placed[] = nodes.map((n) => ({ id: n.id, x: n.x, y: n.y }));
-    return {
-      positions,
-      moved: [],
-      aligned: [],
-      before,
-      after: auditScene(scene),
-      warnings: before.overlaps.length
-        ? [`authored layout overlaps: ${before.overlaps.map((o) => `${o.a}/${o.b}`).join(', ')} — run with changes or fix coordinates`]
-        : [],
-    };
+    return { positions, moved: [], aligned: [], before, after: auditScene({ ...scene, entities: Object.fromEntries(nodes.map((n) => [n.id, { ...n.spec, x: n.x, y: n.y }])) } as Scene), warnings: [] };
+  }
+  if (!structural) {
+    // Only an inherited/authored overlap brought us here — activate just those pairs.
+    for (const o of appliedOverlaps) {
+      if (!isPinned(o.a.spec)) active.add(o.a.id);
+      if (!isPinned(o.b.spec)) active.add(o.b.id);
+    }
   }
   if (!first) {
     for (const id of addedIds) active.add(id);
@@ -471,9 +484,12 @@ function solveStep(prev: Map<string, Placed>, prevScene: Scene | null, scene: Sc
 
     // 2. Even spacing: settle ACTIVE neighbors into the [GAP_TARGET, GAP_MAX] band.
     //    Force scales with how far outside the band the pair sits (px per iter).
+    //    Nodes already at their displacement cap stop chasing the band.
     if (attractors.length > 1) {
       for (const n of attractors) {
         if (!first && !active.has(n.id)) continue;
+        const cap = first ? Infinity : n.isNew ? CAP_NEW : CAP_EXIST;
+        if (Math.hypot(n.x - n.homeX, n.y - n.homeY) >= cap) continue;
         const rN = rects.get(n.id)!;
         let best: { id: string; gap: number } | null = null;
         for (const m of attractors) {
@@ -558,39 +574,60 @@ function solveStep(prev: Map<string, Placed>, prevScene: Scene | null, scene: Sc
     }
   }
 
-  // Snap, then hard-repair any remaining clearance violations.
+  // Snap, then enforce clearances. The repair is re-runnable: it runs once
+  // after snapping, and again (bounded) after displacement caps clamp nodes
+  // back — capping can re-create small overlaps that must be resolved.
   for (const n of nodes) {
     n.x = snap(n.x);
     n.y = snap(n.y);
   }
-  for (let pass = 0; pass < 24; pass++) {
-    const rects = rectsOf();
-    let worst: { a: Node; b: Node; gap: number } | null = null;
-    for (let a = 0; a < nodes.length; a++) {
-      for (let b = a + 1; b < nodes.length; b++) {
-        const gap = rectGap(rects.get(nodes[a].id)!, rects.get(nodes[b].id)!);
-        if (gap < GAP_MIN && (!worst || gap < worst.gap)) worst = { a: nodes[a], b: nodes[b], gap };
+  const repair = (limit: number): void => {
+    for (let pass = 0; pass < limit; pass++) {
+      const rects = rectsOf();
+      let worst: { a: Node; b: Node; gap: number } | null = null;
+      for (let a = 0; a < nodes.length; a++) {
+        for (let b = a + 1; b < nodes.length; b++) {
+          const gap = rectGap(rects.get(nodes[a].id)!, rects.get(nodes[b].id)!);
+          if (gap < GAP_MIN && (!worst || gap < worst.gap)) worst = { a: nodes[a], b: nodes[b], gap };
+        }
       }
+      if (!worst) break;
+      const { a, b, gap } = worst;
+      const rA = rects.get(a.id)!;
+      const rB = rects.get(b.id)!;
+      const ca = centerOf(rA);
+      const cb = centerOf(rB);
+      const aFree = a.weight !== Infinity;
+      const bFree = b.weight !== Infinity;
+      const mover = !aFree ? b : !bFree ? a : a.weight <= b.weight ? a : b;
+      if (!aFree && !bFree) break; // both pinned — give up
+      const dx = cb.x - ca.x;
+      const dy = cb.y - ca.y;
+      const m = Math.hypot(dx, dy) || 1;
+      const push = GAP_MIN - gap + 4;
+      const sign = mover === a ? -1 : 1;
+      const d = clampGrid(gridFromScreen((dx / m) * push * sign, (dy / m) * push * sign));
+      mover.x = snap(mover.x + d.dx);
+      mover.y = snap(mover.y + d.dy);
     }
-    if (!worst) break;
-    const { a, b, gap } = worst;
-    const rA = rects.get(a.id)!;
-    const rB = rects.get(b.id)!;
-    const ca = centerOf(rA);
-    const cb = centerOf(rB);
-    const aFree = a.weight !== Infinity;
-    const bFree = b.weight !== Infinity;
-    const mover = !aFree ? b : !bFree ? a : a.weight <= b.weight ? a : b;
-    if (!aFree && !bFree) break; // both pinned — give up, report below
-    const dx = cb.x - ca.x;
-    const dy = cb.y - ca.y;
-    const m = Math.hypot(dx, dy) || 1;
-    const push = GAP_MIN - gap + 4;
-    const sign = mover === a ? -1 : 1;
-    const d = clampGrid(gridFromScreen((dx / m) * push * sign, (dy / m) * push * sign));
-    mover.x = snap(mover.x + d.dx);
-    mover.y = snap(mover.y + d.dy);
+  };
+  repair(24);
+
+  // Displacement caps: existing entities shift at most CAP_EXIST grid units
+  // from their previous position, new arrivals at most CAP_NEW. This keeps
+  // reflow local — a wide timeline cannot chase the spacing band across the
+  // map. Capping can re-create small overlaps, so repair runs once more.
+  for (const n of nodes) {
+    if (n.weight === Infinity) continue;
+    const cap = n.isNew ? CAP_NEW : CAP_EXIST;
+    const d = Math.hypot(n.x - n.homeX, n.y - n.homeY);
+    if (d > cap) {
+      const f = cap / d;
+      n.x = snap(n.homeX + (n.x - n.homeX) * f);
+      n.y = snap(n.homeY + (n.y - n.homeY) * f);
+    }
   }
+  repair(8);
 
   // Complete cheap alignments that survived relaxation.
   const aligned: StepLayout['aligned'] = [];
@@ -598,11 +635,14 @@ function solveStep(prev: Map<string, Placed>, prevScene: Scene | null, scene: Sc
   for (const link of links) {
     if (link.via?.length) continue;
     if (link.from.x === link.to.x || link.from.y === link.to.y) continue;
+    const linkIsNew = !first && newLinkIds.includes(link.id);
+    if (!first && !linkIsNew && !active.has(link.from.id) && !active.has(link.to.id)) continue;
     const rects = rectsOf();
     const fix = cheapestAlignment(link.from.id, link.to.id, solvedEnts, rects);
     if (!fix || fix.units > 1.6) continue;
     const n = byId.get(fix.id)!;
     if (n.weight === Infinity) continue;
+    if (!first && !linkIsNew && !active.has(n.id)) continue;
     const target = fix.id === link.from.id ? link.to : link.from;
     const nx = fix.axis === 'x' ? target.x : n.x;
     const ny = fix.axis === 'y' ? target.y : n.y;
