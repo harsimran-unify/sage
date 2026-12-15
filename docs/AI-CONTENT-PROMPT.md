@@ -185,7 +185,7 @@ Every step has a `scene` with `entities`, `links`, `flows`. An entity is a map e
 ### Coordinates
 
 - Grid units. Screen projection: `sx = 14*(x+y)`, `sy = 7*(x-y) - lift`. Positive `x` goes down-right; positive `y` goes down-left; positive `lift` raises.
-- **Keep entity x/y identical across steps of a lesson.** Scenes should change by entities/links appearing, disappearing, or changing props — not by moving things. Do not reposition entities between steps.
+- **Keep entity x/y identical across steps of a lesson** unless a step adds or removes a node: then the layout pass may reflow the few neighbours that must shift, and those moves animate as part of the step. Never reposition entities by hand between steps, and never reserve empty slots for future nodes — author only what is on screen in that step.
 - Keep the whole lesson compact: roughly `x` and `y` within `-12..12`. The camera frames **only the current step's** visible content (art, tags, labels) and smoothly zooms/pans to make room when later steps add content, so never leave blank placeholder slots for future nodes — author only what is on screen in that step. A spread-out map makes text tiny.
 - **Place nodes for straight connectors:** if two linked entities share the same `x` or the same `y`, the link is a straight isometric-axis line. Spread a chain by changing one coordinate at a time (e.g. `(0,0)→(6,0)→(12,0)`) rather than both at once. When that is not practical, the engine still draws a direct link straight if the path is clear, and routes it with 90° elbows along the grid axes if another entity blocks it or `via` points are given. There is no auto-bow.
 - Spacing: block/server ~6 units apart; db/queue ~6–8; people ~8–10; cards ≥6 units from everything. If things at those distances feel too tight, move them apart uniformly — do not leave one entity far away.
@@ -489,7 +489,7 @@ Keep the rest of the topic unchanged and return only the changed files in the JS
 
 ```text
 The scenes are too spread out and labels overlap. Keep the same lesson ideas, but:
-- keep every entity at one fixed x/y across all steps (no moving)
+- keep every entity at one fixed x/y across all steps (the layout pass, not you, makes the small exceptions when a node arrives or leaves)
 - keep the map within roughly -12..12 grid units
 - use at most 2 cards in a world scene; mark a standalone reference card with "dock": "br"
 - reduce link labels to the essential ones

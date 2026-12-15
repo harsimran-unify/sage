@@ -146,7 +146,7 @@ The strongest lessons repeat a loop **problem → solution → technique** 2–3
 
 ## 4. Scene DSL
 
-Coordinates are **grid units**. The renderer projects `screenX = 14*(x+y)`, `screenY = 7*(x-y) - lift`. Positive `x` goes down-right on screen; positive `y` goes down-left. The camera frames the **current step's** measured content and smoothly refits when a step adds content outside the frame, so keep each lesson compact: roughly `-12..12` on each axis. With the current larger art, space blocks/servers ~6 units apart, db/queue ~6–8, people ~8–10, and cards ≥6 units from anything. Keep every entity at the **same x/y in every step** of a lesson unless it moves on purpose, and do not leave empty slots for nodes that only appear in later steps.
+Coordinates are **grid units**. The renderer projects `screenX = 14*(x+y)`, `screenY = 7*(x-y) - lift`. Positive `x` goes down-right on screen; positive `y` goes down-left. The camera frames the **current step's** measured content and smoothly refits when a step adds content outside the frame, so keep each lesson compact: roughly `-12..12` on each axis. Rough spacing to aim for: blocks/servers ~6 units apart, db/queue ~6–8, people ~8–10, cards ≥6 from anything — `npm run layout:lesson` refines positions to even spacing automatically. Entities keep the same x/y across steps unless the layout pass reflowed them in the step that adds or removes a node (those moves animate as part of the step). Never leave empty slots for nodes that only appear in later steps — each step is laid out for its own content.
 
 Connected nodes that share x or y sit on the same isometric axis and get a straight connector; others get a straight diagonal when the path is clear or a 90° elbow route when blocked or given `via`.
 
@@ -220,7 +220,7 @@ Common props: `x`, `y`, `lift`, `label` (string or `[line1, line2]`), `sub`, `ta
 
 - 2–9 entities, 0–9 links, 0–5 flows.
 - **Add or change at most 2–3 entities per step** (`motion:report` flags more than 3 as busy). 77.8% of the reference course's transitions add 0–2 entities.
-- Reuse ids across steps so the engine can animate changes instead of replacing the scene; keep each id's `x`/`y` fixed across steps unless the move itself teaches.
+- Reuse ids across steps so the engine can animate changes instead of replacing the scene; keep each id's `x`/`y` fixed across steps — `layout:lesson` may reflow them when a step adds or removes a node, and those moves animate at 520 ms.
 - Delete entities when the narrative narrows (`− Server C down`), not just add.
 - Recap: zero changes; often a trimmed summary, not the full peak diagram.
 - Keep the lesson compact (roughly `-12..12`): the camera frames each step and smoothly refits when content grows; a wide map shrinks text.
@@ -327,6 +327,7 @@ npm run validate              # hard errors block; warnings are authoring hints
 npm run stats                 # density table for every topic
 npm run map:build             # regenerate the atlas layout
 npm run layout:cards [slug]   # dock crowded cards into a right rail
+npm run layout:lesson [slug] [lesson] [--write]  # even spacing, straight links, reflow on add/remove steps
 npm run motion:report [slug]  # list every step change + animation flags
 npm run dev                   # local preview
 npm run screenshots           # atlas + lesson + practice captures

@@ -75,24 +75,24 @@
         "entities": {
           "users": {
             "type": "people",
-            "x": -15.71,
-            "y": -11.43,
-            "count": 50000,
+            "x": -3.5,
+            "y": -8,
             "label": "chatters",
-            "color": "green"
+            "color": "green",
+            "count": 50000
           },
           "app": {
             "type": "block",
-            "x": -10.36,
-            "y": -7.5,
+            "x": -3.5,
+            "y": 1.5,
             "label": "Chat",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "db1": {
             "type": "db",
-            "x": -5,
-            "y": 9.29,
+            "x": -3.5,
+            "y": 9.5,
             "label": "messages A",
             "color": "violet"
           }
@@ -150,24 +150,24 @@
         "entities": {
           "users": {
             "type": "people",
-            "x": -15.71,
-            "y": -11.43,
-            "count": 50000,
+            "x": -4,
+            "y": -9,
             "label": "chatters",
-            "color": "green"
+            "color": "green",
+            "count": 50000
           },
           "app": {
             "type": "block",
-            "x": -10.36,
-            "y": -7.5,
+            "x": -4,
+            "y": 0,
             "label": "Chat",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "db1": {
             "type": "db",
-            "x": -5,
-            "y": 9.29,
+            "x": -4,
+            "y": 8,
             "label": "messages A",
             "color": "violet",
             "tags": [
@@ -231,31 +231,31 @@
         "entities": {
           "users": {
             "type": "people",
-            "x": -15.71,
-            "y": -11.43,
-            "count": 50000,
+            "x": -4,
+            "y": -9.5,
             "label": "chatters",
-            "color": "green"
+            "color": "green",
+            "count": 50000
           },
           "app": {
             "type": "block",
-            "x": -10.36,
-            "y": -7.5,
+            "x": -4,
+            "y": 0,
             "label": "Chat",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "db1": {
             "type": "db",
-            "x": -5,
-            "y": 9.29,
+            "x": -4,
+            "y": 8,
             "label": "messages A",
             "color": "violet"
           },
           "rep1": {
             "type": "db",
-            "x": 0.36,
-            "y": 14.64,
+            "x": 5.5,
+            "y": -1,
             "label": "replica A",
             "color": "teal"
           }
@@ -324,31 +324,31 @@
         "entities": {
           "users": {
             "type": "people",
-            "x": -15.71,
-            "y": -11.43,
-            "count": 50000,
+            "x": -4,
+            "y": -9.5,
             "label": "chatters",
-            "color": "green"
+            "color": "green",
+            "count": 50000
           },
           "app": {
             "type": "block",
-            "x": -10.36,
-            "y": -7.5,
+            "x": -4,
+            "y": 0,
             "label": "Chat",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "db1": {
             "type": "db",
-            "x": -5,
-            "y": 9.29,
+            "x": -4,
+            "y": 8.5,
             "label": "messages A",
             "color": "violet"
           },
           "rep1": {
             "type": "db",
-            "x": 0.36,
-            "y": 14.64,
+            "x": 7.5,
+            "y": -1,
             "label": "replica A",
             "color": "teal",
             "tags": [
@@ -430,31 +430,31 @@
         "entities": {
           "users": {
             "type": "people",
-            "x": -15.71,
-            "y": -11.43,
-            "count": 50000,
+            "x": -4,
+            "y": -9.5,
             "label": "chatters",
-            "color": "green"
+            "color": "green",
+            "count": 50000
           },
           "app": {
             "type": "block",
-            "x": -10.36,
-            "y": -7.5,
+            "x": -4,
+            "y": -0.5,
             "label": "Chat",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "db1": {
             "type": "db",
-            "x": -5,
-            "y": 9.29,
+            "x": -4,
+            "y": 7.5,
             "label": "messages A",
             "color": "violet"
           },
           "rep1": {
             "type": "db",
-            "x": 0.36,
-            "y": 14.64,
+            "x": 8.5,
+            "y": -0.5,
             "label": "replica A",
             "color": "red"
           }
@@ -529,37 +529,37 @@
         "entities": {
           "users": {
             "type": "people",
-            "x": -15.71,
-            "y": -11.43,
-            "count": 50000,
+            "x": -3,
+            "y": -9.5,
             "label": "chatters",
-            "color": "green"
+            "color": "green",
+            "count": 50000
           },
           "app": {
             "type": "block",
-            "x": -10.36,
-            "y": -7.5,
+            "x": -3,
+            "y": -0.5,
             "label": "Chat",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "routeNote": {
             "type": "term",
-            "x": -19.64,
-            "y": 1.79,
+            "x": -12.5,
+            "y": 0,
             "label": "own reads → primary"
           },
           "db1": {
             "type": "db",
-            "x": -5,
-            "y": 9.29,
+            "x": -3,
+            "y": 8,
             "label": "messages A",
             "color": "violet"
           },
           "rep1": {
             "type": "db",
-            "x": 0.36,
-            "y": 14.64,
+            "x": 7.5,
+            "y": -0.5,
             "label": "replica A",
             "color": "red"
           }
@@ -636,53 +636,53 @@
         "entities": {
           "users": {
             "type": "people",
-            "x": -15.71,
-            "y": -11.43,
-            "count": 50000,
+            "x": -5,
+            "y": -8,
             "label": "chatters",
-            "color": "green"
+            "color": "green",
+            "count": 50000
           },
           "app": {
             "type": "block",
-            "x": -10.36,
-            "y": -7.5,
+            "x": -4.5,
+            "y": 0.5,
             "label": "Chat",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "router": {
             "type": "block",
-            "x": -5.36,
-            "y": -2.5,
+            "x": 5,
+            "y": -17,
             "label": "Shard router",
-            "glyph": "route",
-            "color": "amber"
+            "color": "amber",
+            "glyph": "route"
           },
           "db1": {
             "type": "db",
-            "x": -5,
-            "y": 9.29,
+            "x": -4,
+            "y": 8,
             "label": "messages A",
             "color": "violet"
           },
           "db2": {
             "type": "db",
-            "x": 7.14,
-            "y": -2.86,
+            "x": 5,
+            "y": -6,
             "label": "messages B",
             "color": "violet"
           },
           "rep1": {
             "type": "db",
-            "x": 0.36,
-            "y": 14.64,
+            "x": 6.5,
+            "y": 0.5,
             "label": "replica A",
             "color": "red"
           },
           "routeNote": {
             "type": "term",
-            "x": -19.64,
-            "y": 1.79,
+            "x": -15.5,
+            "y": 3,
             "label": "own reads → primary"
           }
         },
@@ -779,60 +779,60 @@
         "entities": {
           "users": {
             "type": "people",
-            "x": -15.71,
-            "y": -11.43,
-            "count": 50000,
+            "x": -6,
+            "y": -7.5,
             "label": "chatters",
-            "color": "green"
+            "color": "green",
+            "count": 50000
           },
           "app": {
             "type": "block",
-            "x": -10.36,
-            "y": -7.5,
+            "x": -6,
+            "y": 2.5,
             "label": "Chat",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "router": {
             "type": "block",
-            "x": -5.36,
-            "y": -2.5,
+            "x": 6,
+            "y": -16,
             "label": "Shard router",
-            "glyph": "route",
-            "color": "amber"
+            "color": "amber",
+            "glyph": "route"
           },
           "db1": {
             "type": "db",
-            "x": -5,
-            "y": 9.29,
+            "x": -3.5,
+            "y": 8,
             "label": "messages A",
             "color": "violet"
           },
           "db2": {
             "type": "db",
-            "x": 7.14,
-            "y": -2.86,
+            "x": 3,
+            "y": -4,
             "label": "messages B",
             "color": "violet"
           },
           "rep1": {
             "type": "db",
-            "x": 0.36,
-            "y": 14.64,
+            "x": 7,
+            "y": 1,
             "label": "replica A",
             "color": "teal"
           },
           "rep2": {
             "type": "db",
-            "x": 12.5,
-            "y": 2.5,
+            "x": 13.5,
+            "y": -10.5,
             "label": "replica B",
             "color": "teal"
           },
           "routeNote": {
             "type": "term",
-            "x": -19.64,
-            "y": 1.79,
+            "x": -19.5,
+            "y": 4,
             "label": "own reads → primary"
           }
         },
@@ -934,74 +934,75 @@
         "entities": {
           "users": {
             "type": "people",
-            "x": -15.71,
-            "y": -11.43,
-            "count": 50000,
+            "x": -2.5,
+            "y": -10,
             "label": "chatters",
-            "color": "green"
+            "color": "green",
+            "count": 50000
           },
           "app": {
             "type": "block",
-            "x": -10.36,
-            "y": -7.5,
+            "x": -2,
+            "y": -1.5,
             "label": "Chat",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "router": {
             "type": "block",
-            "x": -5.36,
-            "y": -2.5,
+            "x": 10,
+            "y": -17.5,
             "label": "Shard router",
-            "glyph": "route",
-            "color": "amber"
+            "color": "amber",
+            "glyph": "route"
           },
           "db1": {
             "type": "db",
-            "x": -5,
-            "y": 9.29,
+            "x": -4,
+            "y": 8.5,
             "label": "messages A",
             "color": "violet"
           },
           "db2": {
             "type": "db",
-            "x": 7.14,
-            "y": -2.86,
+            "x": 8.5,
+            "y": -6.5,
             "label": "messages B",
             "color": "violet"
           },
           "rep1": {
             "type": "db",
-            "x": 0.36,
-            "y": 14.64,
+            "x": 10.5,
+            "y": 1,
             "label": "replica A",
             "color": "teal"
           },
           "rep2": {
             "type": "db",
-            "x": 12.5,
-            "y": 2.5,
+            "x": 20.5,
+            "y": -11,
             "label": "replica B",
             "color": "teal"
           },
           "cost": {
             "type": "card",
-            "x": 25,
-            "y": -0.71,
+            "x": 9.5,
+            "y": 19,
+            "lift": 0,
             "title": "Cross-shard cost",
             "lines": [
               "ask every shard",
               "merge the answers",
               "one slow shard slows all"
             ],
-            "glyph": "scale",
             "color": "paper",
+            "glyph": "scale",
             "dock": "br"
           },
           "routeNote": {
             "type": "term",
-            "x": -19.64,
-            "y": 1.79,
+            "x": -14,
+            "y": 1.5,
             "label": "own reads → primary"
           }
         },
@@ -1100,74 +1101,75 @@
         "entities": {
           "users": {
             "type": "people",
-            "x": -15.71,
-            "y": -11.43,
-            "count": 50000,
+            "x": -2.5,
+            "y": -10,
             "label": "chatters",
-            "color": "green"
+            "color": "green",
+            "count": 50000
           },
           "app": {
             "type": "block",
-            "x": -10.36,
-            "y": -7.5,
+            "x": -2,
+            "y": -1.5,
             "label": "Chat",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "router": {
             "type": "block",
-            "x": -5.36,
-            "y": -2.5,
+            "x": 10,
+            "y": -17.5,
             "label": "Shard router",
-            "glyph": "route",
-            "color": "amber"
+            "color": "amber",
+            "glyph": "route"
           },
           "db1": {
             "type": "db",
-            "x": -5,
-            "y": 9.29,
+            "x": -4,
+            "y": 8.5,
             "label": "messages A",
             "color": "violet"
           },
           "db2": {
             "type": "db",
-            "x": 7.14,
-            "y": -2.86,
+            "x": 8.5,
+            "y": -6.5,
             "label": "messages B",
             "color": "violet"
           },
           "rep1": {
             "type": "db",
-            "x": 0.36,
-            "y": 14.64,
+            "x": 10.5,
+            "y": 1,
             "label": "replica A",
             "color": "teal"
           },
           "rep2": {
             "type": "db",
-            "x": 12.5,
-            "y": 2.5,
+            "x": 20.5,
+            "y": -11,
             "label": "replica B",
             "color": "teal"
           },
           "cost": {
             "type": "card",
-            "x": 25,
-            "y": -0.71,
+            "x": 9.5,
+            "y": 19,
+            "lift": 0,
             "title": "Cross-shard cost",
             "lines": [
               "ask every shard",
               "merge the answers",
               "one slow shard slows all"
             ],
-            "glyph": "scale",
             "color": "paper",
+            "glyph": "scale",
             "dock": "br"
           },
           "routeNote": {
             "type": "term",
-            "x": -19.64,
-            "y": 1.79,
+            "x": -14,
+            "y": 1.5,
             "label": "own reads → primary"
           }
         },

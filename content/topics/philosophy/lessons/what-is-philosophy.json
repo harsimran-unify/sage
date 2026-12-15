@@ -65,22 +65,23 @@
         "entities": {
           "asker": {
             "type": "people",
-            "x": -10.71,
-            "y": -10.71,
+            "x": -10.5,
+            "y": -10.5,
             "label": "the asker",
             "count": 1
           },
           "question": {
             "type": "card",
-            "x": 0,
-            "y": 0,
+            "x": 15.5,
+            "y": 9.5,
+            "lift": 0,
             "title": "What is fairness?",
             "lines": [
               "Two people, one word.",
               "What does it mean here?"
             ],
-            "glyph": "idea",
-            "color": "violet"
+            "color": "violet",
+            "glyph": "idea"
           }
         },
         "links": {
@@ -119,35 +120,37 @@
         "entities": {
           "asker": {
             "type": "people",
-            "x": -10.71,
-            "y": -10.71,
+            "x": -10.5,
+            "y": -10.5,
             "label": "the asker",
             "count": 1
           },
           "question": {
             "type": "card",
-            "x": 0,
-            "y": 0,
+            "x": 15.5,
+            "y": 9.5,
+            "lift": 0,
             "title": "What is fairness?",
             "lines": [
               "Two people, one word.",
               "What does it mean here?"
             ],
-            "glyph": "idea",
-            "color": "violet"
+            "color": "violet",
+            "glyph": "idea"
           },
           "answers": {
             "type": "card",
-            "x": 10.71,
-            "y": 10.71,
+            "x": 27,
+            "y": -1.5,
+            "lift": 0,
             "title": "Quick answers",
             "lines": [
               "It is equality.",
               "It is what people deserve.",
               "It is the law."
             ],
-            "glyph": "chat",
-            "color": "sand"
+            "color": "sand",
+            "glyph": "chat"
           }
         },
         "links": {
@@ -192,40 +195,42 @@
         "entities": {
           "asker": {
             "type": "people",
-            "x": -10.71,
-            "y": -10.71,
+            "x": -10.5,
+            "y": -10.5,
             "label": "the asker",
             "count": 1
           },
           "question": {
             "type": "card",
-            "x": 0,
-            "y": 0,
+            "x": 15.5,
+            "y": 9.5,
+            "lift": 0,
             "title": "What is fairness?",
             "lines": [
               "Two people, one word.",
               "What does it mean here?"
             ],
-            "glyph": "idea",
-            "color": "violet"
+            "color": "violet",
+            "glyph": "idea"
           },
           "answers": {
             "type": "card",
-            "x": 10.71,
-            "y": 10.71,
+            "x": 27,
+            "y": -1.5,
+            "lift": 0,
             "title": "Quick answers",
             "lines": [
               "It is equality.",
               "It is what people deserve.",
               "It is the law."
             ],
-            "glyph": "chat",
-            "color": "sand"
+            "color": "sand",
+            "glyph": "chat"
           },
           "assume": {
             "type": "term",
-            "x": 21.43,
-            "y": 4.29,
+            "x": 2,
+            "y": -5,
             "label": "unstated premise"
           }
         },
@@ -279,46 +284,48 @@
         "entities": {
           "asker": {
             "type": "people",
-            "x": -10.71,
-            "y": -10.71,
+            "x": -10.5,
+            "y": -10.5,
             "label": "the asker",
             "count": 1
           },
           "question": {
             "type": "card",
-            "x": 0,
-            "y": 0,
+            "x": 15.5,
+            "y": 9.5,
+            "lift": 0,
             "title": "What is fairness?",
             "lines": [
               "Two people, one word.",
               "What does it mean here?"
             ],
-            "glyph": "idea",
-            "color": "violet"
+            "color": "violet",
+            "glyph": "idea"
           },
           "answers": {
             "type": "card",
-            "x": 10.71,
-            "y": 10.71,
+            "x": 27,
+            "y": -1.5,
+            "lift": 0,
             "title": "Quick answers",
             "lines": [
               "It is equality.",
               "It is what people deserve.",
               "It is the law."
             ],
-            "glyph": "chat",
-            "color": "sand"
+            "color": "sand",
+            "glyph": "chat"
           },
           "assume": {
             "type": "term",
-            "x": 21.43,
-            "y": 4.29,
+            "x": 2,
+            "y": -5,
             "label": "unstated premise"
           },
           "meaning": {
             "type": "term",
-            "x": 0.36,
-            "y": -16.79,
+            "x": 4,
+            "y": -13,
             "label": "the key word"
           }
         },
@@ -381,52 +388,54 @@
         "entities": {
           "asker": {
             "type": "people",
-            "x": -10.71,
-            "y": -10.71,
+            "x": -10.5,
+            "y": -10.5,
             "label": "the asker",
             "count": 1
           },
           "question": {
             "type": "card",
-            "x": 0,
-            "y": 0,
+            "x": 15.5,
+            "y": 9.5,
+            "lift": 0,
             "title": "What is fairness?",
             "lines": [
               "Two people, one word.",
               "What does it mean here?"
             ],
-            "glyph": "idea",
-            "color": "violet"
+            "color": "violet",
+            "glyph": "idea"
           },
           "answers": {
             "type": "card",
-            "x": 10.71,
-            "y": 10.71,
+            "x": 27,
+            "y": -1.5,
+            "lift": 0,
             "title": "Quick answers",
             "lines": [
               "It is equality.",
               "It is what people deserve.",
               "It is the law."
             ],
-            "glyph": "chat",
-            "color": "sand"
+            "color": "sand",
+            "glyph": "chat"
           },
           "assume": {
             "type": "term",
-            "x": 21.43,
-            "y": 4.29,
+            "x": 2,
+            "y": -5,
             "label": "unstated premise"
           },
           "meaning": {
             "type": "term",
-            "x": 0.36,
-            "y": -16.79,
+            "x": 4,
+            "y": -13,
             "label": "the key word"
           },
           "argument": {
             "type": "term",
-            "x": 15.71,
-            "y": -1.43,
+            "x": 8.5,
+            "y": -8,
             "label": "argument"
           }
         },
@@ -494,58 +503,60 @@
         "entities": {
           "asker": {
             "type": "people",
-            "x": -10.71,
-            "y": -10.71,
+            "x": -9,
+            "y": -10.5,
             "label": "the asker",
             "count": 1
           },
           "question": {
             "type": "card",
-            "x": 0,
-            "y": 0,
+            "x": 15.5,
+            "y": 9.5,
+            "lift": 0,
             "title": "What is fairness?",
             "lines": [
               "Two people, one word.",
               "What does it mean here?"
             ],
-            "glyph": "idea",
-            "color": "violet"
+            "color": "violet",
+            "glyph": "idea"
           },
           "answers": {
             "type": "card",
-            "x": 10.71,
-            "y": 10.71,
+            "x": 27,
+            "y": -1.5,
+            "lift": 0,
             "title": "Quick answers",
             "lines": [
               "It is equality.",
               "It is what people deserve.",
               "It is the law."
             ],
-            "glyph": "chat",
-            "color": "sand"
+            "color": "sand",
+            "glyph": "chat"
           },
           "assume": {
             "type": "term",
-            "x": 21.43,
-            "y": 4.29,
+            "x": 2,
+            "y": -6,
             "label": "unstated premise"
           },
           "meaning": {
             "type": "term",
-            "x": 0.36,
-            "y": -16.79,
+            "x": 4,
+            "y": -13,
             "label": "the key word"
           },
           "argument": {
             "type": "term",
-            "x": 15.71,
-            "y": -1.43,
+            "x": 8.5,
+            "y": -8,
             "label": "argument"
           },
           "limit": {
             "type": "term",
-            "x": -2.5,
-            "y": 14.64,
+            "x": 1,
+            "y": 1,
             "label": "no measurement"
           }
         },
@@ -621,64 +632,66 @@
         "entities": {
           "asker": {
             "type": "people",
-            "x": -10.71,
-            "y": -10.71,
+            "x": -10.5,
+            "y": -10.5,
             "label": "the asker",
             "count": 1
           },
           "question": {
             "type": "card",
-            "x": 0,
-            "y": 0,
+            "x": 15.5,
+            "y": 9.5,
+            "lift": 0,
             "title": "What is fairness?",
             "lines": [
               "Two people, one word.",
               "What does it mean here?"
             ],
-            "glyph": "idea",
-            "color": "violet"
+            "color": "violet",
+            "glyph": "idea"
           },
           "answers": {
             "type": "card",
-            "x": 10.71,
-            "y": 10.71,
+            "x": 27,
+            "y": -1.5,
+            "lift": 0,
             "title": "Quick answers",
             "lines": [
               "It is equality.",
               "It is what people deserve.",
               "It is the law."
             ],
-            "glyph": "chat",
-            "color": "sand"
+            "color": "sand",
+            "glyph": "chat"
           },
           "assume": {
             "type": "term",
-            "x": 21.43,
-            "y": 4.29,
+            "x": 2,
+            "y": -5,
             "label": "unstated premise"
           },
           "meaning": {
             "type": "term",
-            "x": 0.36,
-            "y": -16.79,
+            "x": 4,
+            "y": -13,
             "label": "the key word"
           },
           "argument": {
             "type": "term",
-            "x": 15.71,
-            "y": -1.43,
+            "x": 8.5,
+            "y": -9,
             "label": "argument"
           },
           "limit": {
             "type": "term",
-            "x": -2.5,
-            "y": 14.64,
+            "x": 1,
+            "y": 3,
             "label": "no measurement"
           },
           "loop": {
             "type": "node",
-            "x": 22.86,
-            "y": -5.71,
+            "x": 12,
+            "y": -5.5,
             "label": "again?",
             "glyph": "route"
           }
@@ -761,76 +774,79 @@
         "entities": {
           "asker": {
             "type": "people",
-            "x": -10.71,
-            "y": -10.71,
+            "x": -10.5,
+            "y": -10.5,
             "label": "the asker",
             "count": 1
           },
           "question": {
             "type": "card",
-            "x": 0,
-            "y": 0,
+            "x": 15.5,
+            "y": 9.5,
+            "lift": 0,
             "title": "What is fairness?",
             "lines": [
               "Two people, one word.",
               "What does it mean here?"
             ],
-            "glyph": "idea",
-            "color": "violet"
+            "color": "violet",
+            "glyph": "idea"
           },
           "answers": {
             "type": "card",
-            "x": 10.71,
-            "y": 10.71,
+            "x": 27,
+            "y": -1.5,
+            "lift": 0,
             "title": "Quick answers",
             "lines": [
               "It is equality.",
               "It is what people deserve.",
               "It is the law."
             ],
-            "glyph": "chat",
-            "color": "sand"
+            "color": "sand",
+            "glyph": "chat"
           },
           "assume": {
             "type": "term",
-            "x": 21.43,
-            "y": 4.29,
+            "x": 2,
+            "y": -5,
             "label": "unstated premise"
           },
           "meaning": {
             "type": "term",
-            "x": 0.36,
-            "y": -16.79,
+            "x": 4,
+            "y": -13,
             "label": "the key word"
           },
           "argument": {
             "type": "term",
-            "x": 15.71,
-            "y": -1.43,
+            "x": 9,
+            "y": -9,
             "label": "argument"
           },
           "limit": {
             "type": "term",
-            "x": -2.5,
-            "y": 14.64,
+            "x": 1,
+            "y": 3.5,
             "label": "no measurement"
           },
           "loop": {
             "type": "node",
-            "x": 22.86,
-            "y": -5.71,
+            "x": 13,
+            "y": -5.5,
             "label": "again?",
             "glyph": "route"
           },
           "takeaway": {
             "type": "quote",
-            "x": -14.29,
-            "y": 14.29,
+            "x": 38,
+            "y": -12.5,
+            "lift": 0,
+            "sub": "the lesson's takeaway",
             "lines": [
               "A question made clearer",
               "is already progress."
-            ],
-            "sub": "the lesson's takeaway"
+            ]
           }
         },
         "links": {
@@ -914,37 +930,39 @@
         "entities": {
           "question": {
             "type": "card",
-            "x": 0,
-            "y": 0,
+            "x": 15.5,
+            "y": 9.5,
+            "lift": 0,
             "title": "What is fairness?",
             "lines": [
               "Two people, one word.",
               "What does it mean here?"
             ],
-            "glyph": "idea",
-            "color": "violet"
+            "color": "violet",
+            "glyph": "idea"
           },
           "argument": {
             "type": "term",
-            "x": 15.71,
-            "y": -1.43,
+            "x": 8.5,
+            "y": -8,
             "label": "argument"
           },
           "limit": {
             "type": "term",
-            "x": -2.5,
-            "y": 14.64,
+            "x": 1,
+            "y": 3.5,
             "label": "no measurement"
           },
           "takeaway": {
             "type": "quote",
-            "x": -14.29,
-            "y": 14.29,
+            "x": 38,
+            "y": -12.5,
+            "lift": 0,
+            "sub": "the lesson's takeaway",
             "lines": [
               "A question made clearer",
               "is already progress."
-            ],
-            "sub": "the lesson's takeaway"
+            ]
           }
         },
         "links": {

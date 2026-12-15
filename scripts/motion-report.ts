@@ -24,9 +24,20 @@ for (const slug of dirs) {
         const prevIds = prev ? Object.keys(prev) : [];
         const added = ids.filter((id) => !prevIds.includes(id));
         const removed = prevIds.filter((id) => !ids.includes(id));
-        const changed = ids.filter((id) => prev && ids.includes(id) && JSON.stringify(prev[id]) !== JSON.stringify(entities[id]));
-        const moved = prev
-          ? ids.filter((id) => prev[id] && (prev[id].x !== entities[id].x || prev[id].y !== entities[id].y))
+        const changed = ids.filter((id) => {
+          if (!prev || !ids.includes(id) || !prev[id]) return false;
+          // positions are covered by the mv column — compare content only
+          const a = JSON.stringify({ ...prev[id], x: 0, y: 0 });
+          const b = JSON.stringify({ ...entities[id], x: 0, y: 0 });
+          return a !== b;
+        });
+        const prevSnapshot = prev;
+        const moved = prevSnapshot
+          ? ids.filter((id) => {
+              const p = prevSnapshot[id] as { x?: number; y?: number } | undefined;
+              const e = entities[id];
+              return p && typeof p.x === 'number' && typeof p.y === 'number' && (p.x !== e.x || p.y !== e.y);
+            })
           : [];
         const cards = Object.values(entities).filter((e) => e.type === 'card' || e.type === 'panel' || e.type === 'quote').length;
         const trafficDefault = topic.domain === 'system-design' && ['problem', 'solution', 'technique'].includes(step.chapter);

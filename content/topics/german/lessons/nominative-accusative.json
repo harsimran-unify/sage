@@ -69,21 +69,21 @@
         "entities": {
           "nomZone": {
             "type": "zone",
-            "x": -9.29,
-            "y": 9.29,
-            "w": 300,
-            "h": 160,
+            "x": -9.5,
+            "y": 9.5,
             "label": "nominative — the doer",
-            "color": "green"
+            "color": "green",
+            "w": 300,
+            "h": 160
           },
           "akkZone": {
             "type": "zone",
-            "x": 4.29,
-            "y": -4.29,
-            "w": 300,
-            "h": 160,
+            "x": 4.5,
+            "y": -4.5,
             "label": "accusative — the affected",
-            "color": "amber"
+            "color": "amber",
+            "w": 300,
+            "h": 160
           }
         },
         "links": {},
@@ -115,40 +115,41 @@
         "entities": {
           "nomZone": {
             "type": "zone",
-            "x": -9.29,
-            "y": 9.29,
-            "w": 300,
-            "h": 160,
+            "x": -9.5,
+            "y": 9.5,
             "label": "nominative — the doer",
-            "color": "green"
+            "color": "green",
+            "w": 300,
+            "h": 160
           },
           "akkZone": {
             "type": "zone",
-            "x": 4.29,
-            "y": -4.29,
-            "w": 300,
-            "h": 160,
+            "x": 4.5,
+            "y": -4.5,
             "label": "accusative — the affected",
-            "color": "amber"
+            "color": "amber",
+            "w": 300,
+            "h": 160
           },
           "articles": {
             "type": "card",
-            "x": 3.93,
-            "y": 18.21,
+            "x": 6,
+            "y": 18,
+            "lift": 0,
             "title": "Nominative articles",
-            "glyph": "book",
-            "color": "green",
             "lines": [
               "der Mann",
               "die Frau",
               "das Kind",
               "ein / eine / ein"
-            ]
+            ],
+            "color": "green",
+            "glyph": "book"
           },
           "subject": {
             "type": "term",
-            "x": -9.29,
-            "y": 9.29,
+            "x": -9.5,
+            "y": 9.5,
             "label": "der Mann"
           }
         },
@@ -189,45 +190,46 @@
         "entities": {
           "nomZone": {
             "type": "zone",
-            "x": -9.29,
-            "y": 9.29,
-            "w": 300,
-            "h": 160,
+            "x": -9.5,
+            "y": 9.5,
             "label": "nominative — the doer",
-            "color": "green"
+            "color": "green",
+            "w": 300,
+            "h": 160
           },
           "akkZone": {
             "type": "zone",
-            "x": 4.29,
-            "y": -4.29,
-            "w": 300,
-            "h": 160,
+            "x": 4.5,
+            "y": -4.5,
             "label": "accusative — the affected",
-            "color": "amber"
+            "color": "amber",
+            "w": 300,
+            "h": 160
           },
           "articles": {
             "type": "card",
-            "x": 3.93,
-            "y": 18.21,
+            "x": 6,
+            "y": 18,
+            "lift": 0,
             "title": "der → den",
-            "glyph": "bolt",
-            "color": "amber",
             "lines": [
               "der Mann → den Mann",
               "ein Mann → einen Mann",
               "die / das do not change"
-            ]
+            ],
+            "color": "amber",
+            "glyph": "bolt"
           },
           "subject": {
             "type": "term",
-            "x": -9.29,
-            "y": 9.29,
+            "x": -9.5,
+            "y": 9.5,
             "label": "der Mann"
           },
           "object": {
             "type": "term",
-            "x": 4.29,
-            "y": -4.29,
+            "x": -4,
+            "y": 4,
             "label": "den Apfel"
           }
         },
@@ -274,46 +276,47 @@
         "entities": {
           "nomZone": {
             "type": "zone",
-            "x": -9.29,
-            "y": 9.29,
-            "w": 300,
-            "h": 160,
+            "x": -9.5,
+            "y": 9.5,
             "label": "nominative — the doer",
-            "color": "green"
+            "color": "green",
+            "w": 300,
+            "h": 160
           },
           "akkZone": {
             "type": "zone",
-            "x": 4.29,
-            "y": -4.29,
-            "w": 300,
-            "h": 160,
+            "x": 4.5,
+            "y": -4.5,
             "label": "accusative — the affected",
-            "color": "amber"
+            "color": "amber",
+            "w": 300,
+            "h": 160
           },
           "articles": {
             "type": "card",
-            "x": 3.93,
-            "y": 18.21,
+            "x": 6,
+            "y": 18,
+            "lift": 0,
             "title": "Accusative articles",
-            "glyph": "book",
-            "color": "amber",
             "lines": [
               "den Mann",
               "die Frau",
               "das Kind",
               "einen / eine / ein"
-            ]
+            ],
+            "color": "amber",
+            "glyph": "book"
           },
           "subject": {
             "type": "term",
-            "x": -9.29,
-            "y": 9.29,
+            "x": -9.5,
+            "y": 9.5,
             "label": "der Mann"
           },
           "object": {
             "type": "term",
-            "x": 4.29,
-            "y": -4.29,
+            "x": -4,
+            "y": 4,
             "label": "den Apfel"
           }
         },
@@ -361,52 +364,53 @@
         "entities": {
           "nomZone": {
             "type": "zone",
-            "x": -9.29,
-            "y": 9.29,
-            "w": 300,
-            "h": 160,
+            "x": -9.5,
+            "y": 9.5,
             "label": "nominative — the doer",
-            "color": "green"
+            "color": "green",
+            "w": 300,
+            "h": 160
           },
           "akkZone": {
             "type": "zone",
-            "x": 4.29,
-            "y": -4.29,
-            "w": 300,
-            "h": 160,
+            "x": 4.5,
+            "y": -4.5,
             "label": "accusative — the affected",
-            "color": "amber"
+            "color": "amber",
+            "w": 300,
+            "h": 160
           },
           "articles": {
             "type": "card",
-            "x": 3.93,
-            "y": 18.21,
+            "x": 6,
+            "y": 18,
+            "lift": 0,
             "title": "Accusative articles",
-            "glyph": "book",
-            "color": "amber",
             "lines": [
               "den Mann",
               "die Frau",
               "das Kind",
               "einen / eine / ein"
-            ]
+            ],
+            "color": "amber",
+            "glyph": "book"
           },
           "subject": {
             "type": "term",
-            "x": -9.29,
-            "y": 9.29,
+            "x": -9.5,
+            "y": 9.5,
             "label": "der Mann"
           },
           "object": {
             "type": "term",
-            "x": 4.29,
-            "y": -4.29,
+            "x": -4,
+            "y": 4,
             "label": "den Apfel"
           },
           "verb": {
             "type": "term",
-            "x": -2.5,
-            "y": 2.5,
+            "x": 0.5,
+            "y": -0.5,
             "label": "kauft"
           }
         },
@@ -466,52 +470,53 @@
         "entities": {
           "nomZone": {
             "type": "zone",
-            "x": -9.29,
-            "y": 9.29,
-            "w": 300,
-            "h": 160,
+            "x": -9.5,
+            "y": 9.5,
             "label": "nominative — the doer",
-            "color": "green"
+            "color": "green",
+            "w": 300,
+            "h": 160
           },
           "akkZone": {
             "type": "zone",
-            "x": 4.29,
-            "y": -4.29,
-            "w": 300,
-            "h": 160,
+            "x": 4.5,
+            "y": -4.5,
             "label": "accusative — the affected",
-            "color": "amber"
+            "color": "amber",
+            "w": 300,
+            "h": 160
           },
           "articles": {
             "type": "card",
-            "x": 3.93,
-            "y": 18.21,
+            "x": 6,
+            "y": 18,
+            "lift": 0,
             "title": "Accusative articles",
-            "glyph": "book",
-            "color": "amber",
             "lines": [
               "den Mann",
               "die Frau",
               "das Kind",
               "einen / eine / ein"
-            ]
+            ],
+            "color": "amber",
+            "glyph": "book"
           },
           "subject": {
             "type": "term",
-            "x": -9.29,
-            "y": 9.29,
+            "x": -9.5,
+            "y": 9.5,
             "label": "Die Frau"
           },
           "object": {
             "type": "term",
-            "x": 4.29,
-            "y": -4.29,
+            "x": -4,
+            "y": 4,
             "label": "die Milch"
           },
           "verb": {
             "type": "term",
-            "x": -2.5,
-            "y": 2.5,
+            "x": 0.5,
+            "y": -0.5,
             "label": "kauft"
           }
         },
@@ -570,63 +575,65 @@
         "entities": {
           "nomZone": {
             "type": "zone",
-            "x": -9.29,
-            "y": 9.29,
-            "w": 300,
-            "h": 160,
+            "x": -9.5,
+            "y": 9.5,
             "label": "nominative — the doer",
-            "color": "green"
+            "color": "green",
+            "w": 300,
+            "h": 160
           },
           "akkZone": {
             "type": "zone",
-            "x": 4.29,
-            "y": -4.29,
-            "w": 300,
-            "h": 160,
+            "x": 4.5,
+            "y": -4.5,
             "label": "accusative — the affected",
-            "color": "amber"
+            "color": "amber",
+            "w": 300,
+            "h": 160
           },
           "articles": {
             "type": "card",
-            "x": 3.93,
-            "y": 18.21,
+            "x": 6,
+            "y": 18,
+            "lift": 0,
             "title": "Accusative articles",
-            "glyph": "book",
-            "color": "amber",
             "lines": [
               "den Mann",
               "die Frau",
               "das Kind",
               "einen / eine / ein"
-            ]
+            ],
+            "color": "amber",
+            "glyph": "book"
           },
           "subject": {
             "type": "term",
-            "x": -9.29,
-            "y": 9.29,
+            "x": -9.5,
+            "y": 9.5,
             "label": "Die Frau"
           },
           "object": {
             "type": "term",
-            "x": 4.29,
-            "y": -4.29,
+            "x": -4,
+            "y": 4,
             "label": "die Milch"
           },
           "verb": {
             "type": "term",
-            "x": -2.5,
-            "y": 2.5,
+            "x": 0.5,
+            "y": -0.5,
             "label": "kauft"
           },
           "trick": {
             "type": "quote",
-            "x": -5.71,
-            "y": -14.29,
+            "x": 17.5,
+            "y": 6.5,
+            "lift": 0,
+            "sub": "object first",
             "lines": [
               "Den Mann sieht die Frau.",
               "= The woman sees the man."
             ],
-            "sub": "object first",
             "color": "rose"
           }
         },
@@ -693,77 +700,80 @@
         "entities": {
           "nomZone": {
             "type": "zone",
-            "x": -9.29,
-            "y": 9.29,
-            "w": 300,
-            "h": 160,
+            "x": -9.5,
+            "y": 9.5,
             "label": "nominative — the doer",
-            "color": "green"
+            "color": "green",
+            "w": 300,
+            "h": 160
           },
           "akkZone": {
             "type": "zone",
-            "x": 4.29,
-            "y": -4.29,
-            "w": 300,
-            "h": 160,
+            "x": 4.5,
+            "y": -4.5,
             "label": "accusative — the affected",
-            "color": "amber"
+            "color": "amber",
+            "w": 300,
+            "h": 160
           },
           "articles": {
             "type": "card",
-            "x": 3.93,
-            "y": 18.21,
+            "x": 6,
+            "y": 18,
+            "lift": 0,
             "title": "Accusative articles",
-            "glyph": "book",
-            "color": "amber",
             "lines": [
               "den Mann",
               "die Frau",
               "das Kind",
               "einen / eine / ein"
-            ]
+            ],
+            "color": "amber",
+            "glyph": "book"
           },
           "subject": {
             "type": "term",
-            "x": -9.29,
-            "y": 9.29,
+            "x": -9.5,
+            "y": 9.5,
             "label": "Die Frau"
           },
           "object": {
             "type": "term",
-            "x": 4.29,
-            "y": -4.29,
+            "x": -4,
+            "y": 4,
             "label": "den Apfel"
           },
           "verb": {
             "type": "term",
-            "x": -2.5,
-            "y": 2.5,
+            "x": 0.5,
+            "y": -0.5,
             "label": "kauft"
           },
           "trick": {
             "type": "quote",
-            "x": -5.71,
-            "y": -14.29,
+            "x": 17.5,
+            "y": 6.5,
+            "lift": 0,
+            "sub": "object first",
             "lines": [
               "Den Mann sieht die Frau.",
               "= The woman sees the man."
             ],
-            "sub": "object first",
             "color": "rose"
           },
           "test": {
             "type": "card",
-            "x": -17.14,
-            "y": -2.86,
+            "x": 28.5,
+            "y": -5,
+            "lift": 0,
             "title": "Who / whom test",
-            "glyph": "search",
-            "color": "green",
             "lines": [
               "Who does it? → nominative",
               "Who is affected? → accusative",
               "Ask the verb first"
-            ]
+            ],
+            "color": "green",
+            "glyph": "search"
           }
         },
         "links": {
@@ -836,76 +846,79 @@
         "entities": {
           "nomZone": {
             "type": "zone",
-            "x": -9.29,
-            "y": 9.29,
-            "w": 300,
-            "h": 160,
+            "x": -9.5,
+            "y": 9.5,
             "label": "nominative — the doer",
-            "color": "green"
+            "color": "green",
+            "w": 300,
+            "h": 160
           },
           "akkZone": {
             "type": "zone",
-            "x": 4.29,
-            "y": -4.29,
-            "w": 300,
-            "h": 160,
+            "x": 4.5,
+            "y": -4.5,
             "label": "accusative — the affected",
-            "color": "amber"
+            "color": "amber",
+            "w": 300,
+            "h": 160
           },
           "articles": {
             "type": "card",
-            "x": 3.93,
-            "y": 18.21,
+            "x": 6,
+            "y": 18,
+            "lift": 0,
             "title": "Only one change",
-            "glyph": "check",
-            "color": "green",
             "lines": [
               "der → den",
               "ein → einen",
               "die / das stay the same"
-            ]
+            ],
+            "color": "green",
+            "glyph": "check"
           },
           "subject": {
             "type": "term",
-            "x": -9.29,
-            "y": 9.29,
+            "x": -9.5,
+            "y": 9.5,
             "label": "Die Frau"
           },
           "object": {
             "type": "term",
-            "x": 4.29,
-            "y": -4.29,
+            "x": -4,
+            "y": 4,
             "label": "den / einen"
           },
           "verb": {
             "type": "term",
-            "x": -2.5,
-            "y": 2.5,
+            "x": 0.5,
+            "y": -0.5,
             "label": "kauft"
           },
           "trick": {
             "type": "quote",
-            "x": -5.71,
-            "y": -14.29,
+            "x": 17.5,
+            "y": 6.5,
+            "lift": 0,
+            "sub": "object first",
             "lines": [
               "Den Mann sieht die Frau.",
               "= The woman sees the man."
             ],
-            "sub": "object first",
             "color": "rose"
           },
           "test": {
             "type": "card",
-            "x": -17.14,
-            "y": -2.86,
+            "x": 28.5,
+            "y": -5,
+            "lift": 0,
             "title": "Who / whom test",
-            "glyph": "search",
-            "color": "green",
             "lines": [
               "Who does it? → nominative",
               "Who is affected? → accusative",
               "Ask the verb first"
-            ]
+            ],
+            "color": "green",
+            "glyph": "search"
           }
         },
         "links": {
@@ -974,76 +987,79 @@
         "entities": {
           "nomZone": {
             "type": "zone",
-            "x": -9.29,
-            "y": 9.29,
-            "w": 300,
-            "h": 160,
+            "x": -9.5,
+            "y": 9.5,
             "label": "nominative — the doer",
-            "color": "green"
+            "color": "green",
+            "w": 300,
+            "h": 160
           },
           "akkZone": {
             "type": "zone",
-            "x": 4.29,
-            "y": -4.29,
-            "w": 300,
-            "h": 160,
+            "x": 4.5,
+            "y": -4.5,
             "label": "accusative — the affected",
-            "color": "amber"
+            "color": "amber",
+            "w": 300,
+            "h": 160
           },
           "articles": {
             "type": "card",
-            "x": 3.93,
-            "y": 18.21,
+            "x": 6,
+            "y": 18,
+            "lift": 0,
             "title": "Only one change",
-            "glyph": "check",
-            "color": "green",
             "lines": [
               "der → den",
               "ein → einen",
               "die / das stay the same"
-            ]
+            ],
+            "color": "green",
+            "glyph": "check"
           },
           "subject": {
             "type": "term",
-            "x": -9.29,
-            "y": 9.29,
+            "x": -9.5,
+            "y": 9.5,
             "label": "Die Frau"
           },
           "object": {
             "type": "term",
-            "x": 4.29,
-            "y": -4.29,
+            "x": -4,
+            "y": 4,
             "label": "den / einen"
           },
           "verb": {
             "type": "term",
-            "x": -2.5,
-            "y": 2.5,
+            "x": 0.5,
+            "y": -0.5,
             "label": "kauft"
           },
           "trick": {
             "type": "quote",
-            "x": -5.71,
-            "y": -14.29,
+            "x": 17.5,
+            "y": 6.5,
+            "lift": 0,
+            "sub": "object first",
             "lines": [
               "Den Mann sieht die Frau.",
               "= The woman sees the man."
             ],
-            "sub": "object first",
             "color": "rose"
           },
           "test": {
             "type": "card",
-            "x": -17.14,
-            "y": -2.86,
+            "x": 28.5,
+            "y": -5,
+            "lift": 0,
             "title": "Who / whom test",
-            "glyph": "search",
-            "color": "green",
             "lines": [
               "Who does it? → nominative",
               "Who is affected? → accusative",
               "Ask the verb first"
-            ]
+            ],
+            "color": "green",
+            "glyph": "search"
           }
         },
         "links": {

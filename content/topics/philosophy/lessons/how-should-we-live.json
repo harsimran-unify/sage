@@ -61,23 +61,24 @@
         "entities": {
           "you": {
             "type": "people",
-            "x": -10.71,
-            "y": -10.71,
+            "x": -10.5,
+            "y": -10.5,
             "label": "you",
             "count": 1
           },
           "choice": {
             "type": "card",
-            "x": 0,
-            "y": 0,
+            "x": 14,
+            "y": 13.5,
+            "lift": 0,
             "title": "Saturday",
             "lines": [
               "A promise to a friend.",
               "A dream interview.",
               "Same morning."
             ],
-            "glyph": "clock",
-            "color": "sand"
+            "color": "sand",
+            "glyph": "clock"
           }
         },
         "links": {
@@ -116,28 +117,29 @@
         "entities": {
           "you": {
             "type": "people",
-            "x": -10.71,
-            "y": -10.71,
+            "x": -10.5,
+            "y": -10.5,
             "label": "you",
             "count": 1
           },
           "choice": {
             "type": "card",
-            "x": 0,
-            "y": 0,
+            "x": 14,
+            "y": 13.5,
+            "lift": 0,
             "title": "Saturday",
             "lines": [
               "A promise to a friend.",
               "A dream interview.",
               "Same morning."
             ],
-            "glyph": "clock",
-            "color": "sand"
+            "color": "sand",
+            "glyph": "clock"
           },
           "pull": {
             "type": "term",
-            "x": -8.57,
-            "y": 8.57,
+            "x": -9,
+            "y": 1.5,
             "label": "promise vs outcome"
           }
         },
@@ -184,34 +186,35 @@
         "entities": {
           "you": {
             "type": "people",
-            "x": -10.71,
-            "y": -10.71,
+            "x": -10.5,
+            "y": -10.5,
             "label": "you",
             "count": 1
           },
           "choice": {
             "type": "card",
-            "x": 0,
-            "y": 0,
+            "x": 14,
+            "y": 13.5,
+            "lift": 0,
             "title": "Saturday",
             "lines": [
               "A promise to a friend.",
               "A dream interview.",
               "Same morning."
             ],
-            "glyph": "clock",
-            "color": "sand"
+            "color": "sand",
+            "glyph": "clock"
           },
           "pull": {
             "type": "term",
-            "x": -8.57,
-            "y": 8.57,
+            "x": -7,
+            "y": 2,
             "label": "promise vs outcome"
           },
           "virtue": {
             "type": "term",
-            "x": -6.43,
-            "y": -6.43,
+            "x": -7,
+            "y": -5.5,
             "label": "virtue"
           }
         },
@@ -264,40 +267,41 @@
         "entities": {
           "you": {
             "type": "people",
-            "x": -10.71,
-            "y": -10.71,
+            "x": -10.5,
+            "y": -10.5,
             "label": "you",
             "count": 1
           },
           "choice": {
             "type": "card",
-            "x": 0,
-            "y": 0,
+            "x": 14,
+            "y": 13.5,
+            "lift": 0,
             "title": "Saturday",
             "lines": [
               "A promise to a friend.",
               "A dream interview.",
               "Same morning."
             ],
-            "glyph": "clock",
-            "color": "sand"
+            "color": "sand",
+            "glyph": "clock"
           },
           "pull": {
             "type": "term",
-            "x": -8.57,
-            "y": 8.57,
+            "x": -6,
+            "y": 3.5,
             "label": "promise vs outcome"
           },
           "virtue": {
             "type": "term",
-            "x": -6.43,
-            "y": -6.43,
+            "x": -6,
+            "y": -5,
             "label": "virtue"
           },
           "duty": {
             "type": "term",
-            "x": -16.43,
-            "y": 6.43,
+            "x": -12,
+            "y": -2,
             "label": "duty"
           }
         },
@@ -358,46 +362,47 @@
         "entities": {
           "you": {
             "type": "people",
-            "x": -10.71,
-            "y": -10.71,
+            "x": -10.5,
+            "y": -10,
             "label": "you",
             "count": 1
           },
           "choice": {
             "type": "card",
-            "x": 0,
-            "y": 0,
+            "x": 14,
+            "y": 13.5,
+            "lift": 0,
             "title": "Saturday",
             "lines": [
               "A promise to a friend.",
               "A dream interview.",
               "Same morning."
             ],
-            "glyph": "clock",
-            "color": "sand"
+            "color": "sand",
+            "glyph": "clock"
           },
           "pull": {
             "type": "term",
-            "x": -8.57,
-            "y": 8.57,
+            "x": -6,
+            "y": 3.5,
             "label": "promise vs outcome"
           },
           "virtue": {
             "type": "term",
-            "x": -6.43,
-            "y": -6.43,
+            "x": -6,
+            "y": -5,
             "label": "virtue"
           },
           "duty": {
             "type": "term",
-            "x": -16.43,
-            "y": 6.43,
+            "x": -15,
+            "y": -0.5,
             "label": "duty"
           },
           "consequence": {
             "type": "term",
-            "x": 5.71,
-            "y": 8.57,
+            "x": -2.5,
+            "y": -1,
             "label": "consequences"
           }
         },
@@ -464,52 +469,53 @@
         "entities": {
           "you": {
             "type": "people",
-            "x": -10.71,
-            "y": -10.71,
+            "x": -10.5,
+            "y": -10.5,
             "label": "you",
             "count": 1
           },
           "choice": {
             "type": "card",
-            "x": 0,
-            "y": 0,
+            "x": 14,
+            "y": 13.5,
+            "lift": 0,
             "title": "Saturday",
             "lines": [
               "A promise to a friend.",
               "A dream interview.",
               "Same morning."
             ],
-            "glyph": "clock",
-            "color": "sand"
+            "color": "sand",
+            "glyph": "clock"
           },
           "pull": {
             "type": "term",
-            "x": -8.57,
-            "y": 8.57,
+            "x": -6,
+            "y": 4.5,
             "label": "promise vs outcome"
           },
           "virtue": {
             "type": "term",
-            "x": -6.43,
-            "y": -6.43,
+            "x": -6,
+            "y": -5,
             "label": "virtue"
           },
           "duty": {
             "type": "term",
-            "x": -16.43,
-            "y": 6.43,
+            "x": -13,
+            "y": -0.5,
             "label": "duty"
           },
           "consequence": {
             "type": "term",
-            "x": 5.71,
-            "y": 8.57,
+            "x": 1,
+            "y": 1.5,
             "label": "consequences"
           },
           "clash": {
             "type": "node",
-            "x": 14.29,
-            "y": -5.71,
+            "x": 3,
+            "y": -8,
             "label": "clash",
             "glyph": "bolt"
           }
@@ -598,59 +604,60 @@
         "entities": {
           "you": {
             "type": "people",
-            "x": -10.71,
-            "y": -10.71,
+            "x": -10.5,
+            "y": -10.5,
             "label": "you",
             "count": 1
           },
           "choice": {
             "type": "card",
-            "x": 0,
-            "y": 0,
+            "x": 14,
+            "y": 13.5,
+            "lift": 0,
             "title": "Saturday",
             "lines": [
               "A promise to a friend.",
               "A dream interview.",
               "Same morning."
             ],
-            "glyph": "clock",
-            "color": "sand"
+            "color": "sand",
+            "glyph": "clock"
           },
           "pull": {
             "type": "term",
-            "x": -8.57,
-            "y": 8.57,
+            "x": -6,
+            "y": 4,
             "label": "promise vs outcome"
           },
           "virtue": {
             "type": "term",
-            "x": -6.43,
-            "y": -6.43,
+            "x": -6,
+            "y": -5,
             "label": "virtue"
           },
           "duty": {
             "type": "term",
-            "x": -16.43,
-            "y": 6.43,
+            "x": -12.5,
+            "y": -0.5,
             "label": "duty"
           },
           "consequence": {
             "type": "term",
-            "x": 5.71,
-            "y": 8.57,
+            "x": -2,
+            "y": 1,
             "label": "consequences"
           },
           "clash": {
             "type": "node",
-            "x": 14.29,
-            "y": -5.71,
+            "x": 2,
+            "y": -9.5,
             "label": "clash",
             "glyph": "bolt"
           },
           "cost": {
             "type": "term",
-            "x": 18.93,
-            "y": -1.07,
+            "x": 2,
+            "y": -2,
             "label": "each lens costs"
           }
         },
@@ -744,73 +751,75 @@
         "entities": {
           "you": {
             "type": "people",
-            "x": -10.71,
-            "y": -10.71,
+            "x": -10.5,
+            "y": -10.5,
             "label": "you",
             "count": 1
           },
           "choice": {
             "type": "card",
-            "x": 0,
-            "y": 0,
+            "x": 14,
+            "y": 13.5,
+            "lift": 0,
             "title": "Saturday",
             "lines": [
               "A promise to a friend.",
               "A dream interview.",
               "Same morning."
             ],
-            "glyph": "clock",
-            "color": "sand"
+            "color": "sand",
+            "glyph": "clock"
           },
           "pull": {
             "type": "term",
-            "x": -8.57,
-            "y": 8.57,
+            "x": -8,
+            "y": 3,
             "label": "promise vs outcome"
           },
           "virtue": {
             "type": "term",
-            "x": -6.43,
-            "y": -6.43,
+            "x": -6,
+            "y": -5,
             "label": "virtue"
           },
           "duty": {
             "type": "term",
-            "x": -16.43,
-            "y": 6.43,
+            "x": -15,
+            "y": -0.5,
             "label": "duty"
           },
           "consequence": {
             "type": "term",
-            "x": 5.71,
-            "y": 8.57,
+            "x": -1,
+            "y": 0.5,
             "label": "consequences"
           },
           "clash": {
             "type": "node",
-            "x": 14.29,
-            "y": -5.71,
+            "x": 8,
+            "y": -8.5,
             "label": "clash",
             "glyph": "bolt"
           },
           "cost": {
             "type": "term",
-            "x": 18.93,
-            "y": -1.07,
+            "x": 7.5,
+            "y": 0.5,
             "label": "each lens costs"
           },
           "verdict": {
             "type": "card",
-            "x": -19.29,
-            "y": 19.29,
+            "x": 25.5,
+            "y": 1.5,
+            "lift": 0,
             "title": "A workable procedure",
             "lines": [
               "1. Ask all three.",
               "2. Rank the values.",
               "3. Act and own it."
             ],
-            "glyph": "check",
-            "color": "violet"
+            "color": "violet",
+            "glyph": "check"
           }
         },
         "links": {
@@ -899,61 +908,63 @@
         "entities": {
           "you": {
             "type": "people",
-            "x": -10.71,
-            "y": -10.71,
+            "x": -10.5,
+            "y": -10.5,
             "label": "you",
             "count": 1
           },
           "choice": {
             "type": "card",
-            "x": 0,
-            "y": 0,
+            "x": 14,
+            "y": 13.5,
+            "lift": 0,
             "title": "Saturday",
             "lines": [
               "A promise to a friend.",
               "A dream interview.",
               "Same morning."
             ],
-            "glyph": "clock",
-            "color": "sand"
+            "color": "sand",
+            "glyph": "clock"
           },
           "virtue": {
             "type": "term",
-            "x": -6.43,
-            "y": -6.43,
+            "x": -6,
+            "y": -5,
             "label": "virtue"
           },
           "duty": {
             "type": "term",
-            "x": -16.43,
-            "y": 6.43,
+            "x": -13,
+            "y": -0.5,
             "label": "duty"
           },
           "consequence": {
             "type": "term",
-            "x": 5.71,
-            "y": 8.57,
+            "x": 0,
+            "y": 0.5,
             "label": "consequences"
           },
           "clash": {
             "type": "node",
-            "x": 14.29,
-            "y": -5.71,
+            "x": 4.5,
+            "y": -8.5,
             "label": "clash",
             "glyph": "bolt"
           },
           "verdict": {
             "type": "card",
-            "x": -19.29,
-            "y": 19.29,
+            "x": 25.5,
+            "y": 1.5,
+            "lift": 0,
             "title": "A workable procedure",
             "lines": [
               "1. Ask all three.",
               "2. Rank the values.",
               "3. Act and own it."
             ],
-            "glyph": "check",
-            "color": "violet"
+            "color": "violet",
+            "glyph": "check"
           }
         },
         "links": {

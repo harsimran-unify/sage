@@ -75,27 +75,27 @@
         "entities": {
           "users": {
             "type": "people",
-            "x": -15.71,
-            "y": -10,
-            "count": 15000,
+            "x": 11,
+            "y": -25,
             "label": "buyers",
-            "color": "green"
+            "color": "green",
+            "count": 15000
           },
           "app": {
             "type": "block",
-            "x": -10,
-            "y": -7.14,
+            "x": 11,
+            "y": -15.5,
             "label": "Checkout",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "email": {
             "type": "block",
-            "x": 5,
-            "y": 7.86,
+            "x": 17.5,
+            "y": -12.5,
             "label": "Email provider",
-            "glyph": "globe",
-            "color": "violet"
+            "color": "violet",
+            "glyph": "globe"
           }
         },
         "links": {
@@ -151,27 +151,27 @@
         "entities": {
           "users": {
             "type": "people",
-            "x": -15.71,
-            "y": -10,
-            "count": 15000,
+            "x": 3.5,
+            "y": -16.5,
             "label": "buyers",
-            "color": "green"
+            "color": "green",
+            "count": 15000
           },
           "app": {
             "type": "block",
-            "x": -10,
-            "y": -7.14,
+            "x": 3.5,
+            "y": -7,
             "label": "Checkout",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "email": {
             "type": "block",
-            "x": 5,
-            "y": 7.86,
+            "x": 9,
+            "y": -3.5,
             "label": "Email provider",
-            "glyph": "globe",
             "color": "red",
+            "glyph": "globe",
             "tags": [
               {
                 "text": "8 s per call",
@@ -234,39 +234,39 @@
         "entities": {
           "users": {
             "type": "people",
-            "x": -15.71,
-            "y": -10,
-            "count": 15000,
+            "x": 3,
+            "y": -17.5,
             "label": "buyers",
-            "color": "green"
+            "color": "green",
+            "count": 15000
           },
           "app": {
             "type": "block",
-            "x": -10,
-            "y": -7.14,
+            "x": 3,
+            "y": -7,
             "label": "Checkout",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "queue": {
             "type": "queue",
-            "x": -5,
-            "y": -2.14,
+            "x": 10.5,
+            "y": -14.5,
             "label": "receipts",
+            "color": "orange",
             "items": [
               "job",
               "job",
               "job"
-            ],
-            "color": "orange"
+            ]
           },
           "email": {
             "type": "block",
-            "x": 5,
-            "y": 7.86,
+            "x": 9,
+            "y": -3.5,
             "label": "Email provider",
-            "glyph": "globe",
-            "color": "violet"
+            "color": "violet",
+            "glyph": "globe"
           }
         },
         "links": {
@@ -321,46 +321,46 @@
         "entities": {
           "users": {
             "type": "people",
-            "x": -15.71,
-            "y": -10,
-            "count": 15000,
+            "x": 3,
+            "y": -17,
             "label": "buyers",
-            "color": "green"
+            "color": "green",
+            "count": 15000
           },
           "app": {
             "type": "block",
-            "x": -10,
-            "y": -7.14,
+            "x": 3,
+            "y": -7,
             "label": "Checkout",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "queue": {
             "type": "queue",
-            "x": -5,
-            "y": -2.14,
+            "x": 12,
+            "y": -15.5,
             "label": "receipts",
+            "color": "orange",
             "items": [
               "job",
               "job"
-            ],
-            "color": "orange"
+            ]
           },
           "worker": {
             "type": "block",
-            "x": 0,
-            "y": 2.86,
+            "x": -8,
+            "y": 0,
             "label": "Worker",
-            "glyph": "gear",
-            "color": "amber"
+            "color": "amber",
+            "glyph": "gear"
           },
           "email": {
             "type": "block",
-            "x": 5,
-            "y": 7.86,
+            "x": 9,
+            "y": -3.5,
             "label": "Email provider",
-            "glyph": "globe",
-            "color": "violet"
+            "color": "violet",
+            "glyph": "globe"
           }
         },
         "links": {
@@ -430,46 +430,46 @@
         "entities": {
           "users": {
             "type": "people",
-            "x": -15.71,
-            "y": -10,
-            "count": 15000,
+            "x": 3,
+            "y": -15.5,
             "label": "buyers",
-            "color": "green"
+            "color": "green",
+            "count": 15000
           },
           "app": {
             "type": "block",
-            "x": -10,
-            "y": -7.14,
+            "x": 3,
+            "y": -6.5,
             "label": "Checkout",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "queue": {
             "type": "queue",
-            "x": -5,
-            "y": -2.14,
+            "x": 12.5,
+            "y": -15,
             "label": "receipts",
+            "color": "orange",
             "items": [
               "job",
               "job"
-            ],
-            "color": "orange"
+            ]
           },
           "worker": {
             "type": "block",
-            "x": 0,
-            "y": 2.86,
+            "x": -9.5,
+            "y": -0.5,
             "label": "Worker",
-            "glyph": "gear",
-            "color": "amber"
+            "color": "amber",
+            "glyph": "gear"
           },
           "email": {
             "type": "block",
-            "x": 5,
-            "y": 7.86,
+            "x": 9,
+            "y": -3.5,
             "label": "Email provider",
-            "glyph": "globe",
             "color": "red",
+            "glyph": "globe",
             "tags": [
               {
                 "text": "20% errors",
@@ -519,12 +519,12 @@
             ],
             "rate": 1.6,
             "kind": "heavy",
-            "bounce": true,
             "pattern": [
               "heavy",
               "heavy",
               "ping"
-            ]
+            ],
+            "bounce": true
           }
         ]
       }
@@ -554,51 +554,51 @@
         "entities": {
           "users": {
             "type": "people",
-            "x": -15.71,
-            "y": -10,
-            "count": 15000,
+            "x": 2.5,
+            "y": -17.5,
             "label": "buyers",
-            "color": "green"
+            "color": "green",
+            "count": 15000
           },
           "app": {
             "type": "block",
-            "x": -10,
-            "y": -7.14,
+            "x": 2.5,
+            "y": -6.5,
             "label": "Checkout",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "queue": {
             "type": "queue",
-            "x": -5,
-            "y": -2.14,
+            "x": 12,
+            "y": -16,
             "label": "receipts",
+            "color": "orange",
             "items": [
               "job",
               "job"
-            ],
-            "color": "orange"
+            ]
           },
           "worker": {
             "type": "block",
-            "x": 0,
-            "y": 2.86,
+            "x": -12,
+            "y": 0.5,
             "label": "Worker",
-            "glyph": "gear",
-            "color": "amber"
+            "color": "amber",
+            "glyph": "gear"
           },
           "email": {
             "type": "block",
-            "x": 5,
-            "y": 7.86,
+            "x": 9,
+            "y": -3.5,
             "label": "Email provider",
-            "glyph": "globe",
-            "color": "violet"
+            "color": "violet",
+            "glyph": "globe"
           },
           "backoff": {
             "type": "term",
-            "x": -18.57,
-            "y": 1.43,
+            "x": -6.5,
+            "y": -10,
             "label": "exponential backoff"
           }
         },
@@ -674,38 +674,38 @@
         "entities": {
           "users": {
             "type": "people",
-            "x": -15.71,
-            "y": -10,
-            "count": 15000,
+            "x": 2,
+            "y": -16,
             "label": "buyers",
-            "color": "green"
+            "color": "green",
+            "count": 15000
           },
           "app": {
             "type": "block",
-            "x": -10,
-            "y": -7.14,
+            "x": 2,
+            "y": -6.5,
             "label": "Checkout",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "queue": {
             "type": "queue",
-            "x": -5,
-            "y": -2.14,
+            "x": 11,
+            "y": -15,
             "label": "receipts",
+            "color": "orange",
             "items": [
               "job",
               "job"
-            ],
-            "color": "orange"
+            ]
           },
           "worker": {
             "type": "block",
-            "x": 0,
-            "y": 2.86,
+            "x": -11.5,
+            "y": 0.5,
             "label": "Worker",
-            "glyph": "gear",
             "color": "amber",
+            "glyph": "gear",
             "tags": [
               {
                 "text": "retry 1s · 2s · 4s",
@@ -715,30 +715,31 @@
           },
           "email": {
             "type": "block",
-            "x": 5,
-            "y": 7.86,
+            "x": 9,
+            "y": -3.5,
             "label": "Email provider",
-            "glyph": "globe",
-            "color": "violet"
+            "color": "violet",
+            "glyph": "globe"
           },
           "backoff": {
             "type": "term",
-            "x": -18.57,
-            "y": 1.43,
+            "x": -13.5,
+            "y": -8.5,
             "label": "exponential backoff"
           },
           "once": {
             "type": "card",
-            "x": -15.71,
-            "y": 15.71,
+            "x": 7.5,
+            "y": 15,
+            "lift": 0,
             "title": "At-least-once",
             "lines": [
               "a send may repeat",
               "the receiver must dedupe",
               "a key makes that possible"
             ],
-            "glyph": "book",
             "color": "paper",
+            "glyph": "book",
             "dock": "br"
           }
         },
@@ -814,38 +815,38 @@
         "entities": {
           "users": {
             "type": "people",
-            "x": -15.71,
-            "y": -10,
-            "count": 15000,
+            "x": -0.5,
+            "y": -15,
             "label": "buyers",
-            "color": "green"
+            "color": "green",
+            "count": 15000
           },
           "app": {
             "type": "block",
-            "x": -10,
-            "y": -7.14,
+            "x": 1.5,
+            "y": -6.5,
             "label": "Checkout",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "queue": {
             "type": "queue",
-            "x": -5,
-            "y": -2.14,
+            "x": 11,
+            "y": -17,
             "label": "receipts",
+            "color": "orange",
             "items": [
               "job",
               "job"
-            ],
-            "color": "orange"
+            ]
           },
           "worker": {
             "type": "block",
-            "x": 0,
-            "y": 2.86,
+            "x": -12.5,
+            "y": 0.5,
             "label": "Worker",
-            "glyph": "gear",
             "color": "amber",
+            "glyph": "gear",
             "tags": [
               {
                 "text": "idempotent",
@@ -855,42 +856,43 @@
           },
           "email": {
             "type": "block",
-            "x": 5,
-            "y": 7.86,
+            "x": 7.5,
+            "y": -2.5,
             "label": "Email provider",
-            "glyph": "globe",
-            "color": "violet"
+            "color": "violet",
+            "glyph": "globe"
           },
           "backoff": {
             "type": "term",
-            "x": -18.57,
-            "y": 1.43,
+            "x": -16,
+            "y": -7.5,
             "label": "exponential backoff"
           },
           "once": {
             "type": "card",
-            "x": -15.71,
-            "y": 15.71,
+            "x": 7.5,
+            "y": 15,
+            "lift": 0,
             "title": "At-least-once",
             "lines": [
               "a send may repeat",
               "the receiver must dedupe",
               "a key makes that possible"
             ],
-            "glyph": "book",
             "color": "paper",
+            "glyph": "book",
             "dock": "br"
           },
           "dlq": {
             "type": "queue",
-            "x": 13.57,
-            "y": -0.71,
+            "x": 13.5,
+            "y": -10,
             "label": "dead letters",
+            "color": "gray",
             "items": [
               "job",
               "job"
-            ],
-            "color": "gray"
+            ]
           }
         },
         "links": {
@@ -961,38 +963,38 @@
         "entities": {
           "users": {
             "type": "people",
-            "x": -15.71,
-            "y": -10,
-            "count": 15000,
+            "x": 1.5,
+            "y": -15.5,
             "label": "buyers",
-            "color": "green"
+            "color": "green",
+            "count": 15000
           },
           "app": {
             "type": "block",
-            "x": -10,
-            "y": -7.14,
+            "x": 2.5,
+            "y": -6.5,
             "label": "Checkout",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "queue": {
             "type": "queue",
-            "x": -5,
-            "y": -2.14,
+            "x": 11.5,
+            "y": -16,
             "label": "receipts",
+            "color": "orange",
             "items": [
               "job",
               "job"
-            ],
-            "color": "orange"
+            ]
           },
           "worker": {
             "type": "block",
-            "x": 0,
-            "y": 2.86,
+            "x": -12,
+            "y": 0.5,
             "label": "Worker",
-            "glyph": "gear",
             "color": "amber",
+            "glyph": "gear",
             "tags": [
               {
                 "text": "idempotent",
@@ -1002,42 +1004,43 @@
           },
           "email": {
             "type": "block",
-            "x": 5,
-            "y": 7.86,
+            "x": 9,
+            "y": -3.5,
             "label": "Email provider",
-            "glyph": "globe",
-            "color": "violet"
+            "color": "violet",
+            "glyph": "globe"
           },
           "backoff": {
             "type": "term",
-            "x": -18.57,
-            "y": 1.43,
+            "x": -14,
+            "y": -7.5,
             "label": "exponential backoff"
           },
           "once": {
             "type": "card",
-            "x": -15.71,
-            "y": 15.71,
+            "x": 7.5,
+            "y": 15,
+            "lift": 0,
             "title": "At-least-once",
             "lines": [
               "a send may repeat",
               "the receiver must dedupe",
               "a key makes that possible"
             ],
-            "glyph": "book",
             "color": "paper",
+            "glyph": "book",
             "dock": "br"
           },
           "dlq": {
             "type": "queue",
-            "x": 13.57,
-            "y": -0.71,
+            "x": 16.5,
+            "y": -11,
             "label": "dead letters",
+            "color": "gray",
             "items": [
               "job",
               "job"
-            ],
-            "color": "gray"
+            ]
           }
         },
         "links": {

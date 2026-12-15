@@ -40,7 +40,8 @@ function pct(v: number): string {
 
 async function processLesson(slug: string, file: string): Promise<{ changed: boolean; moved: number }> {
   const filePath = path.join(ROOT, slug, 'lessons', file);
-  const parsed = LessonSchema.safeParse(JSON.parse(await readFile(filePath, 'utf8')));
+  const raw = await readFile(filePath, 'utf8');
+  const parsed = LessonSchema.safeParse(JSON.parse(raw));
   if (!parsed.success) {
     console.log(`! ${slug}/${file}: schema errors, skipping (run validate)`);
     return { changed: false, moved: 0 };
@@ -49,7 +50,21 @@ async function processLesson(slug: string, file: string): Promise<{ changed: boo
   const scenes: Scene[] = lesson.steps.map((s) => s.scene);
   const layout: LessonLayout = solveLesson(scenes);
 
-  const changed = layout.steps.some((s) => s.moved.length > 0);
+  // "Would change" means the solved positions differ from what the file holds —
+  // this is what makes re-running on already-laid-out content a no-op.
+  // Off-grid coordinates (legacy fractions, rail rounding) also count: the
+  // solver snaps everything it writes, so one apply normalizes them.
+  let fileChanged = false;
+  layout.steps.forEach((s, i) => {
+    const solution = new Map(s.positions.map((p) => [p.id, p]));
+    for (const [id, spec] of Object.entries(lesson.steps[i].scene.entities)) {
+      const p = solution.get(id);
+      if (p && (p.x !== spec.x || p.y !== spec.y)) fileChanged = true;
+      if (!p && (Math.abs(spec.x * 2) % 1 > 1e-6 || Math.abs(spec.y * 2) % 1 > 1e-6)) fileChanged = true; // docked: snap-only
+    }
+  });
+
+  const changed = fileChanged;
   console.log(`\n## ${slug} / ${lesson.id} — ${lesson.steps.length} steps${changed ? '' : '  (already clean)'}`);
   layout.steps.forEach((s, i) => {
     const chapter = lesson.steps[i].chapter.padEnd(9);
@@ -63,6 +78,8 @@ async function processLesson(slug: string, file: string): Promise<{ changed: boo
     ];
     if (s.moved.length) parts.push(`moved ${s.moved.length} [${fmtMoves(s.moved)}]`);
     if (s.aligned.length) parts.push(`aligned ${s.aligned.map((a) => `${a.link}(${a.movedId}.${a.axis})`).join(' ')}`);
+    const alignable = s.before.offAxis.filter((o) => o.fix && o.fix.units <= 1.6);
+    if (alignable.length) parts.push(`alignable: ${alignable.map((o) => `${o.id}→${o.fix!.id}.${o.fix!.axis}(~${o.fix!.units}u)`).join(' ')}`);
     if (s.after.overlaps.length) parts.push(`OVERLAP ${s.after.overlaps.map((o) => `${o.a}/${o.b}`).join(' ')}`);
     if (s.after.strays.length) parts.push(`still stray: ${s.after.strays.map((x) => x.id).join(', ')}`);
     console.log(`  ${String(i + 1).padStart(2)} ${chapter} ${parts.join('  ')}`);
@@ -70,20 +87,28 @@ async function processLesson(slug: string, file: string): Promise<{ changed: boo
   });
 
   if (write && changed) {
+    // Back up the ORIGINAL bytes before mutating anything — a backup of the
+    // new state would defeat its only purpose.
+    const backupDir = path.join(BACKUP, slug);
+    await mkdir(backupDir, { recursive: true });
+    await writeFile(path.join(backupDir, file), raw, 'utf8');
+    const half = (v: number) => Math.round(v * 2) / 2;
     for (const [i, step] of lesson.steps.entries()) {
       const solution = new Map(layout.steps[i].positions.map((p) => [p.id, p]));
       for (const [id, spec] of Object.entries(step.scene.entities)) {
         const p = solution.get(id);
-        if (!p) continue; // docked entities are never touched
+        if (!p) {
+          // docked entities are never re-laid-out; just normalize their grid
+          spec.x = half(spec.x);
+          spec.y = half(spec.y);
+          continue;
+        }
         spec.x = p.x;
         spec.y = p.y;
       }
     }
-    const backupDir = path.join(BACKUP, slug);
-    await mkdir(backupDir, { recursive: true });
-    await writeFile(path.join(backupDir, file), `${JSON.stringify(lesson, null, 2)}\n`, 'utf8');
     await writeFile(filePath, `${JSON.stringify(lesson, null, 2)}\n`, 'utf8');
-    console.log(`  → written (backup at .animation-audit/layout-backup/${slug}/${file})`);
+    console.log(`  → written (original backed up at .animation-audit/layout-backup/${slug}/${file})`);
   }
   return { changed, moved: layout.totalMoved };
 }

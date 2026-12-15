@@ -37,11 +37,13 @@ function shadow(cx: number, cy: number, rx: number, ry: number): string {
   return `<ellipse class="ent-shadow" cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#1d1b18" opacity=".07"/>`;
 }
 
-function textWidth(text: string, size: number): number {
+/** Approximate rendered text width. Shared with the layout tooling
+ * (scripts/layout-core.ts) so modeled extents match drawn extents. */
+export function textWidth(text: string, size: number): number {
   return Math.max(18, text.length * size * 0.62);
 }
 
-function wrapLine(text: string, max: number): string[] {
+export function wrapLine(text: string, max: number): string[] {
   const words = text.split(/\s+/);
   const out: string[] = [];
   let line = '';

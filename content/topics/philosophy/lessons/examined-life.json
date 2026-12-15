@@ -65,20 +65,21 @@
         "entities": {
           "socrates": {
             "type": "people",
-            "x": -12.86,
+            "x": -13,
             "y": -10,
             "label": "Socrates",
             "count": 1
           },
           "oracle": {
             "type": "quote",
-            "x": 9.29,
-            "y": 12.14,
+            "x": 7.5,
+            "y": 5,
+            "lift": 0,
+            "sub": "Plato, Apology",
             "lines": [
               "No one is wiser",
               "than Socrates."
-            ],
-            "sub": "Plato, Apology"
+            ]
           }
         },
         "links": {
@@ -117,27 +118,28 @@
         "entities": {
           "socrates": {
             "type": "people",
-            "x": -12.86,
+            "x": -13,
             "y": -10,
             "label": "Socrates",
             "count": 1
           },
           "oracle": {
             "type": "quote",
-            "x": 9.29,
-            "y": 12.14,
+            "x": 7.5,
+            "y": 5,
+            "lift": 0,
+            "sub": "Plato, Apology",
             "lines": [
               "No one is wiser",
               "than Socrates."
-            ],
-            "sub": "Plato, Apology"
+            ]
           },
           "experts": {
             "type": "people",
-            "x": -2.14,
-            "y": -16.43,
-            "count": 3,
-            "label": "the confident"
+            "x": 2,
+            "y": -18.5,
+            "label": "the confident",
+            "count": 3
           }
         },
         "links": {
@@ -183,39 +185,41 @@
         "entities": {
           "socrates": {
             "type": "people",
-            "x": -12.86,
+            "x": -13,
             "y": -10,
             "label": "Socrates",
             "count": 1
           },
           "oracle": {
             "type": "quote",
-            "x": 9.29,
-            "y": 12.14,
+            "x": 7.5,
+            "y": 5,
+            "lift": 0,
+            "sub": "Plato, Apology",
             "lines": [
               "No one is wiser",
               "than Socrates."
-            ],
-            "sub": "Plato, Apology"
+            ]
           },
           "experts": {
             "type": "people",
-            "x": -2.14,
-            "y": -16.43,
-            "count": 3,
-            "label": "the confident"
+            "x": 2,
+            "y": -18.5,
+            "label": "the confident",
+            "count": 3
           },
           "cost": {
             "type": "card",
-            "x": -15.71,
-            "y": 15.71,
+            "x": 18,
+            "y": -5.5,
+            "lift": 0,
             "title": "The social bill",
             "lines": [
               "Embarrassed men.",
               "New enemies."
             ],
-            "glyph": "bolt",
-            "color": "red"
+            "color": "red",
+            "glyph": "bolt"
           }
         },
         "links": {
@@ -267,52 +271,55 @@
         "entities": {
           "socrates": {
             "type": "people",
-            "x": -12.86,
+            "x": -13,
             "y": -10,
             "label": "Socrates",
             "count": 1
           },
           "oracle": {
             "type": "quote",
-            "x": 9.29,
-            "y": 12.14,
+            "x": 7.5,
+            "y": 5,
+            "lift": 0,
+            "sub": "Plato, Apology",
             "lines": [
               "No one is wiser",
               "than Socrates."
-            ],
-            "sub": "Plato, Apology"
+            ]
           },
           "experts": {
             "type": "people",
-            "x": -2.14,
-            "y": -16.43,
-            "count": 3,
-            "label": "the confident"
+            "x": 2,
+            "y": -18.5,
+            "label": "the confident",
+            "count": 3
           },
           "cost": {
             "type": "card",
-            "x": -15.71,
-            "y": 15.71,
+            "x": 18,
+            "y": -5.5,
+            "lift": 0,
             "title": "The social bill",
             "lines": [
               "Embarrassed men.",
               "New enemies."
             ],
-            "glyph": "bolt",
-            "color": "red"
+            "color": "red",
+            "glyph": "bolt"
           },
           "elenchus": {
             "type": "card",
-            "x": -24.29,
-            "y": 1.43,
+            "x": 29,
+            "y": -17,
+            "lift": 0,
             "title": "The elenchus",
             "lines": [
               "Ask.",
               "Draw out the consequences.",
               "Test consistency."
             ],
-            "glyph": "search",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "search"
           }
         },
         "links": {
@@ -370,57 +377,60 @@
         "entities": {
           "socrates": {
             "type": "people",
-            "x": -12.86,
+            "x": -11,
             "y": -10,
             "label": "Socrates",
             "count": 1
           },
           "oracle": {
             "type": "quote",
-            "x": 9.29,
-            "y": 12.14,
+            "x": 7.5,
+            "y": 5,
+            "lift": 0,
+            "sub": "Plato, Apology",
             "lines": [
               "No one is wiser",
               "than Socrates."
-            ],
-            "sub": "Plato, Apology"
+            ]
           },
           "experts": {
             "type": "people",
-            "x": -2.14,
-            "y": -16.43,
-            "count": 3,
-            "label": "the confident"
+            "x": 2,
+            "y": -18.5,
+            "label": "the confident",
+            "count": 3
           },
           "cost": {
             "type": "card",
-            "x": -15.71,
-            "y": 15.71,
+            "x": 18,
+            "y": -5.5,
+            "lift": 0,
             "title": "The social bill",
             "lines": [
               "Embarrassed men.",
               "New enemies."
             ],
-            "glyph": "bolt",
-            "color": "red"
+            "color": "red",
+            "glyph": "bolt"
           },
           "elenchus": {
             "type": "card",
-            "x": -24.29,
-            "y": 1.43,
+            "x": 29,
+            "y": -17,
+            "lift": 0,
             "title": "The elenchus",
             "lines": [
               "Ask.",
               "Draw out the consequences.",
               "Test consistency."
             ],
-            "glyph": "search",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "search"
           },
           "aporia": {
             "type": "term",
-            "x": 18.57,
-            "y": -7.14,
+            "x": 0,
+            "y": -11,
             "label": "aporia"
           }
         },
@@ -486,58 +496,61 @@
         "entities": {
           "socrates": {
             "type": "people",
-            "x": -12.86,
+            "x": -11,
             "y": -10,
             "label": "Socrates",
             "count": 1
           },
           "oracle": {
             "type": "quote",
-            "x": 9.29,
-            "y": 12.14,
+            "x": 7.5,
+            "y": 5,
+            "lift": 0,
+            "sub": "Plato, Apology",
             "lines": [
               "No one is wiser",
               "than Socrates."
-            ],
-            "sub": "Plato, Apology"
+            ]
           },
           "experts": {
             "type": "people",
-            "x": -2.14,
-            "y": -16.43,
-            "count": 3,
-            "label": "the confident"
+            "x": 2,
+            "y": -18.5,
+            "label": "the confident",
+            "count": 3
           },
           "cost": {
             "type": "card",
-            "x": -15.71,
-            "y": 15.71,
+            "x": 18,
+            "y": -5.5,
+            "lift": 0,
             "title": "The social bill",
             "lines": [
               "Embarrassed men.",
               "New enemies.",
               "Trial. Hemlock, 399 BCE."
             ],
-            "glyph": "bolt",
-            "color": "red"
+            "color": "red",
+            "glyph": "bolt"
           },
           "elenchus": {
             "type": "card",
-            "x": -24.29,
-            "y": 1.43,
+            "x": 29,
+            "y": -17,
+            "lift": 0,
             "title": "The elenchus",
             "lines": [
               "Ask.",
               "Draw out the consequences.",
               "Test consistency."
             ],
-            "glyph": "search",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "search"
           },
           "aporia": {
             "type": "term",
-            "x": 18.57,
-            "y": -7.14,
+            "x": 5,
+            "y": -11,
             "label": "aporia"
           }
         },
@@ -602,69 +615,73 @@
         "entities": {
           "socrates": {
             "type": "people",
-            "x": -12.86,
+            "x": -11,
             "y": -10,
             "label": "Socrates",
             "count": 1
           },
           "oracle": {
             "type": "quote",
-            "x": 9.29,
-            "y": 12.14,
+            "x": 7.5,
+            "y": 5,
+            "lift": 0,
+            "sub": "Plato, Apology",
             "lines": [
               "No one is wiser",
               "than Socrates."
-            ],
-            "sub": "Plato, Apology"
+            ]
           },
           "experts": {
             "type": "people",
-            "x": -2.14,
-            "y": -16.43,
-            "count": 3,
-            "label": "the confident"
+            "x": 2,
+            "y": -18.5,
+            "label": "the confident",
+            "count": 3
           },
           "cost": {
             "type": "card",
-            "x": -15.71,
-            "y": 15.71,
+            "x": 18,
+            "y": -5.5,
+            "lift": 0,
             "title": "The social bill",
             "lines": [
               "Embarrassed men.",
               "New enemies.",
               "Trial. Hemlock, 399 BCE."
             ],
-            "glyph": "bolt",
-            "color": "red"
+            "color": "red",
+            "glyph": "bolt"
           },
           "elenchus": {
             "type": "card",
-            "x": -24.29,
-            "y": 1.43,
+            "x": 29,
+            "y": -17,
+            "lift": 0,
             "title": "The elenchus",
             "lines": [
               "Ask.",
               "Draw out the consequences.",
               "Test consistency."
             ],
-            "glyph": "search",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "search"
           },
           "aporia": {
             "type": "term",
-            "x": 18.57,
-            "y": -7.14,
+            "x": 5,
+            "y": -11,
             "label": "aporia"
           },
           "maxim": {
             "type": "quote",
-            "x": 12.86,
-            "y": -12.86,
+            "x": 40,
+            "y": -28,
+            "lift": 0,
+            "sub": "Socrates, in Plato's Apology 38a",
             "lines": [
               "The unexamined life",
               "is not worth living."
-            ],
-            "sub": "Socrates, in Plato's Apology 38a"
+            ]
           }
         },
         "links": {
@@ -730,52 +747,55 @@
         "entities": {
           "socrates": {
             "type": "people",
-            "x": -12.86,
+            "x": -12.5,
             "y": -10,
             "label": "Socrates",
             "count": 1
           },
           "cost": {
             "type": "card",
-            "x": -15.71,
-            "y": 15.71,
+            "x": 18,
+            "y": -5.5,
+            "lift": 0,
             "title": "The social bill",
             "lines": [
               "Embarrassed men.",
               "New enemies.",
               "Trial. Hemlock, 399 BCE."
             ],
-            "glyph": "bolt",
-            "color": "red"
+            "color": "red",
+            "glyph": "bolt"
           },
           "elenchus": {
             "type": "card",
-            "x": -24.29,
-            "y": 1.43,
+            "x": 29,
+            "y": -17,
+            "lift": 0,
             "title": "The elenchus",
             "lines": [
               "Ask.",
               "Draw out the consequences.",
               "Test consistency."
             ],
-            "glyph": "search",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "search"
           },
           "aporia": {
             "type": "term",
-            "x": 18.57,
-            "y": -7.14,
+            "x": 4.5,
+            "y": -11,
             "label": "aporia"
           },
           "maxim": {
             "type": "quote",
-            "x": 12.86,
-            "y": -12.86,
+            "x": 40,
+            "y": -28,
+            "lift": 0,
+            "sub": "Socrates, in Plato's Apology 38a",
             "lines": [
               "The unexamined life",
               "is not worth living."
-            ],
-            "sub": "Socrates, in Plato's Apology 38a"
+            ]
           }
         },
         "links": {

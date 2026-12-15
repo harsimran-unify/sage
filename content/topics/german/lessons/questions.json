@@ -69,20 +69,21 @@
         "entities": {
           "pair": {
             "type": "people",
-            "x": -8.57,
-            "y": 8.57,
-            "count": 2,
+            "x": -8.5,
+            "y": 8.5,
             "label": "Anna & Ben",
-            "color": "green"
+            "color": "green",
+            "count": 2
           },
           "statement": {
             "type": "quote",
-            "x": 2.14,
-            "y": 19.29,
+            "x": 8,
+            "y": 21,
+            "lift": 0,
+            "sub": "a statement",
             "lines": [
               "Du sprichst Deutsch."
             ],
-            "sub": "a statement",
             "color": "sand"
           }
         },
@@ -123,31 +124,33 @@
         "entities": {
           "pair": {
             "type": "people",
-            "x": -8.57,
-            "y": 8.57,
-            "count": 2,
+            "x": -8.5,
+            "y": 8.5,
             "label": "Anna & Ben",
-            "color": "green"
+            "color": "green",
+            "count": 2
           },
           "statement": {
             "type": "quote",
-            "x": 2.14,
-            "y": 19.29,
+            "x": 8,
+            "y": 21,
+            "lift": 0,
+            "sub": "a statement",
             "lines": [
               "Du sprichst Deutsch."
             ],
-            "sub": "a statement",
             "color": "sand"
           },
           "yesno": {
             "type": "quote",
-            "x": -19.29,
-            "y": -2.14,
+            "x": 18,
+            "y": 11.5,
+            "lift": 0,
+            "sub": "a yes/no question",
             "lines": [
               "Sprichst du Deutsch?",
               "Ja, ein bisschen."
             ],
-            "sub": "a yes/no question",
             "color": "green"
           }
         },
@@ -194,45 +197,48 @@
         "entities": {
           "pair": {
             "type": "people",
-            "x": -8.57,
-            "y": 8.57,
-            "count": 2,
+            "x": -8.5,
+            "y": 8.5,
             "label": "Anna & Ben",
-            "color": "green"
+            "color": "green",
+            "count": 2
           },
           "statement": {
             "type": "quote",
-            "x": 2.14,
-            "y": 19.29,
+            "x": 8,
+            "y": 21,
+            "lift": 0,
+            "sub": "a statement",
             "lines": [
               "Du sprichst Deutsch."
             ],
-            "sub": "a statement",
             "color": "sand"
           },
           "yesno": {
             "type": "quote",
-            "x": -19.29,
-            "y": -2.14,
+            "x": 18,
+            "y": 11.5,
+            "lift": 0,
+            "sub": "a yes/no question",
             "lines": [
               "Sprichst du Deutsch?",
               "Ja, ein bisschen."
             ],
-            "sub": "a yes/no question",
             "color": "green"
           },
           "nodo": {
             "type": "card",
-            "x": 16.43,
-            "y": 5,
+            "x": 29,
+            "y": 0.5,
+            "lift": 0,
             "title": "No do-support",
-            "glyph": "bolt",
-            "color": "amber",
             "lines": [
               "English: Do you speak German?",
               "German: Sprichst du Deutsch?",
               "the verb moves itself"
-            ]
+            ],
+            "color": "amber",
+            "glyph": "bolt"
           }
         },
         "links": {
@@ -286,55 +292,59 @@
         "entities": {
           "pair": {
             "type": "people",
-            "x": -8.57,
-            "y": 8.57,
-            "count": 2,
+            "x": -8.5,
+            "y": 8.5,
             "label": "Anna & Ben",
-            "color": "green"
+            "color": "green",
+            "count": 2
           },
           "statement": {
             "type": "quote",
-            "x": 2.14,
-            "y": 19.29,
+            "x": 8,
+            "y": 21,
+            "lift": 0,
+            "sub": "a statement",
             "lines": [
               "Du sprichst Deutsch."
             ],
-            "sub": "a statement",
             "color": "sand"
           },
           "yesno": {
             "type": "quote",
-            "x": -19.29,
-            "y": -2.14,
+            "x": 18,
+            "y": 11.5,
+            "lift": 0,
+            "sub": "a yes/no question",
             "lines": [
               "Sprichst du Deutsch?",
               "Ja, ein bisschen."
             ],
-            "sub": "a yes/no question",
             "color": "green"
           },
           "nodo": {
             "type": "card",
-            "x": 16.43,
-            "y": 5,
+            "x": 29,
+            "y": 0.5,
+            "lift": 0,
             "title": "No do-support",
-            "glyph": "bolt",
-            "color": "amber",
             "lines": [
               "English: Do you speak German?",
               "German: Sprichst du Deutsch?",
               "the verb moves itself"
-            ]
+            ],
+            "color": "amber",
+            "glyph": "bolt"
           },
           "wq": {
             "type": "quote",
-            "x": -5,
-            "y": -16.43,
+            "x": 40,
+            "y": -11,
+            "lift": 0,
+            "sub": "a W-question",
             "lines": [
               "Wo wohnst du?",
               "Ich wohne in Berlin."
             ],
-            "sub": "a W-question",
             "color": "green"
           }
         },
@@ -395,51 +405,53 @@
         "entities": {
           "pair": {
             "type": "people",
-            "x": -8.57,
-            "y": 8.57,
-            "count": 2,
+            "x": -8.5,
+            "y": 8.5,
             "label": "Anna & Ben",
-            "color": "green"
+            "color": "green",
+            "count": 2
           },
           "statement": {
             "type": "quote",
-            "x": 2.14,
-            "y": 19.29,
+            "x": 8,
+            "y": 21,
+            "lift": 0,
+            "sub": "a statement",
             "lines": [
               "Du sprichst Deutsch."
             ],
-            "sub": "a statement",
             "color": "sand"
           },
           "yesno": {
             "type": "quote",
-            "x": -19.29,
-            "y": -2.14,
+            "x": 18,
+            "y": 11.5,
+            "lift": 0,
+            "sub": "a yes/no question",
             "lines": [
               "Sprichst du Deutsch?",
               "Ja, ein bisschen."
             ],
-            "sub": "a yes/no question",
             "color": "green"
           },
           "wq": {
             "type": "quote",
-            "x": -5,
-            "y": -16.43,
+            "x": 40,
+            "y": -11,
+            "lift": 0,
+            "sub": "a W-question",
             "lines": [
               "Wo wohnst du?",
               "Ich wohne in Berlin."
             ],
-            "sub": "a W-question",
             "color": "green"
           },
           "nodo": {
             "type": "card",
-            "x": 16.43,
-            "y": 5,
+            "x": 29,
+            "y": 0.5,
+            "lift": 0,
             "title": "Six W-words",
-            "glyph": "chat",
-            "color": "violet",
             "lines": [
               "wer — who",
               "was — what",
@@ -447,7 +459,9 @@
               "wann — when",
               "wie — how",
               "warum — why"
-            ]
+            ],
+            "color": "violet",
+            "glyph": "chat"
           }
         },
         "links": {
@@ -507,51 +521,53 @@
         "entities": {
           "pair": {
             "type": "people",
-            "x": -8.57,
-            "y": 8.57,
-            "count": 2,
+            "x": -8.5,
+            "y": 8.5,
             "label": "Anna & Ben",
-            "color": "green"
+            "color": "green",
+            "count": 2
           },
           "statement": {
             "type": "quote",
-            "x": 2.14,
-            "y": 19.29,
+            "x": 8,
+            "y": 21,
+            "lift": 0,
+            "sub": "a statement",
             "lines": [
               "Du sprichst Deutsch."
             ],
-            "sub": "a statement",
             "color": "sand"
           },
           "yesno": {
             "type": "quote",
-            "x": -19.29,
-            "y": -2.14,
+            "x": 18,
+            "y": 11.5,
+            "lift": 0,
+            "sub": "a yes/no question",
             "lines": [
               "Sprichst du Deutsch?",
               "Ja, ein bisschen."
             ],
-            "sub": "a yes/no question",
             "color": "green"
           },
           "wq": {
             "type": "quote",
-            "x": -5,
-            "y": -16.43,
+            "x": 40,
+            "y": -11,
+            "lift": 0,
+            "sub": "a W-question",
             "lines": [
               "Wo wohnst du?",
               "Ich wohne in Berlin."
             ],
-            "sub": "a W-question",
             "color": "green"
           },
           "nodo": {
             "type": "card",
-            "x": 16.43,
-            "y": 5,
+            "x": 29,
+            "y": 0.5,
+            "lift": 0,
             "title": "Six W-words",
-            "glyph": "chat",
-            "color": "violet",
             "lines": [
               "wer — who",
               "was — what",
@@ -559,12 +575,14 @@
               "wann — when",
               "wie — how",
               "warum — why"
-            ]
+            ],
+            "color": "violet",
+            "glyph": "chat"
           },
           "subjectQ": {
             "type": "term",
-            "x": 4.29,
-            "y": -4.29,
+            "x": 1,
+            "y": -1,
             "label": "Wer kommt?"
           }
         },
@@ -632,51 +650,53 @@
         "entities": {
           "pair": {
             "type": "people",
-            "x": -8.57,
-            "y": 8.57,
-            "count": 2,
+            "x": -7.5,
+            "y": 8.5,
             "label": "Anna & Ben",
-            "color": "green"
+            "color": "green",
+            "count": 2
           },
           "statement": {
             "type": "quote",
-            "x": 2.14,
-            "y": 19.29,
+            "x": 8,
+            "y": 21,
+            "lift": 0,
+            "sub": "a statement",
             "lines": [
               "Du sprichst Deutsch."
             ],
-            "sub": "a statement",
             "color": "sand"
           },
           "yesno": {
             "type": "quote",
-            "x": -19.29,
-            "y": -2.14,
+            "x": 18,
+            "y": 11.5,
+            "lift": 0,
+            "sub": "a yes/no question",
             "lines": [
               "Sprichst du Deutsch?",
               "Ja, ein bisschen."
             ],
-            "sub": "a yes/no question",
             "color": "green"
           },
           "wq": {
             "type": "quote",
-            "x": -5,
-            "y": -16.43,
+            "x": 40,
+            "y": -11,
+            "lift": 0,
+            "sub": "a W-question",
             "lines": [
               "Wo wohnst du?",
               "Ich wohne in Berlin."
             ],
-            "sub": "a W-question",
             "color": "green"
           },
           "nodo": {
             "type": "card",
-            "x": 16.43,
-            "y": 5,
+            "x": 29,
+            "y": 0.5,
+            "lift": 0,
             "title": "Six W-words",
-            "glyph": "chat",
-            "color": "violet",
             "lines": [
               "wer — who",
               "was — what",
@@ -684,24 +704,26 @@
               "wann — when",
               "wie — how",
               "warum — why"
-            ]
+            ],
+            "color": "violet",
+            "glyph": "chat"
           },
           "subjectQ": {
             "type": "term",
-            "x": 4.29,
-            "y": -4.29,
+            "x": 0.5,
+            "y": -1,
             "label": "Wer kommt?"
           },
           "patterns": {
             "type": "timeline",
-            "x": 15.71,
-            "y": -15.71,
+            "x": 9.5,
+            "y": 1,
+            "label": "verb position: 2 · 1 · 2",
             "items": [
               "statement",
               "yes/no",
               "W-question"
-            ],
-            "label": "verb position: 2 · 1 · 2"
+            ]
           }
         },
         "links": {
@@ -772,51 +794,53 @@
         "entities": {
           "pair": {
             "type": "people",
-            "x": -8.57,
-            "y": 8.57,
-            "count": 2,
+            "x": -7.5,
+            "y": 8.5,
             "label": "Anna & Ben",
-            "color": "green"
+            "color": "green",
+            "count": 2
           },
           "statement": {
             "type": "quote",
-            "x": 2.14,
-            "y": 19.29,
+            "x": 8,
+            "y": 21,
+            "lift": 0,
+            "sub": "a statement",
             "lines": [
               "Du sprichst Deutsch."
             ],
-            "sub": "a statement",
             "color": "sand"
           },
           "yesno": {
             "type": "quote",
-            "x": -19.29,
-            "y": -2.14,
+            "x": 18,
+            "y": 11.5,
+            "lift": 0,
+            "sub": "a yes/no question",
             "lines": [
               "Sprichst du Deutsch?",
               "Ja, ein bisschen."
             ],
-            "sub": "a yes/no question",
             "color": "green"
           },
           "wq": {
             "type": "quote",
-            "x": -5,
-            "y": -16.43,
+            "x": 40,
+            "y": -11,
+            "lift": 0,
+            "sub": "a W-question",
             "lines": [
               "Wo wohnst du?",
               "Ich wohne in Berlin."
             ],
-            "sub": "a W-question",
             "color": "green"
           },
           "nodo": {
             "type": "card",
-            "x": 16.43,
-            "y": 5,
+            "x": 29,
+            "y": 0.5,
+            "lift": 0,
             "title": "Six W-words",
-            "glyph": "chat",
-            "color": "violet",
             "lines": [
               "wer — who",
               "was — what",
@@ -824,24 +848,26 @@
               "wann — when",
               "wie — how",
               "warum — why"
-            ]
+            ],
+            "color": "violet",
+            "glyph": "chat"
           },
           "subjectQ": {
             "type": "term",
-            "x": 4.29,
-            "y": -4.29,
+            "x": 1,
+            "y": -1,
             "label": "Wer kommt?"
           },
           "patterns": {
             "type": "timeline",
-            "x": 15.71,
-            "y": -15.71,
+            "x": 7.5,
+            "y": -3.5,
+            "label": "verb position: 2 · 1 · 2",
             "items": [
               "statement",
               "yes/no",
               "W-question"
-            ],
-            "label": "verb position: 2 · 1 · 2"
+            ]
           }
         },
         "links": {

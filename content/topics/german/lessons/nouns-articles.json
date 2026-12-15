@@ -69,16 +69,17 @@
         "entities": {
           "gender": {
             "type": "card",
-            "x": -22.86,
-            "y": 2.86,
+            "x": 14.5,
+            "y": 10,
+            "lift": 0,
             "title": "Three genders",
-            "glyph": "book",
-            "color": "green",
             "lines": [
               "der — masculine",
               "die — feminine",
               "das — neuter"
-            ]
+            ],
+            "color": "green",
+            "glyph": "book"
           },
           "nomen": {
             "type": "term",
@@ -124,16 +125,17 @@
         "entities": {
           "gender": {
             "type": "card",
-            "x": -22.86,
-            "y": 2.86,
+            "x": 14.5,
+            "y": 10,
+            "lift": 0,
             "title": "Three genders",
-            "glyph": "book",
-            "color": "green",
             "lines": [
               "der — masculine",
               "die — feminine",
               "das — neuter"
-            ]
+            ],
+            "color": "green",
+            "glyph": "book"
           },
           "nomen": {
             "type": "term",
@@ -143,14 +145,14 @@
           },
           "mann": {
             "type": "term",
-            "x": -10,
-            "y": 0,
+            "x": -6,
+            "y": 3,
             "label": "der Mann"
           },
           "frau": {
             "type": "term",
-            "x": 0,
-            "y": 10,
+            "x": -2,
+            "y": 6.5,
             "label": "die Frau"
           }
         },
@@ -204,16 +206,17 @@
         "entities": {
           "gender": {
             "type": "card",
-            "x": -22.86,
-            "y": 2.86,
+            "x": 14.5,
+            "y": 10,
+            "lift": 0,
             "title": "Three genders",
-            "glyph": "book",
-            "color": "green",
             "lines": [
               "der — masculine",
               "die — feminine",
               "das — neuter"
-            ]
+            ],
+            "color": "green",
+            "glyph": "book"
           },
           "nomen": {
             "type": "term",
@@ -223,20 +226,20 @@
           },
           "mann": {
             "type": "term",
-            "x": -10,
-            "y": 0,
+            "x": -8,
+            "y": 2.5,
             "label": "der Mann"
           },
           "frau": {
             "type": "term",
-            "x": 0,
-            "y": 10,
+            "x": -1.5,
+            "y": 6.5,
             "label": "die Frau"
           },
           "kind": {
             "type": "term",
-            "x": 0,
-            "y": -10,
+            "x": -4.5,
+            "y": -3,
             "label": "das Kind"
           }
         },
@@ -298,59 +301,61 @@
         "entities": {
           "gender": {
             "type": "card",
-            "x": -22.86,
-            "y": 2.86,
+            "x": 14.5,
+            "y": 10,
+            "lift": 0,
             "title": "Three genders",
-            "glyph": "book",
-            "color": "green",
             "lines": [
               "der — masculine",
               "die — feminine",
               "das — neuter"
-            ]
+            ],
+            "color": "green",
+            "glyph": "book"
           },
           "nomen": {
             "type": "term",
-            "x": 0,
+            "x": -0.5,
             "y": 0,
             "label": "Nomen"
           },
           "mann": {
             "type": "term",
-            "x": -10,
-            "y": 0,
+            "x": -8,
+            "y": 2.5,
             "label": "der Mann"
           },
           "frau": {
             "type": "term",
-            "x": 0,
-            "y": 10,
+            "x": -1,
+            "y": 6.5,
             "label": "die Frau"
           },
           "kind": {
             "type": "term",
-            "x": 0,
-            "y": -10,
+            "x": -2.5,
+            "y": -5.5,
             "label": "das Kind"
           },
           "maedchen": {
             "type": "term",
-            "x": 10,
-            "y": 0,
+            "x": 5,
+            "y": 2,
             "label": "das Mädchen"
           },
           "trap": {
             "type": "card",
-            "x": -2.86,
-            "y": 22.86,
+            "x": 26,
+            "y": -2,
+            "lift": 0,
             "title": "The -chen trap",
-            "glyph": "bolt",
-            "color": "red",
             "lines": [
               "das Mädchen — the girl",
               "-chen makes every noun neuter",
               "das Fräulein — old-fashioned"
-            ]
+            ],
+            "color": "red",
+            "glyph": "bolt"
           }
         },
         "links": {
@@ -417,16 +422,17 @@
         "entities": {
           "gender": {
             "type": "card",
-            "x": -22.86,
-            "y": 2.86,
+            "x": 14.5,
+            "y": 10,
+            "lift": 0,
             "title": "Three genders",
-            "glyph": "book",
-            "color": "green",
             "lines": [
               "der — masculine",
               "die — feminine",
               "das — neuter"
-            ]
+            ],
+            "color": "green",
+            "glyph": "book"
           },
           "nomen": {
             "type": "term",
@@ -436,53 +442,55 @@
           },
           "mann": {
             "type": "term",
-            "x": -10,
-            "y": 0,
+            "x": -8,
+            "y": 2.5,
             "label": "der Mann"
           },
           "frau": {
             "type": "term",
-            "x": 0,
-            "y": 10,
+            "x": -2,
+            "y": 8,
             "label": "die Frau"
           },
           "kind": {
             "type": "term",
-            "x": 0,
-            "y": -10,
+            "x": -2.5,
+            "y": -5.5,
             "label": "das Kind"
           },
           "maedchen": {
             "type": "term",
-            "x": 10,
-            "y": 0,
+            "x": 7.5,
+            "y": -2,
             "label": "das Mädchen"
           },
           "trap": {
             "type": "card",
-            "x": -2.86,
-            "y": 22.86,
+            "x": 26,
+            "y": -2,
+            "lift": 0,
             "title": "The -chen trap",
-            "glyph": "bolt",
-            "color": "red",
             "lines": [
               "das Mädchen — the girl",
               "-chen makes every noun neuter",
               "das Fräulein — old-fashioned"
-            ]
+            ],
+            "color": "red",
+            "glyph": "bolt"
           },
           "pair": {
             "type": "card",
-            "x": 2.86,
-            "y": -22.86,
+            "x": 38,
+            "y": -14,
+            "lift": 0,
             "title": "The learning unit",
-            "glyph": "idea",
-            "color": "sand",
             "lines": [
               "der Tisch",
               "die Tür",
               "das Fenster"
-            ]
+            ],
+            "color": "sand",
+            "glyph": "idea"
           }
         },
         "links": {
@@ -564,67 +572,70 @@
           },
           "mann": {
             "type": "term",
-            "x": -10,
-            "y": 0,
+            "x": -8,
+            "y": 2.5,
             "label": "der Mann"
           },
           "frau": {
             "type": "term",
-            "x": 0,
-            "y": 10,
+            "x": -2,
+            "y": 8,
             "label": "die Frau"
           },
           "kind": {
             "type": "term",
-            "x": 0,
-            "y": -10,
+            "x": -2.5,
+            "y": -5.5,
             "label": "das Kind"
           },
           "maedchen": {
             "type": "term",
-            "x": 10,
-            "y": 0,
+            "x": 7,
+            "y": -2,
             "label": "das Mädchen"
           },
           "trap": {
             "type": "card",
-            "x": -2.86,
-            "y": 22.86,
+            "x": 26,
+            "y": -2,
+            "lift": 0,
             "title": "The -chen trap",
-            "glyph": "bolt",
-            "color": "red",
             "lines": [
               "das Mädchen — the girl",
               "-chen makes every noun neuter",
               "das Fräulein — old-fashioned"
-            ]
+            ],
+            "color": "red",
+            "glyph": "bolt"
           },
           "pair": {
             "type": "card",
-            "x": 2.86,
-            "y": -22.86,
+            "x": 38,
+            "y": -14,
+            "lift": 0,
             "title": "The learning unit",
-            "glyph": "idea",
-            "color": "sand",
             "lines": [
               "der Tisch",
               "die Tür",
               "das Fenster"
-            ]
+            ],
+            "color": "sand",
+            "glyph": "idea"
           },
           "table": {
             "type": "card",
-            "x": 22.86,
-            "y": -2.86,
+            "x": 50.5,
+            "y": -26,
+            "lift": 0,
             "title": "Nominative articles",
-            "glyph": "book",
-            "color": "green",
             "lines": [
               "der Mann",
               "die Frau",
               "das Kind",
               "die Kinder — plural"
-            ]
+            ],
+            "color": "green",
+            "glyph": "book"
           }
         },
         "links": {
@@ -678,73 +689,76 @@
         "entities": {
           "mann": {
             "type": "term",
-            "x": -10,
-            "y": 0,
+            "x": -8,
+            "y": 2.5,
             "label": "der Mann"
           },
           "frau": {
             "type": "term",
-            "x": 0,
-            "y": 10,
+            "x": -2,
+            "y": 8,
             "label": "die Frau"
           },
           "kind": {
             "type": "term",
-            "x": 0,
-            "y": -10,
+            "x": -2.5,
+            "y": -5.5,
             "label": "das Kind"
           },
           "maedchen": {
             "type": "term",
-            "x": 10,
-            "y": 0,
+            "x": 7,
+            "y": -2,
             "label": "das Mädchen"
           },
           "ein": {
             "type": "term",
-            "x": 0,
-            "y": 0,
+            "x": 1,
+            "y": 1.5,
             "label": "ein / eine / ein"
           },
           "trap": {
             "type": "card",
-            "x": -2.86,
-            "y": 22.86,
+            "x": 26,
+            "y": -2,
+            "lift": 0,
             "title": "The -chen trap",
-            "glyph": "bolt",
-            "color": "red",
             "lines": [
               "das Mädchen — the girl",
               "-chen makes every noun neuter",
               "das Fräulein — old-fashioned"
-            ]
+            ],
+            "color": "red",
+            "glyph": "bolt"
           },
           "pair": {
             "type": "card",
-            "x": 2.86,
-            "y": -22.86,
+            "x": 38,
+            "y": -14,
+            "lift": 0,
             "title": "The learning unit",
-            "glyph": "idea",
-            "color": "sand",
             "lines": [
               "der Tisch",
               "die Tür",
               "das Fenster"
-            ]
+            ],
+            "color": "sand",
+            "glyph": "idea"
           },
           "table": {
             "type": "card",
-            "x": 22.86,
-            "y": -2.86,
+            "x": 50.5,
+            "y": -26,
+            "lift": 0,
             "title": "Nominative articles",
-            "glyph": "book",
-            "color": "green",
             "lines": [
               "der Mann",
               "die Frau",
               "das Kind",
               "die Kinder — plural"
-            ]
+            ],
+            "color": "green",
+            "glyph": "book"
           }
         },
         "links": {
@@ -804,73 +818,76 @@
         "entities": {
           "mann": {
             "type": "term",
-            "x": -10,
-            "y": 0,
+            "x": -8,
+            "y": 2.5,
             "label": "der Mann"
           },
           "frau": {
             "type": "term",
-            "x": 0,
-            "y": 10,
+            "x": -2,
+            "y": 8,
             "label": "die Frau"
           },
           "kind": {
             "type": "term",
-            "x": 0,
-            "y": -10,
+            "x": -2.5,
+            "y": -5.5,
             "label": "das Kind"
           },
           "maedchen": {
             "type": "term",
-            "x": 10,
-            "y": 0,
+            "x": 7.5,
+            "y": -2,
             "label": "das Mädchen"
           },
           "ein": {
             "type": "term",
-            "x": 0,
-            "y": 0,
+            "x": 1.5,
+            "y": 1.5,
             "label": "ein / eine / ein"
           },
           "trap": {
             "type": "card",
-            "x": -2.86,
-            "y": 22.86,
+            "x": 26,
+            "y": -2,
+            "lift": 0,
             "title": "The -chen trap",
-            "glyph": "bolt",
-            "color": "red",
             "lines": [
               "das Mädchen — the girl",
               "-chen makes every noun neuter",
               "das Fräulein — old-fashioned"
-            ]
+            ],
+            "color": "red",
+            "glyph": "bolt"
           },
           "pair": {
             "type": "card",
-            "x": 2.86,
-            "y": -22.86,
+            "x": 38,
+            "y": -14,
+            "lift": 0,
             "title": "The learning unit",
-            "glyph": "idea",
-            "color": "sand",
             "lines": [
               "der Tisch",
               "die Tür",
               "das Fenster"
-            ]
+            ],
+            "color": "sand",
+            "glyph": "idea"
           },
           "table": {
             "type": "card",
-            "x": 22.86,
-            "y": -2.86,
+            "x": 50.5,
+            "y": -26,
+            "lift": 0,
             "title": "Plural patterns",
-            "glyph": "book",
-            "color": "green",
             "lines": [
               "-e: Tische",
               "-en: Frauen",
               "-er: Kinder",
               "-s: Autos"
-            ]
+            ],
+            "color": "green",
+            "glyph": "book"
           }
         },
         "links": {
@@ -930,72 +947,75 @@
         "entities": {
           "mann": {
             "type": "term",
-            "x": -10,
-            "y": 0,
+            "x": -8,
+            "y": 2.5,
             "label": "der Mann"
           },
           "frau": {
             "type": "term",
-            "x": 0,
-            "y": 10,
+            "x": -2,
+            "y": 8,
             "label": "die Frau"
           },
           "kind": {
             "type": "term",
-            "x": 0,
-            "y": -10,
+            "x": -2.5,
+            "y": -5.5,
             "label": "das Kind"
           },
           "maedchen": {
             "type": "term",
-            "x": 10,
-            "y": 0,
+            "x": 7.5,
+            "y": -2,
             "label": "das Mädchen"
           },
           "ein": {
             "type": "term",
-            "x": 0,
-            "y": 0,
+            "x": 1.5,
+            "y": 1.5,
             "label": "ein / eine / ein"
           },
           "trap": {
             "type": "card",
-            "x": -2.86,
-            "y": 22.86,
+            "x": 26,
+            "y": -2,
+            "lift": 0,
             "title": "The -chen trap",
-            "glyph": "bolt",
-            "color": "red",
             "lines": [
               "das Mädchen — the girl",
               "-chen makes every noun neuter",
               "das Fräulein — old-fashioned"
-            ]
+            ],
+            "color": "red",
+            "glyph": "bolt"
           },
           "pair": {
             "type": "card",
-            "x": 2.86,
-            "y": -22.86,
+            "x": 38,
+            "y": -14,
+            "lift": 0,
             "title": "The learning unit",
-            "glyph": "idea",
-            "color": "sand",
             "lines": [
               "der Tisch",
               "die Tür",
               "das Fenster"
-            ]
+            ],
+            "color": "sand",
+            "glyph": "idea"
           },
           "table": {
             "type": "card",
-            "x": 22.86,
-            "y": -2.86,
+            "x": 50.5,
+            "y": -26,
+            "lift": 0,
             "title": "Remember the pair",
-            "glyph": "check",
-            "color": "green",
             "lines": [
               "gender belongs to the word",
               "not to the object",
               "learn article + noun"
-            ]
+            ],
+            "color": "green",
+            "glyph": "check"
           }
         },
         "links": {
@@ -1052,72 +1072,75 @@
         "entities": {
           "mann": {
             "type": "term",
-            "x": -10,
-            "y": 0,
+            "x": -8,
+            "y": 2.5,
             "label": "der Mann"
           },
           "frau": {
             "type": "term",
-            "x": 0,
-            "y": 10,
+            "x": -2,
+            "y": 8,
             "label": "die Frau"
           },
           "kind": {
             "type": "term",
-            "x": 0,
-            "y": -10,
+            "x": -2.5,
+            "y": -5.5,
             "label": "das Kind"
           },
           "maedchen": {
             "type": "term",
-            "x": 10,
-            "y": 0,
+            "x": 7.5,
+            "y": -2,
             "label": "das Mädchen"
           },
           "ein": {
             "type": "term",
-            "x": 0,
-            "y": 0,
+            "x": 1.5,
+            "y": 1.5,
             "label": "ein / eine / ein"
           },
           "trap": {
             "type": "card",
-            "x": -2.86,
-            "y": 22.86,
+            "x": 26,
+            "y": -2,
+            "lift": 0,
             "title": "The -chen trap",
-            "glyph": "bolt",
-            "color": "red",
             "lines": [
               "das Mädchen — the girl",
               "-chen makes every noun neuter",
               "das Fräulein — old-fashioned"
-            ]
+            ],
+            "color": "red",
+            "glyph": "bolt"
           },
           "pair": {
             "type": "card",
-            "x": 2.86,
-            "y": -22.86,
+            "x": 38,
+            "y": -14,
+            "lift": 0,
             "title": "The learning unit",
-            "glyph": "idea",
-            "color": "sand",
             "lines": [
               "der Tisch",
               "die Tür",
               "das Fenster"
-            ]
+            ],
+            "color": "sand",
+            "glyph": "idea"
           },
           "table": {
             "type": "card",
-            "x": 22.86,
-            "y": -2.86,
+            "x": 50.5,
+            "y": -26,
+            "lift": 0,
             "title": "Remember the pair",
-            "glyph": "check",
-            "color": "green",
             "lines": [
               "gender belongs to the word",
               "not to the object",
               "learn article + noun"
-            ]
+            ],
+            "color": "green",
+            "glyph": "check"
           }
         },
         "links": {

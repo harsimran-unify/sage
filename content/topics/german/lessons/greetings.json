@@ -69,16 +69,16 @@
         "entities": {
           "pair": {
             "type": "people",
-            "x": -10,
-            "y": 10,
-            "count": 2,
+            "x": -9.5,
+            "y": 9.5,
             "label": "Anna & Ben",
-            "color": "green"
+            "color": "green",
+            "count": 2
           },
           "hallo": {
             "type": "term",
-            "x": 0,
-            "y": 0,
+            "x": -0.5,
+            "y": 0.5,
             "label": "Hallo!"
           }
         },
@@ -119,30 +119,31 @@
         "entities": {
           "pair": {
             "type": "people",
-            "x": -10,
-            "y": 10,
-            "count": 2,
+            "x": -9.5,
+            "y": 9.5,
             "label": "Anna & Ben",
-            "color": "green"
+            "color": "green",
+            "count": 2
           },
           "hallo": {
             "type": "term",
-            "x": 0,
-            "y": 0,
+            "x": -0.5,
+            "y": 0.5,
             "label": "Hallo!"
           },
           "times": {
             "type": "card",
-            "x": 2.14,
-            "y": 19.29,
+            "x": 3.5,
+            "y": 15.5,
+            "lift": 0,
             "title": "Greetings by the clock",
-            "glyph": "clock",
-            "color": "sand",
             "lines": [
               "Guten Morgen — before noon",
               "Guten Tag — through the day",
               "Guten Abend — evening"
-            ]
+            ],
+            "color": "sand",
+            "glyph": "clock"
           }
         },
         "links": {
@@ -189,43 +190,45 @@
         "entities": {
           "pair": {
             "type": "people",
-            "x": -10,
-            "y": 10,
-            "count": 2,
+            "x": -9.5,
+            "y": 9.5,
             "label": "Anna & Ben",
-            "color": "green"
+            "color": "green",
+            "count": 2
           },
           "hallo": {
             "type": "term",
-            "x": 0,
-            "y": 0,
+            "x": -0.5,
+            "y": 0.5,
             "label": "Hallo!"
           },
           "times": {
             "type": "card",
-            "x": 2.14,
-            "y": 19.29,
+            "x": 3.5,
+            "y": 15.5,
+            "lift": 0,
             "title": "Greetings by the clock",
-            "glyph": "clock",
-            "color": "sand",
             "lines": [
               "Guten Morgen — before noon",
               "Guten Tag — through the day",
               "Guten Abend — evening"
-            ]
+            ],
+            "color": "sand",
+            "glyph": "clock"
           },
           "sie": {
             "type": "card",
-            "x": -15,
-            "y": -6.43,
+            "x": 15.5,
+            "y": 4,
+            "lift": 0,
             "title": "du or Sie?",
-            "glyph": "people",
-            "color": "violet",
             "lines": [
               "du — friends, family, children",
               "Sie — strangers, offices, shops",
               "Sie is always capitalized"
-            ]
+            ],
+            "color": "violet",
+            "glyph": "people"
           }
         },
         "links": {
@@ -278,16 +281,16 @@
         "entities": {
           "pair": {
             "type": "people",
-            "x": -10,
-            "y": 10,
-            "count": 2,
+            "x": -9.5,
+            "y": 9.5,
             "label": "Anna & Ben",
-            "color": "green"
+            "color": "green",
+            "count": 2
           },
           "hallo": {
             "type": "term",
-            "x": 0,
-            "y": 0,
+            "x": -0.5,
+            "y": 0.5,
             "label": "Hallo!"
           },
           "name": {
@@ -298,29 +301,31 @@
           },
           "times": {
             "type": "card",
-            "x": 2.14,
-            "y": 19.29,
+            "x": 3.5,
+            "y": 15.5,
+            "lift": 0,
             "title": "Greetings by the clock",
-            "glyph": "clock",
-            "color": "sand",
             "lines": [
               "Guten Morgen — before noon",
               "Guten Tag — through the day",
               "Guten Abend — evening"
-            ]
+            ],
+            "color": "sand",
+            "glyph": "clock"
           },
           "sie": {
             "type": "card",
-            "x": -15,
-            "y": -6.43,
+            "x": 15.5,
+            "y": 4,
+            "lift": 0,
             "title": "du or Sie?",
-            "glyph": "people",
-            "color": "violet",
             "lines": [
               "du — friends, family, children",
               "Sie — strangers, offices, shops",
               "Sie is always capitalized"
-            ]
+            ],
+            "color": "violet",
+            "glyph": "people"
           }
         },
         "links": {
@@ -374,16 +379,16 @@
         "entities": {
           "pair": {
             "type": "people",
-            "x": -10,
-            "y": 10,
-            "count": 2,
+            "x": -9.5,
+            "y": 9.5,
             "label": "Anna & Ben",
-            "color": "green"
+            "color": "green",
+            "count": 2
           },
           "hallo": {
             "type": "term",
-            "x": 0,
-            "y": 0,
+            "x": -0.5,
+            "y": 0.5,
             "label": "Hallo!"
           },
           "name": {
@@ -394,39 +399,42 @@
           },
           "times": {
             "type": "card",
-            "x": 2.14,
-            "y": 19.29,
+            "x": 3.5,
+            "y": 15.5,
+            "lift": 0,
             "title": "Greetings by the clock",
-            "glyph": "clock",
-            "color": "sand",
             "lines": [
               "Guten Morgen — before noon",
               "Guten Tag — through the day",
               "Guten Abend — evening"
-            ]
+            ],
+            "color": "sand",
+            "glyph": "clock"
           },
           "sie": {
             "type": "card",
-            "x": -15,
-            "y": -6.43,
+            "x": 15.5,
+            "y": 4,
+            "lift": 0,
             "title": "du or Sie?",
-            "glyph": "people",
-            "color": "violet",
             "lines": [
               "du — friends, family, children",
               "Sie — strangers, offices, shops",
               "Sie is always capitalized"
-            ]
+            ],
+            "color": "violet",
+            "glyph": "people"
           },
           "frage": {
             "type": "quote",
-            "x": 10.71,
-            "y": -10.71,
+            "x": 26.5,
+            "y": -7.5,
+            "lift": 0,
+            "sub": "ask a name",
             "lines": [
               "Wie heißt du?",
               "Wie heißen Sie?"
             ],
-            "sub": "ask a name",
             "color": "sand"
           }
         },
@@ -487,16 +495,16 @@
         "entities": {
           "pair": {
             "type": "people",
-            "x": -10,
-            "y": 10,
-            "count": 2,
+            "x": -9.5,
+            "y": 9.5,
             "label": "Anna & Ben",
-            "color": "green"
+            "color": "green",
+            "count": 2
           },
           "hallo": {
             "type": "term",
-            "x": 0,
-            "y": 0,
+            "x": -0.5,
+            "y": 0.5,
             "label": "Hallo!"
           },
           "name": {
@@ -507,48 +515,51 @@
           },
           "times": {
             "type": "card",
-            "x": 2.14,
-            "y": 19.29,
+            "x": 3.5,
+            "y": 15.5,
+            "lift": 0,
             "title": "Greetings by the clock",
-            "glyph": "clock",
-            "color": "sand",
             "lines": [
               "Guten Morgen — before noon",
               "Guten Tag — through the day",
               "Guten Abend — evening"
-            ]
+            ],
+            "color": "sand",
+            "glyph": "clock"
           },
           "sie": {
             "type": "card",
-            "x": -15,
-            "y": -6.43,
+            "x": 15.5,
+            "y": 4,
+            "lift": 0,
             "title": "du or Sie?",
-            "glyph": "people",
-            "color": "violet",
             "lines": [
               "du — friends, family, children",
               "Sie — strangers, offices, shops",
               "Sie is always capitalized"
-            ]
+            ],
+            "color": "violet",
+            "glyph": "people"
           },
           "safe": {
             "type": "zone",
             "x": -15,
-            "y": -6.43,
-            "w": 320,
-            "h": 220,
+            "y": -6.5,
             "label": "safe default",
-            "color": "amber"
+            "color": "amber",
+            "w": 320,
+            "h": 220
           },
           "frage": {
             "type": "quote",
-            "x": 10.71,
-            "y": -10.71,
+            "x": 26.5,
+            "y": -7.5,
+            "lift": 0,
+            "sub": "ask a name",
             "lines": [
               "Wie heißt du?",
               "Wie heißen Sie?"
             ],
-            "sub": "ask a name",
             "color": "sand"
           }
         },
@@ -610,16 +621,16 @@
         "entities": {
           "pair": {
             "type": "people",
-            "x": -10,
-            "y": 10,
-            "count": 2,
+            "x": -9.5,
+            "y": 9.5,
             "label": "Anna & Ben",
-            "color": "green"
+            "color": "green",
+            "count": 2
           },
           "hallo": {
             "type": "term",
-            "x": 0,
-            "y": 0,
+            "x": -0.5,
+            "y": 0.5,
             "label": "Hallo!"
           },
           "name": {
@@ -630,62 +641,66 @@
           },
           "times": {
             "type": "card",
-            "x": 2.14,
-            "y": 19.29,
+            "x": 3.5,
+            "y": 15.5,
+            "lift": 0,
             "title": "Greetings by the clock",
-            "glyph": "clock",
-            "color": "sand",
             "lines": [
               "Guten Morgen — before noon",
               "Guten Tag — through the day",
               "Guten Abend — evening"
-            ]
+            ],
+            "color": "sand",
+            "glyph": "clock"
           },
           "sie": {
             "type": "card",
-            "x": -15,
-            "y": -6.43,
+            "x": 15.5,
+            "y": 4,
+            "lift": 0,
             "title": "du or Sie?",
-            "glyph": "people",
-            "color": "violet",
             "lines": [
               "du — friends, family, children",
               "Sie — strangers, offices, shops",
               "Sie is always capitalized"
-            ]
+            ],
+            "color": "violet",
+            "glyph": "people"
           },
           "safe": {
             "type": "zone",
             "x": -15,
-            "y": -6.43,
-            "w": 320,
-            "h": 220,
+            "y": -6.5,
             "label": "safe default",
-            "color": "amber"
+            "color": "amber",
+            "w": 320,
+            "h": 220
           },
           "frage": {
             "type": "quote",
-            "x": 10.71,
-            "y": -10.71,
+            "x": 26.5,
+            "y": -7.5,
+            "lift": 0,
+            "sub": "ask a name",
             "lines": [
               "Wie heißt du?",
               "Wie heißen Sie?"
             ],
-            "sub": "ask a name",
             "color": "sand"
           },
           "bye": {
             "type": "card",
-            "x": 20.71,
-            "y": 0.71,
+            "x": 37.5,
+            "y": -18.5,
+            "lift": 0,
             "title": "Farewells",
-            "glyph": "arrow",
-            "color": "sand",
             "lines": [
               "Tschüss — everyday",
               "Auf Wiedersehen — formal",
               "Bis später — see you later"
-            ]
+            ],
+            "color": "sand",
+            "glyph": "arrow"
           }
         },
         "links": {
@@ -754,16 +769,16 @@
         "entities": {
           "pair": {
             "type": "people",
-            "x": -10,
-            "y": 10,
-            "count": 2,
+            "x": -9.5,
+            "y": 9.5,
             "label": "Anna & Ben",
-            "color": "green"
+            "color": "green",
+            "count": 2
           },
           "hallo": {
             "type": "term",
-            "x": 0,
-            "y": 0,
+            "x": -0.5,
+            "y": 0.5,
             "label": "Hallo!"
           },
           "name": {
@@ -774,60 +789,64 @@
           },
           "sie": {
             "type": "card",
-            "x": -15,
-            "y": -6.43,
+            "x": 15.5,
+            "y": 4,
+            "lift": 0,
             "title": "du or Sie?",
-            "glyph": "people",
-            "color": "violet",
             "lines": [
               "du — friends, family, children",
               "Sie — strangers, offices, shops",
               "Sie is always capitalized"
-            ]
+            ],
+            "color": "violet",
+            "glyph": "people"
           },
           "safe": {
             "type": "zone",
             "x": -15,
-            "y": -6.43,
-            "w": 320,
-            "h": 220,
+            "y": -6.5,
             "label": "safe default",
-            "color": "amber"
+            "color": "amber",
+            "w": 320,
+            "h": 220
           },
           "frage": {
             "type": "quote",
-            "x": 10.71,
-            "y": -10.71,
+            "x": 26.5,
+            "y": -7.5,
+            "lift": 0,
+            "sub": "ask a name",
             "lines": [
               "Wie heißt du?",
               "Wie heißen Sie?"
             ],
-            "sub": "ask a name",
             "color": "sand"
           },
           "bye": {
             "type": "card",
-            "x": 20.71,
-            "y": 0.71,
+            "x": 37.5,
+            "y": -18.5,
+            "lift": 0,
             "title": "Farewells",
-            "glyph": "arrow",
-            "color": "sand",
             "lines": [
               "Tschüss — everyday",
               "Auf Wiedersehen — formal",
               "Bis später — see you later"
-            ]
+            ],
+            "color": "sand",
+            "glyph": "arrow"
           },
           "dialog": {
             "type": "quote",
-            "x": 2.14,
-            "y": 19.29,
+            "x": 49.5,
+            "y": -30,
+            "lift": 0,
+            "sub": "a first exchange",
             "lines": [
               "Hallo, ich heiße Ben.",
               "Wie heißt du? — Ich heiße Anna.",
               "Tschüss, Anna!"
             ],
-            "sub": "a first exchange",
             "color": "green"
           }
         },
@@ -891,16 +910,16 @@
         "entities": {
           "pair": {
             "type": "people",
-            "x": -10,
-            "y": 10,
-            "count": 2,
+            "x": -9.5,
+            "y": 9.5,
             "label": "Anna & Ben",
-            "color": "green"
+            "color": "green",
+            "count": 2
           },
           "hallo": {
             "type": "term",
-            "x": 0,
-            "y": 0,
+            "x": -0.5,
+            "y": 0.5,
             "label": "Hallo!"
           },
           "name": {
@@ -911,60 +930,64 @@
           },
           "sie": {
             "type": "card",
-            "x": -15,
-            "y": -6.43,
+            "x": 15.5,
+            "y": 4,
+            "lift": 0,
             "title": "du or Sie?",
-            "glyph": "people",
-            "color": "violet",
             "lines": [
               "du — friends, family, children",
               "Sie — strangers, offices, shops",
               "Sie is always capitalized"
-            ]
+            ],
+            "color": "violet",
+            "glyph": "people"
           },
           "safe": {
             "type": "zone",
             "x": -15,
-            "y": -6.43,
-            "w": 320,
-            "h": 220,
+            "y": -6.5,
             "label": "safe default",
-            "color": "amber"
+            "color": "amber",
+            "w": 320,
+            "h": 220
           },
           "frage": {
             "type": "quote",
-            "x": 10.71,
-            "y": -10.71,
+            "x": 26.5,
+            "y": -7.5,
+            "lift": 0,
+            "sub": "ask a name",
             "lines": [
               "Wie heißt du?",
               "Wie heißen Sie?"
             ],
-            "sub": "ask a name",
             "color": "sand"
           },
           "bye": {
             "type": "card",
-            "x": 20.71,
-            "y": 0.71,
+            "x": 37.5,
+            "y": -18.5,
+            "lift": 0,
             "title": "Farewells",
-            "glyph": "arrow",
-            "color": "sand",
             "lines": [
               "Tschüss — everyday",
               "Auf Wiedersehen — formal",
               "Bis später — see you later"
-            ]
+            ],
+            "color": "sand",
+            "glyph": "arrow"
           },
           "dialog": {
             "type": "quote",
-            "x": 2.14,
-            "y": 19.29,
+            "x": 49.5,
+            "y": -30,
+            "lift": 0,
+            "sub": "a first exchange",
             "lines": [
               "Hallo, ich heiße Ben.",
               "Wie heißt du? — Ich heiße Anna.",
               "Tschüss, Anna!"
             ],
-            "sub": "a first exchange",
             "color": "green"
           }
         },

@@ -99,18 +99,23 @@ function checkLesson(lesson: Lesson, where: string): void {
     }
 
     const audit = auditScene(step.scene);
-    const entityCount = Object.keys(step.scene.entities).length;
     if (audit.overlaps.length) {
       warn(sw, `entities overlap on screen (${audit.overlaps.slice(0, 3).map((o) => `${o.a}/${o.b}`).join(', ')}); run npm run layout:lesson`);
     }
     if (audit.minGap < 10) {
       warn(sw, `crowded: smallest gap ${audit.minGap}px; run npm run layout:lesson`);
     }
-    if (entityCount >= 3 && audit.fill < FILL_ERROR_SPARSE) {
+    if (audit.bodies >= 3 && audit.fill < FILL_ERROR_SPARSE) {
       warn(sw, `sparse layout (${Math.round(audit.fill * 100)}% fill); run npm run layout:lesson -- <slug> <lesson>`);
     }
     if (audit.strays.length) {
       warn(sw, `stray entities far from the diagram: ${audit.strays.map((s) => `${s.id} (${s.gap}px)`).join(', ')}; run npm run layout:lesson`);
+    }
+    for (const [id, e] of Object.entries(step.scene.entities)) {
+      if ((Math.abs(e.x * 2) % 1 > 1e-6 || Math.abs(e.y * 2) % 1 > 1e-6)) {
+        warn(sw, `entity "${id}" sits off the 0.5 grid (${e.x}, ${e.y}); run npm run layout:lesson --write to normalize`);
+        break; // one warning per step is enough
+      }
     }
   });
 }

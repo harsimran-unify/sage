@@ -81,19 +81,19 @@
         "entities": {
           "users": {
             "type": "people",
-            "x": -8,
-            "y": -4,
-            "count": 20000,
+            "x": 3.5,
+            "y": -10.5,
             "label": "buyers",
-            "color": "green"
+            "color": "green",
+            "count": 20000
           },
           "appA": {
             "type": "server",
-            "x": 11.07,
-            "y": -3.93,
+            "x": 3.5,
+            "y": 0,
             "label": "App A",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           }
         },
         "links": {
@@ -142,19 +142,19 @@
         "entities": {
           "users": {
             "type": "people",
-            "x": -8,
-            "y": -4,
-            "count": 20000,
+            "x": 3.5,
+            "y": -10.5,
             "label": "buyers",
-            "color": "green"
+            "color": "green",
+            "count": 20000
           },
           "appA": {
             "type": "server",
-            "x": 11.07,
-            "y": -3.93,
+            "x": 3.5,
+            "y": 0,
             "label": "App A",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           }
         },
         "links": {
@@ -205,35 +205,35 @@
         "entities": {
           "users": {
             "type": "people",
-            "x": -8,
-            "y": -4,
-            "count": 20000,
+            "x": 3.5,
+            "y": -9.5,
             "label": "buyers",
-            "color": "green"
+            "color": "green",
+            "count": 20000
           },
           "lb": {
             "type": "block",
-            "x": 0,
-            "y": 0,
+            "x": -7.5,
+            "y": 5,
             "label": "Load balancer",
-            "glyph": "route",
-            "color": "amber"
+            "color": "amber",
+            "glyph": "route"
           },
           "appA": {
             "type": "server",
-            "x": 11.07,
-            "y": -3.93,
+            "x": 4,
+            "y": -1,
             "label": "App A",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "appB": {
             "type": "server",
-            "x": 8.5,
-            "y": 3.5,
+            "x": -2,
+            "y": 9,
             "label": "App B",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           }
         },
         "links": {
@@ -300,43 +300,43 @@
         "entities": {
           "users": {
             "type": "people",
-            "x": -8,
-            "y": -4,
-            "count": 30000,
+            "x": 3.5,
+            "y": -10.5,
             "label": "buyers",
-            "color": "green"
+            "color": "green",
+            "count": 30000
           },
           "lb": {
             "type": "block",
-            "x": 0,
-            "y": 0,
+            "x": -7,
+            "y": 14.5,
             "label": "Load balancer",
-            "glyph": "route",
-            "color": "amber"
+            "color": "amber",
+            "glyph": "route"
           },
           "appA": {
             "type": "server",
-            "x": 11.07,
-            "y": -3.93,
+            "x": 3.5,
+            "y": 0,
             "label": "App A",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "appB": {
             "type": "server",
-            "x": 8.5,
-            "y": 3.5,
+            "x": 4,
+            "y": 9.5,
             "label": "App B",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "appC": {
             "type": "server",
-            "x": 0.64,
-            "y": 11.36,
+            "x": -5,
+            "y": 21.5,
             "label": "App C",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           }
         },
         "links": {
@@ -414,27 +414,27 @@
         "entities": {
           "users": {
             "type": "people",
-            "x": -8,
-            "y": -4,
-            "count": 30000,
+            "x": 3.5,
+            "y": -8.5,
             "label": "buyers",
-            "color": "green"
+            "color": "green",
+            "count": 30000
           },
           "lb": {
             "type": "block",
-            "x": 0,
-            "y": 0,
+            "x": -9,
+            "y": 12,
             "label": "Load balancer",
-            "glyph": "route",
-            "color": "amber"
+            "color": "amber",
+            "glyph": "route"
           },
           "appA": {
             "type": "server",
-            "x": 11.07,
-            "y": -3.93,
+            "x": 3.5,
+            "y": 1,
             "label": "App A",
-            "glyph": "server",
             "color": "blue",
+            "glyph": "server",
             "tags": [
               {
                 "text": "cart in memory",
@@ -444,19 +444,19 @@
           },
           "appB": {
             "type": "server",
-            "x": 8.5,
-            "y": 3.5,
+            "x": 2,
+            "y": 10.5,
             "label": "App B",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "appC": {
             "type": "server",
-            "x": 0.64,
-            "y": 11.36,
+            "x": -8.5,
+            "y": 20.5,
             "label": "App C",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           }
         },
         "links": {
@@ -534,48 +534,48 @@
         "entities": {
           "users": {
             "type": "people",
-            "x": -8,
-            "y": -4,
-            "count": 30000,
+            "x": 3.5,
+            "y": -9,
             "label": "buyers",
-            "color": "green"
+            "color": "green",
+            "count": 30000
           },
           "lb": {
             "type": "block",
-            "x": 0,
-            "y": 0,
+            "x": -8.5,
+            "y": 11.5,
             "label": "Load balancer",
-            "glyph": "route",
-            "color": "amber"
+            "color": "amber",
+            "glyph": "route"
           },
           "appA": {
             "type": "server",
-            "x": 11.07,
-            "y": -3.93,
+            "x": 3,
+            "y": 0.5,
             "label": "App A",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "appB": {
             "type": "server",
-            "x": 8.5,
-            "y": 3.5,
+            "x": 1,
+            "y": 11.5,
             "label": "App B",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "appC": {
             "type": "server",
-            "x": 0.64,
-            "y": 11.36,
+            "x": -8.5,
+            "y": 20.5,
             "label": "App C",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "sessions": {
             "type": "db",
-            "x": 13,
-            "y": 7,
+            "x": 8,
+            "y": 3,
             "label": "sessions",
             "color": "teal"
           }
@@ -674,19 +674,19 @@
         "entities": {
           "users": {
             "type": "people",
-            "x": -8,
-            "y": -4,
-            "count": 30000,
+            "x": 3.5,
+            "y": -8.5,
             "label": "buyers",
-            "color": "green"
+            "color": "green",
+            "count": 30000
           },
           "lb": {
             "type": "block",
-            "x": 0,
-            "y": 0,
+            "x": -10,
+            "y": 12.5,
             "label": "Load balancer",
-            "glyph": "route",
             "color": "amber",
+            "glyph": "route",
             "tags": [
               {
                 "text": "checks 5 s",
@@ -696,39 +696,39 @@
           },
           "appA": {
             "type": "server",
-            "x": 11.07,
-            "y": -3.93,
+            "x": 4.5,
+            "y": 0,
             "label": "App A",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "appB": {
             "type": "server",
-            "x": 8.5,
-            "y": 3.5,
+            "x": 2,
+            "y": 10.5,
             "label": "App B",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "appC": {
             "type": "server",
-            "x": 0.64,
-            "y": 11.36,
+            "x": -8.5,
+            "y": 20,
             "label": "App C",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "sessions": {
             "type": "db",
-            "x": 13,
-            "y": 7,
+            "x": 14.5,
+            "y": 3.5,
             "label": "sessions",
             "color": "teal"
           },
           "health": {
             "type": "term",
-            "x": -8,
-            "y": 8,
+            "x": -4,
+            "y": 5,
             "label": "health check"
           }
         },
@@ -830,19 +830,19 @@
         "entities": {
           "users": {
             "type": "people",
-            "x": -8,
-            "y": -4,
-            "count": 30000,
+            "x": 3.5,
+            "y": -8.5,
             "label": "buyers",
-            "color": "green"
+            "color": "green",
+            "count": 30000
           },
           "lb": {
             "type": "block",
-            "x": 0,
-            "y": 0,
+            "x": -10,
+            "y": 12.5,
             "label": "Load balancer",
-            "glyph": "route",
             "color": "amber",
+            "glyph": "route",
             "tags": [
               {
                 "text": "checks 5 s",
@@ -852,40 +852,40 @@
           },
           "appA": {
             "type": "server",
-            "x": 11.07,
-            "y": -3.93,
+            "x": 4.5,
+            "y": 0,
             "label": "App A",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "appB": {
             "type": "server",
-            "x": 8.5,
-            "y": 3.5,
+            "x": 2,
+            "y": 10.5,
             "label": "App B",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "appC": {
             "type": "server",
-            "x": 0.64,
-            "y": 11.36,
+            "x": -8.5,
+            "y": 20,
             "label": "App C",
-            "glyph": "server",
             "color": "red",
+            "glyph": "server",
             "dead": true
           },
           "sessions": {
             "type": "db",
-            "x": 13,
-            "y": 7,
+            "x": 14,
+            "y": 3,
             "label": "sessions",
             "color": "teal"
           },
           "health": {
             "type": "term",
-            "x": -8,
-            "y": 8,
+            "x": -7.5,
+            "y": 0.5,
             "label": "health check"
           }
         },
@@ -968,6 +968,12 @@
         "~ Healthy 2 / 3 → 3 / 3",
         "~ Errors 0.4% → 0%"
       ],
+      "motion": {
+        "focus": [
+          "appC"
+        ],
+        "traffic": true
+      },
       "metrics": {
         "users": 30000,
         "rps": 3600,
@@ -979,19 +985,19 @@
         "entities": {
           "users": {
             "type": "people",
-            "x": -8,
-            "y": -4,
-            "count": 30000,
+            "x": 3.5,
+            "y": -8.5,
             "label": "buyers",
-            "color": "green"
+            "color": "green",
+            "count": 30000
           },
           "lb": {
             "type": "block",
-            "x": 0,
-            "y": 0,
+            "x": -8.5,
+            "y": 10.5,
             "label": "Load balancer",
-            "glyph": "route",
             "color": "amber",
+            "glyph": "route",
             "tags": [
               {
                 "text": "checks 5 s",
@@ -1001,53 +1007,54 @@
           },
           "appA": {
             "type": "server",
-            "x": 11.07,
-            "y": -3.93,
+            "x": 4.5,
+            "y": 0,
             "label": "App A",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "appB": {
             "type": "server",
-            "x": 8.5,
-            "y": 3.5,
+            "x": 2,
+            "y": 10.5,
             "label": "App B",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "appC": {
             "type": "server",
-            "x": 0.64,
-            "y": 11.36,
+            "x": -8.5,
+            "y": 20,
             "label": "App C (new)",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "sessions": {
             "type": "db",
-            "x": 13,
-            "y": 7,
+            "x": 14,
+            "y": 3,
             "label": "sessions",
             "color": "teal"
           },
           "health": {
             "type": "term",
-            "x": -8,
-            "y": 8,
+            "x": -7.5,
+            "y": 0.5,
             "label": "health check"
           },
           "pick": {
             "type": "card",
-            "x": -21.43,
-            "y": 0,
+            "x": 10.5,
+            "y": 26,
+            "lift": 0,
             "title": "How it chooses",
             "lines": [
               "round robin — take turns",
               "least connections — least busy",
               "hash user id — same server"
             ],
-            "glyph": "route",
             "color": "paper",
+            "glyph": "route",
             "dock": "br"
           }
         },
@@ -1116,12 +1123,6 @@
             "kind": "req"
           }
         ]
-      },
-      "motion": {
-        "focus": [
-          "appC"
-        ],
-        "traffic": true
       }
     },
     {
@@ -1147,19 +1148,19 @@
         "entities": {
           "users": {
             "type": "people",
-            "x": -8,
-            "y": -4,
-            "count": 30000,
+            "x": 3.5,
+            "y": -8.5,
             "label": "buyers",
-            "color": "green"
+            "color": "green",
+            "count": 30000
           },
           "lb": {
             "type": "block",
-            "x": 0,
-            "y": 0,
+            "x": -8.5,
+            "y": 10.5,
             "label": "Load balancer",
-            "glyph": "route",
             "color": "amber",
+            "glyph": "route",
             "tags": [
               {
                 "text": "checks 5 s",
@@ -1169,53 +1170,54 @@
           },
           "appA": {
             "type": "server",
-            "x": 11.07,
-            "y": -3.93,
+            "x": 4.5,
+            "y": 0,
             "label": "App A",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "appB": {
             "type": "server",
-            "x": 8.5,
-            "y": 3.5,
+            "x": 2,
+            "y": 10.5,
             "label": "App B",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "appC": {
             "type": "server",
-            "x": 0.64,
-            "y": 11.36,
+            "x": -8.5,
+            "y": 20,
             "label": "App C (new)",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "sessions": {
             "type": "db",
-            "x": 13,
-            "y": 7,
+            "x": 14,
+            "y": 3,
             "label": "sessions",
             "color": "teal"
           },
           "health": {
             "type": "term",
-            "x": -8,
-            "y": 8,
+            "x": -7.5,
+            "y": 0.5,
             "label": "health check"
           },
           "pick": {
             "type": "card",
-            "x": -21.43,
-            "y": 0,
+            "x": 10.5,
+            "y": 26,
+            "lift": 0,
             "title": "How it chooses",
             "lines": [
               "round robin — take turns",
               "least connections — least busy",
               "hash user id — same server"
             ],
-            "glyph": "route",
             "color": "paper",
+            "glyph": "route",
             "dock": "br"
           }
         },

@@ -75,19 +75,19 @@
         "entities": {
           "users": {
             "type": "people",
-            "x": -12.14,
-            "y": -9.29,
-            "count": 12000,
+            "x": -9,
+            "y": -13.5,
             "label": "shoppers",
-            "color": "green"
+            "color": "green",
+            "count": 12000
           },
           "app": {
             "type": "block",
-            "x": -5.71,
-            "y": -5.71,
+            "x": -9,
+            "y": -2.5,
             "label": "Shop",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           }
         },
         "links": {
@@ -135,24 +135,24 @@
         "entities": {
           "users": {
             "type": "people",
-            "x": -12.14,
-            "y": -9.29,
-            "count": 12000,
+            "x": -10,
+            "y": -14,
             "label": "shoppers",
-            "color": "green"
+            "color": "green",
+            "count": 12000
           },
           "app": {
             "type": "block",
-            "x": -5.71,
-            "y": -5.71,
+            "x": -10,
+            "y": -3,
             "label": "Shop",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "db": {
             "type": "db",
-            "x": 5,
-            "y": 5,
+            "x": 0,
+            "y": -5,
             "label": "products",
             "color": "violet"
           }
@@ -209,32 +209,32 @@
         "entities": {
           "users": {
             "type": "people",
-            "x": -12.14,
-            "y": -9.29,
-            "count": 12000,
+            "x": -9,
+            "y": -12.5,
             "label": "shoppers",
-            "color": "green"
+            "color": "green",
+            "count": 12000
           },
           "app": {
             "type": "block",
-            "x": -5.71,
-            "y": -5.71,
+            "x": -9,
+            "y": -2.5,
             "label": "Shop",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "cache": {
             "type": "block",
-            "x": -0.71,
-            "y": -0.71,
+            "x": 1,
+            "y": -13.5,
             "label": "Cache",
-            "glyph": "bolt",
-            "color": "amber"
+            "color": "amber",
+            "glyph": "bolt"
           },
           "db": {
             "type": "db",
-            "x": 5,
-            "y": 5,
+            "x": 1,
+            "y": -1.5,
             "label": "products",
             "color": "violet"
           }
@@ -299,27 +299,27 @@
         "entities": {
           "users": {
             "type": "people",
-            "x": -12.14,
-            "y": -9.29,
-            "count": 12000,
+            "x": -9,
+            "y": -13.5,
             "label": "shoppers",
-            "color": "green"
+            "color": "green",
+            "count": 12000
           },
           "app": {
             "type": "block",
-            "x": -5.71,
-            "y": -5.71,
+            "x": -9,
+            "y": -2.5,
             "label": "Shop",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "cache": {
             "type": "block",
-            "x": -0.71,
-            "y": -0.71,
+            "x": 3,
+            "y": -14.5,
             "label": "Cache",
-            "glyph": "bolt",
             "color": "amber",
+            "glyph": "bolt",
             "tags": [
               {
                 "text": "85% hits",
@@ -329,8 +329,8 @@
           },
           "db": {
             "type": "db",
-            "x": 5,
-            "y": 5,
+            "x": -0.5,
+            "y": -1.5,
             "label": "products",
             "color": "violet"
           }
@@ -394,27 +394,27 @@
         "entities": {
           "users": {
             "type": "people",
-            "x": -12.14,
-            "y": -9.29,
-            "count": 12000,
+            "x": -9,
+            "y": -13.5,
             "label": "shoppers",
-            "color": "green"
+            "color": "green",
+            "count": 12000
           },
           "app": {
             "type": "block",
-            "x": -5.71,
-            "y": -5.71,
+            "x": -9,
+            "y": -2.5,
             "label": "Shop",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "cache": {
             "type": "block",
-            "x": -0.71,
-            "y": -0.71,
+            "x": 3,
+            "y": -14.5,
             "label": "Cache",
-            "glyph": "bolt",
             "color": "red",
+            "glyph": "bolt",
             "tags": [
               {
                 "text": "stale",
@@ -424,8 +424,8 @@
           },
           "db": {
             "type": "db",
-            "x": 5,
-            "y": 5,
+            "x": -0.5,
+            "y": -1.5,
             "label": "products",
             "color": "violet"
           }
@@ -491,27 +491,27 @@
         "entities": {
           "users": {
             "type": "people",
-            "x": -12.14,
-            "y": -9.29,
-            "count": 12000,
+            "x": -9,
+            "y": -14,
             "label": "shoppers",
-            "color": "green"
+            "color": "green",
+            "count": 12000
           },
           "app": {
             "type": "block",
-            "x": -5.71,
-            "y": -5.71,
+            "x": -9,
+            "y": -3.5,
             "label": "Shop",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "cache": {
             "type": "block",
-            "x": -0.71,
-            "y": -0.71,
+            "x": 7.5,
+            "y": -17.5,
             "label": "Cache",
-            "glyph": "bolt",
             "color": "amber",
+            "glyph": "bolt",
             "tags": [
               {
                 "text": "TTL 60 s",
@@ -521,15 +521,15 @@
           },
           "db": {
             "type": "db",
-            "x": 5,
-            "y": 5,
+            "x": -0.5,
+            "y": -2,
             "label": "products",
             "color": "violet"
           },
           "ttl": {
             "type": "term",
-            "x": -3.57,
-            "y": -17.86,
+            "x": -2.5,
+            "y": -9.5,
             "label": "expiry is a promise"
           }
         },
@@ -591,27 +591,27 @@
         "entities": {
           "users": {
             "type": "people",
-            "x": -12.14,
-            "y": -9.29,
-            "count": 12000,
+            "x": -9,
+            "y": -12.5,
             "label": "shoppers",
-            "color": "green"
+            "color": "green",
+            "count": 12000
           },
           "app": {
             "type": "block",
-            "x": -5.71,
-            "y": -5.71,
+            "x": -9,
+            "y": -3,
             "label": "Shop",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "cache": {
             "type": "block",
-            "x": -0.71,
-            "y": -0.71,
+            "x": 6,
+            "y": -18,
             "label": "Cache",
-            "glyph": "bolt",
             "color": "amber",
+            "glyph": "bolt",
             "tags": [
               {
                 "text": "TTL 60 s",
@@ -621,29 +621,30 @@
           },
           "db": {
             "type": "db",
-            "x": 5,
-            "y": 5,
+            "x": -0.5,
+            "y": -3.5,
             "label": "products",
             "color": "violet"
           },
           "ttl": {
             "type": "term",
-            "x": -3.57,
-            "y": -17.86,
+            "x": -0.5,
+            "y": -21,
             "label": "expiry is a promise"
           },
           "aside": {
             "type": "card",
-            "x": -15.71,
-            "y": 15.71,
+            "x": 9.5,
+            "y": 8,
+            "lift": 0,
             "title": "Cache-aside",
             "lines": [
               "read: cache → database → fill",
               "write: database first",
               "then delete the key"
             ],
-            "glyph": "book",
             "color": "paper",
+            "glyph": "book",
             "dock": "br"
           }
         },
@@ -708,27 +709,27 @@
         "entities": {
           "users": {
             "type": "people",
-            "x": -12.14,
-            "y": -9.29,
-            "count": 12000,
+            "x": -9,
+            "y": -11.5,
             "label": "shoppers",
-            "color": "green"
+            "color": "green",
+            "count": 12000
           },
           "app": {
             "type": "block",
-            "x": -5.71,
-            "y": -5.71,
+            "x": -8,
+            "y": -3,
             "label": "Shop",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "cache": {
             "type": "block",
-            "x": -0.71,
-            "y": -0.71,
+            "x": 6.5,
+            "y": -18,
             "label": "Cache",
-            "glyph": "bolt",
             "color": "red",
+            "glyph": "bolt",
             "tags": [
               {
                 "text": "expired",
@@ -738,43 +739,44 @@
           },
           "db": {
             "type": "db",
-            "x": 5,
-            "y": 5,
+            "x": 0,
+            "y": -3.5,
             "label": "products",
             "color": "violet"
           },
           "ttl": {
             "type": "term",
-            "x": -3.57,
-            "y": -17.86,
+            "x": -0.5,
+            "y": -21,
             "label": "expiry is a promise"
           },
           "aside": {
             "type": "card",
-            "x": -15.71,
-            "y": 15.71,
+            "x": 9.5,
+            "y": 8,
+            "lift": 0,
             "title": "Cache-aside",
             "lines": [
               "read: cache → database → fill",
               "write: database first",
               "then delete the key"
             ],
-            "glyph": "book",
             "color": "paper",
+            "glyph": "book",
             "dock": "br"
           },
           "queue": {
             "type": "queue",
-            "x": 9.29,
-            "y": -5,
+            "x": 7.5,
+            "y": -11,
             "label": "misses",
+            "color": "orange",
             "items": [
               "req",
               "req",
               "req",
               "req"
-            ],
-            "color": "orange"
+            ]
           }
         },
         "links": {
@@ -859,27 +861,27 @@
         "entities": {
           "users": {
             "type": "people",
-            "x": -12.14,
-            "y": -9.29,
-            "count": 12000,
+            "x": -8,
+            "y": -12.5,
             "label": "shoppers",
-            "color": "green"
+            "color": "green",
+            "count": 12000
           },
           "app": {
             "type": "block",
-            "x": -5.71,
-            "y": -5.71,
+            "x": -8,
+            "y": -3,
             "label": "Shop",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "cache": {
             "type": "block",
-            "x": -0.71,
-            "y": -0.71,
+            "x": 7.5,
+            "y": -18.5,
             "label": "Cache",
-            "glyph": "bolt",
             "color": "amber",
+            "glyph": "bolt",
             "tags": [
               {
                 "text": "TTL + jitter",
@@ -889,40 +891,41 @@
           },
           "db": {
             "type": "db",
-            "x": 5,
-            "y": 5,
+            "x": 0,
+            "y": -3.5,
             "label": "products",
             "color": "violet"
           },
           "ttl": {
             "type": "term",
-            "x": -3.57,
-            "y": -17.86,
+            "x": 0,
+            "y": -21,
             "label": "expiry is a promise"
           },
           "aside": {
             "type": "card",
-            "x": -15.71,
-            "y": 15.71,
+            "x": 9.5,
+            "y": 8,
+            "lift": 0,
             "title": "Cache-aside",
             "lines": [
               "read: cache → database → fill",
               "write: database first",
               "then delete the key"
             ],
-            "glyph": "book",
             "color": "paper",
+            "glyph": "book",
             "dock": "br"
           },
           "queue": {
             "type": "queue",
-            "x": 9.29,
-            "y": -5,
+            "x": 9,
+            "y": -11,
             "label": "drained",
+            "color": "green",
             "items": [
               "req"
-            ],
-            "color": "green"
+            ]
           }
         },
         "links": {
@@ -986,27 +989,27 @@
         "entities": {
           "users": {
             "type": "people",
-            "x": -12.14,
-            "y": -9.29,
-            "count": 12000,
+            "x": -8,
+            "y": -12.5,
             "label": "shoppers",
-            "color": "green"
+            "color": "green",
+            "count": 12000
           },
           "app": {
             "type": "block",
-            "x": -5.71,
-            "y": -5.71,
+            "x": -8,
+            "y": -3,
             "label": "Shop",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "cache": {
             "type": "block",
-            "x": -0.71,
-            "y": -0.71,
+            "x": 7.5,
+            "y": -18.5,
             "label": "Cache",
-            "glyph": "bolt",
             "color": "amber",
+            "glyph": "bolt",
             "tags": [
               {
                 "text": "TTL + jitter",
@@ -1016,40 +1019,41 @@
           },
           "db": {
             "type": "db",
-            "x": 5,
-            "y": 5,
+            "x": 0,
+            "y": -3.5,
             "label": "products",
             "color": "violet"
           },
           "ttl": {
             "type": "term",
-            "x": -3.57,
-            "y": -17.86,
+            "x": 0,
+            "y": -21,
             "label": "expiry is a promise"
           },
           "aside": {
             "type": "card",
-            "x": -15.71,
-            "y": 15.71,
+            "x": 9.5,
+            "y": 8,
+            "lift": 0,
             "title": "Cache-aside",
             "lines": [
               "read: cache → database → fill",
               "write: database first",
               "then delete the key"
             ],
-            "glyph": "book",
             "color": "paper",
+            "glyph": "book",
             "dock": "br"
           },
           "queue": {
             "type": "queue",
-            "x": 9.29,
-            "y": -5,
+            "x": 9,
+            "y": -11,
             "label": "drained",
+            "color": "green",
             "items": [
               "req"
-            ],
-            "color": "green"
+            ]
           }
         },
         "links": {

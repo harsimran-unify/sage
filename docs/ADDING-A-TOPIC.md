@@ -51,7 +51,7 @@ If the user wants a different AI (ChatGPT, Gemini, another Claude chat, etc.) to
 
 1. Point them to **`docs/AI-CONTENT-PROMPT.md`**. It is self-contained: Part 1 is the system prompt (output contract, full schema, scene DSL, budgets, examples, self-check), Part 2 is the topic-brief template to fill in, Part 3 has continue/revise prompts, Part 4 explains how Claude processes the result.
 2. Have the external AI return JSON in the `{ "files": { "<repo-relative path>": { ...json... } } }` shape. Recommended batching: `topic.json` + lesson 1 first, then 1–2 lessons per response, then practice.
-3. Paste the JSON to Claude. Claude writes only the files under `content/topics/<slug>/`, then runs the runbook below (`validate`, `stats`, `motion:report`, `map:build`, screenshots).
+3. Paste the JSON to Claude. Claude writes only the files under `content/topics/<slug>/`, then runs the runbook below (`validate`, `stats`, `motion:report`, `layout:cards`, `layout:lesson`, `map:build`, screenshots).
 4. Send validator errors or visual-QA issues back with the revise prompt, or fix them directly. **Never treat the external draft as final** — accuracy, originality, density, layout and rendered motion are still Claude's responsibility.
 
 ---
@@ -102,7 +102,7 @@ The recurring loop is **problem → solution → technique**, repeated 2–3 tim
 
 The camera **frames the current step's actual content** (measured entity art, tags and labels; docked cards excluded) and fills the stage with it. It never reserves blank space for entities that only appear in later steps. When a step adds content outside the current frame, the camera smoothly zooms/pans to make room, keeping the old view's centre where it can, and only then do the new node and links enter. If a step changes only a value or label inside the frame, the view stays put (small differences under ~3–4% are ignored so the diagram does not drift). Consequences:
 
-- Every entity id should keep **the same x/y in every step of the lesson**. Scenes change by entities/links appearing, disappearing, or changing props — not by moving things around. Do **not** create placeholder nodes or leave empty slots for future steps: author only what is on screen now.
+- Entity ids keep **the same x/y across steps unless the layout pass reflowed them**: when a step adds or removes a node, run `npm run layout:lesson` — it moves the few neighbours that must shift in that step, and those moves animate as part of the step (the diagram visibly makes room). Do **not** hand-move entities, do **not** create placeholder nodes, and do **not** leave empty slots for future steps: author only what is on screen now, roughly placed where the story wants it — the layout pass makes each step compact and evenly spaced.
 - Keep the whole lesson inside a **compact map** (roughly `x` and `y` within `-12..12`). Spreading things far apart forces the camera out and makes text small. New content should sit near existing content.
 - **Connectors:** a link with no `via` draws as a **straight line** edge-to-edge unless that line would cut through another entity; a blocked link (or one with `via` grid points) is routed with **90° corners along the isometric grid axes**. There is no automatic bow/curve. Put linked nodes on a shared `x` or shared `y` when you want a clean straight iso-axis link, and let the router add a 90° detour only when a straight line is blocked. Keep endpoints' boxes clear.
 - **Cards are 250 world-px wide**. Space cards at least ~6 grid units apart, or use the docking rule below. Do not put cards on top of entities.
@@ -172,6 +172,9 @@ npm run motion:report -- <slug>
 # 6. If cards collide or crowd each other, dock them in a rail
 npm run layout:cards -- <slug>
 
+# 6b. Even out spacing and make room in steps that add or remove nodes
+npm run layout:lesson -- <slug>
+
 # 7. Publish the territory on the Atlas
 npm run map:build
 
@@ -189,8 +192,9 @@ Notes:
 
 - `npm run validate` loads all topics. A missing file referenced by `topic.json` is an error.
 - `npm run map:build` rewrites `content/atlas.json`; run it after adding/removing topics so the Atlas positions stay consistent.
-- `npm run layout:cards -- <slug>` rewrites card x/y across every lesson in the topic so cards sit in a right-hand rail. It is an authoring helper, not a runtime requirement.
-- `npm run motion:report` prints every step's added/changed/removed entities, card count, traffic, focus and flags. Review `FLAG: busy`, `cards`, `many-flows`.
+- `npm run layout:cards -- <slug>` rewrites card x/y across every lesson in the topic so cards sit in a right-hand rail. It is an authoring helper, not a runtime requirement. Run it **before** `layout:lesson` — cards are pinned during the lesson solve.
+- `npm run layout:lesson -- [<slug>] [<lesson>] [--write]` solves body-entity positions for every step: even spacing, no overlaps or strays, linked pairs nudged onto shared grid axes, and a bounded reflow (existing entities shift ≤3.5 grid units, new arrivals ≤6) in the step that adds or removes a node. Value-only steps are position-frozen. Dry-run prints a per-step diff; `--write` applies (backup in `.animation-audit/layout-backup/`).
+- `npm run motion:report` prints every step's added/changed/removed entities, moved count (`mv:` — entities whose x/y changed vs the previous step), card count, traffic, focus and flags. Review `FLAG: busy`, `cards`, `many-flows`.
 - `npm run screenshots` expects the dev server at `http://localhost:4173/`. If you run `npm run dev` (5173), use `SAGE_BASE=http://localhost:5173/ npm run screenshots`.
 
 ### What the validator will catch
@@ -208,9 +212,9 @@ Hard errors (build fails):
 Warnings (should be driven to zero unless deliberate):
 
 - Fewer than 6 or more than 14 steps; fewer than 3 metrics; body < 30 or > 120 words; more than 3 paragraphs; missing callout; body over 2 paragraphs.
+- Entities overlapping on screen; crowding (smallest gap < 10px); a sparse layout (< 25% hull fill with 3+ diagram bodies); a stray entity > 300px from its nearest diagram body (cards/zones excluded); an entity sitting off the 0.5 grid. Fix: `npm run layout:lesson -- <slug> <lesson>` (dry-run, review the moved ids, then `--write`).
 - First module fewer than 2 lessons / only one module.
 - Two cards overlap on screen (move them apart or run `layout:cards`).
-- A card is used as an inline hook in the wrong place.
 
 The hidden `example` topic intentionally has warnings; real topics should be clean.
 
@@ -282,7 +286,7 @@ The full entity table lives in `docs/AUTHORING.md §4`. Key rules:
 ### Coordinates
 
 - Grid units; projection `screenX = 14*(x+y)`, `screenY = 7*(x-y) - lift`. Positive `x` moves down-right; positive `y` moves down-left.
-- Reuse ids and positions across steps. Positions should **not change** between steps unless movement is the lesson; the scene animates moves at 520 ms. The camera frames the current step and refits when the composition changes; don't reserve empty slots for later nodes.
+- Reuse ids across steps. Positions stay fixed between steps except where `npm run layout:lesson` reflowed them in a step that adds or removes a node — those moves animate at 520 ms as part of the step. The camera frames the current step and refits when the composition changes; don't reserve empty slots for later nodes.
 - Recommended spacing after the larger art: blocks/servers `~6` units apart; db/queue `~6–8`; people `~8–10` from the next object; cards `≥ 6` units from anything. Keep the whole lesson roughly within `-12..12`.
 - `zone` `w`/`h` are **screen pixels**, not grid units (default 220×140).
 - `people.count` is a **number**; `1–7` draws that many figures, anything larger draws a crowd of 7 plus a count pill. Set `count: 1` for a single person.
@@ -341,7 +345,7 @@ Read `docs/ANIMATION.md` for the complete grammar. The essentials:
 - **Links** are straight unless blocked or given `via`, in which case they turn 90° on the iso grid. Node placement drives connector quality: align nodes on shared grid axes for straight lines.
 - **Dock** standalone reference cards with `"dock": "br"`; only steps that contain the card reserve the bottom strip.
 - **Motion phrase for recaps**: zero changes. If you want exit animation, make the recap scene slightly smaller than the peak.
-- **Don't move entities between steps** unless the move itself teaches (rare). A move tween is 520 ms.
+- **Never hand-move entities between steps.** Run `npm run layout:lesson` instead — reflow moves are bounded, purposeful, and animate at 520 ms.
 
 How to review motion:
 
@@ -420,6 +424,7 @@ Debugging checklist:
 | Put topic under a new territory | add `discipline` object in `topic.json` (§2) |
 | Pin a reference card bottom-right | `"dock": "br"` on a standalone `card`/`panel`; the engine reserves space |
 | Fix card collisions | move cards apart, `dock`, or `npm run layout:cards -- <slug>` |
+| Fix crowded/sparse scenes, uneven gaps, or a node arriving into a pre-made hole | `npm run layout:lesson -- <slug> <lesson>` (dry-run first, review the moved ids) |
 | Turn traffic on for one non-system step | `"motion": { "traffic": true }` on that step |
 | Spotlight the key change | `"motion": { "focus": ["entity-id"] }` |
 | Remove traffic from a step | `"motion": { "quiet": true }` on that step (or remove `flows`) |

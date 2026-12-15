@@ -61,15 +61,16 @@
         "entities": {
           "idea": {
             "type": "card",
-            "x": 0,
-            "y": 0,
+            "x": 15.5,
+            "y": 10.5,
+            "lift": 0,
             "title": "The idea",
             "lines": [
               "Say it in one line.",
               "Then show it happening."
             ],
-            "glyph": "idea",
-            "color": "sand"
+            "color": "sand",
+            "glyph": "idea"
           },
           "label": {
             "type": "term",
@@ -107,23 +108,24 @@
         "entities": {
           "idea": {
             "type": "card",
-            "x": 0,
-            "y": 0,
+            "x": 15.5,
+            "y": 10.5,
+            "lift": 0,
             "title": "The idea",
             "lines": [
               "Say it in one line.",
               "Then show it happening."
             ],
-            "glyph": "idea",
-            "color": "sand"
+            "color": "sand",
+            "glyph": "idea"
           },
           "snag": {
             "type": "block",
             "x": 6,
             "y": 2,
             "label": "Obstacle",
-            "glyph": "bolt",
             "color": "red",
+            "glyph": "bolt",
             "tags": [
               {
                 "text": "in the way",
@@ -178,30 +180,31 @@
             "type": "zone",
             "x": 2,
             "y": 0,
-            "w": 300,
-            "h": 180,
             "label": "the technique",
-            "color": "green"
+            "color": "green",
+            "w": 300,
+            "h": 180
           },
           "idea": {
             "type": "card",
-            "x": 0,
-            "y": 0,
+            "x": 15.5,
+            "y": 10.5,
+            "lift": 0,
             "title": "The idea",
             "lines": [
               "Say it in one line.",
               "Then show it happening."
             ],
-            "glyph": "idea",
-            "color": "sand"
+            "color": "sand",
+            "glyph": "idea"
           },
           "snag": {
             "type": "block",
             "x": 6,
             "y": 2,
             "label": "Obstacle",
-            "glyph": "bolt",
-            "color": "red"
+            "color": "red",
+            "glyph": "bolt"
           }
         },
         "links": {
@@ -250,32 +253,34 @@
             "type": "zone",
             "x": 2,
             "y": 0,
-            "w": 300,
-            "h": 180,
             "label": "the technique",
-            "color": "green"
+            "color": "green",
+            "w": 300,
+            "h": 180
           },
           "idea": {
             "type": "card",
-            "x": 0,
-            "y": 0,
+            "x": 15.5,
+            "y": 10.5,
+            "lift": 0,
             "title": "The pattern",
             "lines": [
               "One idea.",
               "One move.",
               "One takeaway."
             ],
-            "glyph": "spark",
-            "color": "green"
+            "color": "green",
+            "glyph": "spark"
           },
           "takeaway": {
             "type": "quote",
-            "x": -14,
-            "y": 14,
+            "x": 25.5,
+            "y": 0.5,
+            "lift": 0,
+            "sub": "the template rule",
             "lines": [
               "Every step changes one thing."
-            ],
-            "sub": "the template rule"
+            ]
           }
         },
         "links": {
@@ -310,15 +315,16 @@
         "entities": {
           "idea": {
             "type": "card",
-            "x": 0,
-            "y": 0,
+            "x": 15.5,
+            "y": 10.5,
+            "lift": 0,
             "title": "The lesson",
             "lines": [
               "Idea → snag → move → takeaway.",
               "One screen each."
             ],
-            "glyph": "check",
-            "color": "green"
+            "color": "green",
+            "glyph": "check"
           }
         },
         "links": {},

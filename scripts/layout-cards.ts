@@ -63,8 +63,9 @@ async function processLesson(file: string): Promise<{ cards: number; moved: numb
     const h = cardHeight(spec);
     const cy = cursorY + h / 2;
     const g = unproject(railCenterX, cy);
-    placed.push({ id, x: Number(g.x.toFixed(3)), y: Number(g.y.toFixed(3)) });
-    cursorY += h + 40;
+    // snap to the 0.5 grid so routed links and the layout audit see clean axes
+    placed.push({ id, x: Math.round(g.x * 2) / 2, y: Math.round(g.y * 2) / 2 });
+    cursorY += h + 64; // generous rail spacing: the layout:lesson audit uses slightly larger visual rects
   }
 
   let moved = 0;

@@ -55,6 +55,9 @@ export const EntityTypeSchema = z.enum([
 export const EntitySchema = z
   .object({
     type: EntityTypeSchema,
+    /** Authored per step in grid units. `npm run layout:lesson` may reflow x/y in a
+     *  step that adds or removes entities — the engine animates those moves; steps
+     *  with no structural change keep the previous layout verbatim. */
     x: z.number().default(0),
     y: z.number().default(0),
     lift: z.number().optional(),
@@ -133,7 +136,7 @@ export const MotionSchema = z
     quiet: z.boolean().optional(),
     /** Force packet traffic on for this step (e.g. a language dialogue). */
     traffic: z.boolean().optional(),
-    /** Keep the lesson camera, or let this step refit to its own content. */
+    /** Accepted for compatibility; every step already refits to its own content. */
     camera: z.enum(['lesson', 'fit']).optional(),
   })
   .optional();

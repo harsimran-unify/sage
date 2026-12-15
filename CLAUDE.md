@@ -14,7 +14,7 @@ If the user wants **another AI** to draft a topic's content, hand them **`docs/A
 2. `npm run new:topic -- <slug> "Title" [domain] [accent] [icon]`
 3. Write original lessons and practice. Never copy text, diagrams, or code from another course.
 4. `npm run validate -- <slug>` until 0 errors; `npm run stats` and `npm run motion:report -- <slug>` to review density and flags.
-5. If cards crowd a scene, `npm run layout:cards -- <slug>` or mark a standalone reference card `"dock": "br"`.
+5. If cards crowd a scene, `npm run layout:cards -- <slug>` or mark a standalone reference card `"dock": "br"`; then `npm run layout:lesson -- <slug>` to even out spacing and make room in steps that add or remove nodes (dry-run first, review the moved ids, then add `--write`).
 6. `npm run map:build` so the topic appears on the Atlas.
 7. `npm run dev -- --port 4173`; then `npm run screenshots` for a visual check (the script expects 4173).
 8. `npm test` and `npm run test:e2e` when the engine changes.
@@ -25,7 +25,7 @@ If the user wants **another AI** to draft a topic's content, hand them **`docs/A
 - 40–90 body words per step, 1–2 paragraphs; one callout on most steps.
 - 3–5 metrics per lesson, same keys every step.
 - 4–6 goals with 0-based step indices.
-- Scenes reuse ids and keep the same x/y across steps (no moving entities without intent); change at most 2–3 entities per step. Do not leave empty slots for future steps — the scene only contains the current step.
+- Scenes reuse ids; entities keep the same x/y across steps unless `npm run layout:lesson` reflowed them in the step that adds or removes a node (bounded local moves that animate as part of the step — never hand-move). Value-only steps are position-frozen. Do not leave empty slots for future steps — the scene only contains the current step.
 - Keep each lesson compact (roughly `-12..12` grid units): the camera frames the current step and smoothly refits when content grows; wide maps shrink text.
 - Connectors draw straight when the direct line is clear; only a blocked line or explicit `via` waypoints gets a 90° route on the isometric grid. Put linked nodes on a shared x or y when you want a straight iso-axis link; there is no auto-bow.
 - Animation follows `docs/ANIMATION.md`: traffic only on system-design `problem`/`solution`/`technique`; philosophy/language are quiet; recaps are settled and quieter than the peak. When a step adds content outside the current frame, the camera makes room first and new nodes/links arrive after it.
@@ -50,6 +50,7 @@ npm run validate [slug]
 npm run stats
 npm run map:build
 npm run layout:cards [slug]
+npm run layout:lesson [<slug>] [<lesson>] [--write]
 npm run motion:report [slug]
 npm run new:topic -- <slug> "Title" [domain] [accent] [icon]
 npm test

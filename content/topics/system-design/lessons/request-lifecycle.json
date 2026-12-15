@@ -83,8 +83,8 @@
             "x": -10,
             "y": -3,
             "label": "Browser",
-            "glyph": "globe",
-            "color": "sand"
+            "color": "sand",
+            "glyph": "globe"
           },
           "url": {
             "type": "term",
@@ -127,8 +127,8 @@
             "x": -10,
             "y": -3,
             "label": "Browser",
-            "glyph": "globe",
-            "color": "sand"
+            "color": "sand",
+            "glyph": "globe"
           },
           "url": {
             "type": "term",
@@ -138,11 +138,11 @@
           },
           "dns": {
             "type": "block",
-            "x": -5,
-            "y": 0,
+            "x": -6.5,
+            "y": 2.5,
             "label": "DNS",
-            "glyph": "globe",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "globe"
           }
         },
         "links": {
@@ -192,25 +192,25 @@
         "entities": {
           "browser": {
             "type": "device",
-            "x": -10,
+            "x": -10.5,
             "y": -3,
             "label": "Browser",
-            "glyph": "globe",
-            "color": "sand"
+            "color": "sand",
+            "glyph": "globe"
           },
           "url": {
             "type": "term",
-            "x": -16,
+            "x": -15.5,
             "y": -8,
             "label": "teashop.example"
           },
           "dns": {
             "type": "block",
-            "x": -5,
-            "y": 0,
+            "x": -5.5,
+            "y": 4.5,
             "label": "DNS",
-            "glyph": "globe",
             "color": "blue",
+            "glyph": "globe",
             "tags": [
               {
                 "text": "cached",
@@ -220,12 +220,12 @@
           },
           "edge": {
             "type": "block",
-            "x": 2,
-            "y": 1,
+            "x": 0.5,
+            "y": -6,
             "label": "Edge",
             "sub": "nearby",
-            "glyph": "server",
-            "color": "teal"
+            "color": "teal",
+            "glyph": "server"
           }
         },
         "links": {
@@ -282,25 +282,25 @@
         "entities": {
           "browser": {
             "type": "device",
-            "x": -10,
+            "x": -10.5,
             "y": -3,
             "label": "Browser",
-            "glyph": "globe",
-            "color": "sand"
+            "color": "sand",
+            "glyph": "globe"
           },
           "url": {
             "type": "term",
-            "x": -16,
+            "x": -15,
             "y": -8,
             "label": "teashop.example"
           },
           "dns": {
             "type": "block",
-            "x": -5,
-            "y": 0,
+            "x": -6,
+            "y": 2.5,
             "label": "DNS",
-            "glyph": "globe",
             "color": "blue",
+            "glyph": "globe",
             "tags": [
               {
                 "text": "cached",
@@ -310,17 +310,17 @@
           },
           "edge": {
             "type": "block",
-            "x": 2,
-            "y": 1,
+            "x": 8,
+            "y": -8.5,
             "label": "Edge",
             "sub": "nearby",
-            "glyph": "server",
-            "color": "teal"
+            "color": "teal",
+            "glyph": "server"
           },
           "tls": {
             "type": "term",
-            "x": 0,
-            "y": -7,
+            "x": -1,
+            "y": -6,
             "label": "TLS keys"
           }
         },
@@ -385,11 +385,11 @@
         "entities": {
           "browser": {
             "type": "device",
-            "x": -10,
+            "x": -10.5,
             "y": -3,
             "label": "Browser",
-            "glyph": "globe",
-            "color": "sand"
+            "color": "sand",
+            "glyph": "globe"
           },
           "url": {
             "type": "term",
@@ -399,11 +399,11 @@
           },
           "dns": {
             "type": "block",
-            "x": -5,
-            "y": 0,
+            "x": -6.5,
+            "y": 2.5,
             "label": "DNS",
-            "glyph": "globe",
             "color": "blue",
+            "glyph": "globe",
             "tags": [
               {
                 "text": "cached",
@@ -413,26 +413,26 @@
           },
           "edge": {
             "type": "block",
-            "x": 2,
-            "y": 1,
+            "x": 4,
+            "y": -12.5,
             "label": "Edge",
             "sub": "nearby",
-            "glyph": "server",
-            "color": "teal"
+            "color": "teal",
+            "glyph": "server"
           },
           "tls": {
             "type": "term",
-            "x": 0,
-            "y": -7,
+            "x": -1.5,
+            "y": -6.5,
             "label": "TLS keys"
           },
           "origin": {
             "type": "block",
-            "x": 9,
-            "y": 2,
+            "x": 4,
+            "y": -4,
             "label": "Origin",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           }
         },
         "links": {
@@ -505,8 +505,8 @@
             "x": -10,
             "y": -3,
             "label": "Browser",
-            "glyph": "globe",
-            "color": "sand"
+            "color": "sand",
+            "glyph": "globe"
           },
           "url": {
             "type": "term",
@@ -516,11 +516,11 @@
           },
           "dns": {
             "type": "block",
-            "x": -5,
-            "y": 0,
+            "x": -6,
+            "y": 3,
             "label": "DNS",
-            "glyph": "globe",
             "color": "blue",
+            "glyph": "globe",
             "tags": [
               {
                 "text": "cached",
@@ -530,31 +530,31 @@
           },
           "edge": {
             "type": "block",
-            "x": 2,
-            "y": 1,
+            "x": 7,
+            "y": -8,
             "label": "Edge",
             "sub": "nearby",
-            "glyph": "server",
-            "color": "teal"
+            "color": "teal",
+            "glyph": "server"
           },
           "tls": {
             "type": "term",
-            "x": 0,
-            "y": -7,
+            "x": -0.5,
+            "y": -8.5,
             "label": "TLS keys"
           },
           "origin": {
             "type": "block",
             "x": 9,
-            "y": 2,
+            "y": 6,
             "label": "Origin",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "db": {
             "type": "db",
-            "x": 15,
-            "y": 3,
+            "x": 9,
+            "y": -2.5,
             "label": "products",
             "color": "violet"
           }
@@ -636,8 +636,8 @@
             "x": -10,
             "y": -3,
             "label": "Browser",
-            "glyph": "globe",
-            "color": "sand"
+            "color": "sand",
+            "glyph": "globe"
           },
           "url": {
             "type": "term",
@@ -647,11 +647,11 @@
           },
           "dns": {
             "type": "block",
-            "x": -5,
-            "y": 0,
+            "x": -6,
+            "y": 3,
             "label": "DNS",
-            "glyph": "globe",
             "color": "blue",
+            "glyph": "globe",
             "tags": [
               {
                 "text": "cached",
@@ -661,31 +661,31 @@
           },
           "edge": {
             "type": "block",
-            "x": 2,
-            "y": 1,
+            "x": 7.5,
+            "y": -8.5,
             "label": "Edge",
             "sub": "nearby",
-            "glyph": "server",
-            "color": "teal"
+            "color": "teal",
+            "glyph": "server"
           },
           "tls": {
             "type": "term",
             "x": 0,
-            "y": -7,
+            "y": -8.5,
             "label": "TLS keys"
           },
           "origin": {
             "type": "block",
-            "x": 9,
-            "y": 2,
+            "x": 7.5,
+            "y": 5.5,
             "label": "Origin",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "db": {
             "type": "db",
-            "x": 15,
-            "y": 3,
+            "x": 16.5,
+            "y": -8.5,
             "label": "products",
             "color": "violet"
           }
@@ -770,25 +770,25 @@
         "entities": {
           "browser": {
             "type": "device",
-            "x": -10,
-            "y": -3,
+            "x": -8,
+            "y": -2.5,
             "label": "Browser",
-            "glyph": "globe",
-            "color": "sand"
+            "color": "sand",
+            "glyph": "globe"
           },
           "url": {
             "type": "term",
-            "x": -16,
+            "x": -13.5,
             "y": -8,
             "label": "teashop.example"
           },
           "dns": {
             "type": "block",
-            "x": -5,
-            "y": 0,
+            "x": -6,
+            "y": 3.5,
             "label": "DNS",
-            "glyph": "globe",
             "color": "blue",
+            "glyph": "globe",
             "tags": [
               {
                 "text": "cached",
@@ -798,12 +798,12 @@
           },
           "edge": {
             "type": "block",
-            "x": 2,
-            "y": 1,
+            "x": 6.5,
+            "y": -8,
             "label": "Edge",
             "sub": "nearby",
-            "glyph": "server",
             "color": "teal",
+            "glyph": "server",
             "tags": [
               {
                 "text": "keep-alive",
@@ -813,22 +813,22 @@
           },
           "tls": {
             "type": "term",
-            "x": 0,
-            "y": -7,
+            "x": -0.5,
+            "y": -8.5,
             "label": "TLS keys"
           },
           "origin": {
             "type": "block",
-            "x": 9,
-            "y": 2,
+            "x": 7.5,
+            "y": 3,
             "label": "Origin",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "db": {
             "type": "db",
-            "x": 15,
-            "y": 3,
+            "x": 14.5,
+            "y": -8.5,
             "label": "products",
             "color": "violet"
           }
@@ -919,25 +919,25 @@
         "entities": {
           "browser": {
             "type": "device",
-            "x": -10,
-            "y": -3,
+            "x": -8,
+            "y": -4.5,
             "label": "Browser",
-            "glyph": "globe",
-            "color": "sand"
+            "color": "sand",
+            "glyph": "globe"
           },
           "url": {
             "type": "term",
-            "x": -16,
+            "x": -14,
             "y": -8,
             "label": "teashop.example"
           },
           "dns": {
             "type": "block",
-            "x": -5,
-            "y": 0,
+            "x": -8,
+            "y": 5,
             "label": "DNS",
-            "glyph": "globe",
             "color": "blue",
+            "glyph": "globe",
             "tags": [
               {
                 "text": "cached",
@@ -947,12 +947,12 @@
           },
           "edge": {
             "type": "block",
-            "x": 2,
-            "y": 1,
+            "x": 8,
+            "y": -8.5,
             "label": "Edge",
             "sub": "nearby",
-            "glyph": "server",
             "color": "teal",
+            "glyph": "server",
             "tags": [
               {
                 "text": "keep-alive",
@@ -962,29 +962,29 @@
           },
           "tls": {
             "type": "term",
-            "x": 0,
-            "y": -7,
+            "x": 1,
+            "y": -8.5,
             "label": "TLS keys"
           },
           "origin": {
             "type": "block",
-            "x": 9,
-            "y": 2,
+            "x": 7.5,
+            "y": 4.5,
             "label": "Origin",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "db": {
             "type": "db",
-            "x": 15,
-            "y": 3,
+            "x": 16,
+            "y": -8.5,
             "label": "products",
             "color": "violet"
           },
           "budget": {
             "type": "term",
-            "x": -14,
-            "y": 4,
+            "x": -2.5,
+            "y": -1,
             "label": "212 ms budget"
           }
         },
@@ -1071,25 +1071,25 @@
         "entities": {
           "browser": {
             "type": "device",
-            "x": -10,
+            "x": -9.5,
             "y": -3,
             "label": "Browser",
-            "glyph": "globe",
-            "color": "sand"
+            "color": "sand",
+            "glyph": "globe"
           },
           "url": {
             "type": "term",
-            "x": -16,
+            "x": -14.5,
             "y": -8,
             "label": "teashop.example"
           },
           "dns": {
             "type": "block",
-            "x": -5,
-            "y": 0,
+            "x": -6,
+            "y": 3,
             "label": "DNS",
-            "glyph": "globe",
             "color": "blue",
+            "glyph": "globe",
             "tags": [
               {
                 "text": "cached",
@@ -1099,12 +1099,12 @@
           },
           "edge": {
             "type": "block",
-            "x": 2,
-            "y": 1,
+            "x": 7,
+            "y": -8.5,
             "label": "Edge",
             "sub": "nearby",
-            "glyph": "server",
             "color": "teal",
+            "glyph": "server",
             "tags": [
               {
                 "text": "keep-alive",
@@ -1115,28 +1115,28 @@
           "tls": {
             "type": "term",
             "x": 0,
-            "y": -7,
+            "y": -8.5,
             "label": "TLS keys"
           },
           "origin": {
             "type": "block",
-            "x": 9,
-            "y": 2,
+            "x": 7.5,
+            "y": 3.5,
             "label": "Origin",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "db": {
             "type": "db",
-            "x": 15,
-            "y": 3,
+            "x": 14.5,
+            "y": -8.5,
             "label": "products",
             "color": "violet"
           },
           "budget": {
             "type": "term",
-            "x": -14,
-            "y": 4,
+            "x": -16.5,
+            "y": 3.5,
             "label": "212 ms budget"
           }
         },

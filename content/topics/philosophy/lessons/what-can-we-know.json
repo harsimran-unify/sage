@@ -65,22 +65,23 @@
         "entities": {
           "knower": {
             "type": "people",
-            "x": -12.86,
+            "x": -13,
             "y": -10,
             "label": "the knower",
             "count": 1
           },
           "claim": {
             "type": "card",
-            "x": 0,
-            "y": 0,
+            "x": -4,
+            "y": 12.5,
+            "lift": 0,
             "title": "The claim",
             "lines": [
               "The sun will rise",
               "tomorrow."
             ],
-            "glyph": "idea",
-            "color": "sand"
+            "color": "sand",
+            "glyph": "idea"
           }
         },
         "links": {
@@ -119,35 +120,37 @@
         "entities": {
           "knower": {
             "type": "people",
-            "x": -12.86,
+            "x": -13,
             "y": -10,
             "label": "the knower",
             "count": 1
           },
           "claim": {
             "type": "card",
-            "x": 0,
-            "y": 0,
+            "x": -4,
+            "y": 12.5,
+            "lift": 0,
             "title": "The claim",
             "lines": [
               "The sun will rise",
               "tomorrow."
             ],
-            "glyph": "idea",
-            "color": "sand"
+            "color": "sand",
+            "glyph": "idea"
           },
           "doubt": {
             "type": "card",
-            "x": 11.43,
-            "y": 11.43,
+            "x": 7.5,
+            "y": 1.5,
+            "lift": 0,
             "title": "Descartes' doubt",
             "lines": [
               "Senses deceive.",
               "Dreams feel real.",
               "A demon could lie."
             ],
-            "glyph": "search",
-            "color": "red"
+            "color": "red",
+            "glyph": "search"
           }
         },
         "links": {
@@ -193,45 +196,48 @@
         "entities": {
           "knower": {
             "type": "people",
-            "x": -12.86,
+            "x": -13,
             "y": -10,
             "label": "the knower",
             "count": 1
           },
           "claim": {
             "type": "card",
-            "x": 0,
-            "y": 0,
+            "x": -4,
+            "y": 12.5,
+            "lift": 0,
             "title": "The claim",
             "lines": [
               "The sun will rise",
               "tomorrow."
             ],
-            "glyph": "idea",
-            "color": "sand"
+            "color": "sand",
+            "glyph": "idea"
           },
           "doubt": {
             "type": "card",
-            "x": 11.43,
-            "y": 11.43,
+            "x": 7.5,
+            "y": 1.5,
+            "lift": 0,
             "title": "Descartes' doubt",
             "lines": [
               "Senses deceive.",
               "Dreams feel real.",
               "A demon could lie."
             ],
-            "glyph": "search",
-            "color": "red"
+            "color": "red",
+            "glyph": "search"
           },
           "cogito": {
             "type": "quote",
-            "x": 11.43,
-            "y": -11.43,
+            "x": 18.5,
+            "y": -9.5,
+            "lift": 0,
+            "sub": "René Descartes, Discourse on Method (1637)",
             "lines": [
               "I think,",
               "therefore I am."
-            ],
-            "sub": "René Descartes, Discourse on Method (1637)"
+            ]
           }
         },
         "links": {
@@ -283,50 +289,53 @@
         "entities": {
           "knower": {
             "type": "people",
-            "x": -12.86,
+            "x": -13,
             "y": -10,
             "label": "the knower",
             "count": 1
           },
           "claim": {
             "type": "card",
-            "x": 0,
-            "y": 0,
+            "x": -4,
+            "y": 12.5,
+            "lift": 0,
             "title": "The claim",
             "lines": [
               "The sun will rise",
               "tomorrow."
             ],
-            "glyph": "idea",
-            "color": "sand"
+            "color": "sand",
+            "glyph": "idea"
           },
           "doubt": {
             "type": "card",
-            "x": 11.43,
-            "y": 11.43,
+            "x": 7.5,
+            "y": 1.5,
+            "lift": 0,
             "title": "Descartes' doubt",
             "lines": [
               "Senses deceive.",
               "Dreams feel real.",
               "A demon could lie."
             ],
-            "glyph": "search",
-            "color": "red"
+            "color": "red",
+            "glyph": "search"
           },
           "cogito": {
             "type": "quote",
-            "x": 11.43,
-            "y": -11.43,
+            "x": 18.5,
+            "y": -9.5,
+            "lift": 0,
+            "sub": "René Descartes, Discourse on Method (1637)",
             "lines": [
               "I think,",
               "therefore I am."
-            ],
-            "sub": "René Descartes, Discourse on Method (1637)"
+            ]
           },
           "gap": {
             "type": "node",
-            "x": 17.86,
-            "y": -2.14,
+            "x": -1,
+            "y": -7,
             "label": "the gap",
             "glyph": "route"
           }
@@ -386,57 +395,60 @@
         "entities": {
           "knower": {
             "type": "people",
-            "x": -12.86,
+            "x": -13,
             "y": -10,
             "label": "the knower",
             "count": 1
           },
           "claim": {
             "type": "card",
-            "x": 0,
-            "y": 0,
+            "x": -4,
+            "y": 12.5,
+            "lift": 0,
             "title": "The claim",
             "lines": [
               "The sun will rise",
               "tomorrow."
             ],
-            "glyph": "idea",
-            "color": "sand"
+            "color": "sand",
+            "glyph": "idea"
           },
           "doubt": {
             "type": "card",
-            "x": 11.43,
-            "y": 11.43,
+            "x": 7.5,
+            "y": 1.5,
+            "lift": 0,
             "title": "Descartes' doubt",
             "lines": [
               "Senses deceive.",
               "Dreams feel real.",
               "A demon could lie."
             ],
-            "glyph": "search",
-            "color": "red"
+            "color": "red",
+            "glyph": "search"
           },
           "cogito": {
             "type": "quote",
-            "x": 11.43,
-            "y": -11.43,
+            "x": 18.5,
+            "y": -9.5,
+            "lift": 0,
+            "sub": "René Descartes, Discourse on Method (1637)",
             "lines": [
               "I think,",
               "therefore I am."
-            ],
-            "sub": "René Descartes, Discourse on Method (1637)"
+            ]
           },
           "gap": {
             "type": "node",
-            "x": 17.86,
-            "y": -2.14,
+            "x": -3.5,
+            "y": -6,
             "label": "the gap",
             "glyph": "route"
           },
           "rationalism": {
             "type": "node",
-            "x": -17.86,
-            "y": -0.71,
+            "x": -14.5,
+            "y": 1.5,
             "label": "reason first",
             "glyph": "idea"
           }
@@ -503,64 +515,67 @@
         "entities": {
           "knower": {
             "type": "people",
-            "x": -12.86,
-            "y": -10,
+            "x": -13.5,
+            "y": -9.5,
             "label": "the knower",
             "count": 1
           },
           "claim": {
             "type": "card",
-            "x": 0,
-            "y": 0,
+            "x": -4,
+            "y": 12.5,
+            "lift": 0,
             "title": "The claim",
             "lines": [
               "The sun will rise",
               "tomorrow."
             ],
-            "glyph": "idea",
-            "color": "sand"
+            "color": "sand",
+            "glyph": "idea"
           },
           "doubt": {
             "type": "card",
-            "x": 11.43,
-            "y": 11.43,
+            "x": 7.5,
+            "y": 1.5,
+            "lift": 0,
             "title": "Descartes' doubt",
             "lines": [
               "Senses deceive.",
               "Dreams feel real.",
               "A demon could lie."
             ],
-            "glyph": "search",
-            "color": "red"
+            "color": "red",
+            "glyph": "search"
           },
           "cogito": {
             "type": "quote",
-            "x": 11.43,
-            "y": -11.43,
+            "x": 18.5,
+            "y": -9.5,
+            "lift": 0,
+            "sub": "René Descartes, Discourse on Method (1637)",
             "lines": [
               "I think,",
               "therefore I am."
-            ],
-            "sub": "René Descartes, Discourse on Method (1637)"
+            ]
           },
           "gap": {
             "type": "node",
-            "x": 17.86,
-            "y": -2.14,
+            "x": -2.5,
+            "y": -5,
             "label": "the gap",
             "glyph": "route"
           },
           "rationalism": {
             "type": "node",
-            "x": -17.86,
-            "y": -0.71,
+            "x": -19,
+            "y": 4,
             "label": "reason first",
             "glyph": "idea"
           },
           "empiricism": {
             "type": "node",
-            "x": -2.14,
-            "y": -13.57,
+            "x": -2,
+            "y": -14.5,
             "label": "experience first",
             "glyph": "search"
           }
@@ -633,78 +648,82 @@
         "entities": {
           "knower": {
             "type": "people",
-            "x": -12.86,
+            "x": -13,
             "y": -10,
             "label": "the knower",
             "count": 1
           },
           "claim": {
             "type": "card",
-            "x": 0,
-            "y": 0,
+            "x": -4,
+            "y": 12.5,
+            "lift": 0,
             "title": "The claim",
             "lines": [
               "The sun will rise",
               "tomorrow."
             ],
-            "glyph": "idea",
-            "color": "sand"
+            "color": "sand",
+            "glyph": "idea"
           },
           "doubt": {
             "type": "card",
-            "x": 11.43,
-            "y": 11.43,
+            "x": 7.5,
+            "y": 1.5,
+            "lift": 0,
             "title": "Descartes' doubt",
             "lines": [
               "Senses deceive.",
               "Dreams feel real.",
               "A demon could lie."
             ],
-            "glyph": "search",
-            "color": "red"
+            "color": "red",
+            "glyph": "search"
           },
           "cogito": {
             "type": "quote",
-            "x": 11.43,
-            "y": -11.43,
+            "x": 18.5,
+            "y": -9.5,
+            "lift": 0,
+            "sub": "René Descartes, Discourse on Method (1637)",
             "lines": [
               "I think,",
               "therefore I am."
-            ],
-            "sub": "René Descartes, Discourse on Method (1637)"
+            ]
           },
           "gap": {
             "type": "node",
-            "x": 17.86,
-            "y": -2.14,
+            "x": -3,
+            "y": -6,
             "label": "the gap",
             "glyph": "route"
           },
           "rationalism": {
             "type": "node",
-            "x": -17.86,
-            "y": -0.71,
+            "x": -21,
+            "y": 6,
             "label": "reason first",
             "glyph": "idea"
           },
           "empiricism": {
             "type": "node",
-            "x": -2.14,
-            "y": -13.57,
+            "x": -3.5,
+            "y": -17,
             "label": "experience first",
             "glyph": "search"
           },
           "induction": {
             "type": "card",
-            "x": -12.14,
-            "y": 12.14,
+            "x": 29,
+            "y": -20,
+            "lift": 0,
             "title": "Hume's problem",
             "lines": [
               "The future resembles",
               "the past... but why?"
             ],
-            "glyph": "bolt",
-            "color": "amber"
+            "color": "amber",
+            "glyph": "bolt"
           }
         },
         "links": {
@@ -771,6 +790,12 @@
         "+ The circular route",
         "~ Claims 5 → 6"
       ],
+      "motion": {
+        "focus": [
+          "induction",
+          "claim"
+        ]
+      },
       "metrics": {
         "claims": 6,
         "certainty": 30,
@@ -780,78 +805,82 @@
         "entities": {
           "knower": {
             "type": "people",
-            "x": -12.86,
+            "x": -13,
             "y": -10,
             "label": "the knower",
             "count": 1
           },
           "claim": {
             "type": "card",
-            "x": 0,
-            "y": 0,
+            "x": -4,
+            "y": 12.5,
+            "lift": 0,
             "title": "The claim",
             "lines": [
               "The sun will rise",
               "tomorrow."
             ],
-            "glyph": "idea",
-            "color": "sand"
+            "color": "sand",
+            "glyph": "idea"
           },
           "doubt": {
             "type": "card",
-            "x": 11.43,
-            "y": 11.43,
+            "x": 7.5,
+            "y": 1.5,
+            "lift": 0,
             "title": "Descartes' doubt",
             "lines": [
               "Senses deceive.",
               "Dreams feel real.",
               "A demon could lie."
             ],
-            "glyph": "search",
-            "color": "red"
+            "color": "red",
+            "glyph": "search"
           },
           "cogito": {
             "type": "quote",
-            "x": 11.43,
-            "y": -11.43,
+            "x": 18.5,
+            "y": -9.5,
+            "lift": 0,
+            "sub": "René Descartes, Discourse on Method (1637)",
             "lines": [
               "I think,",
               "therefore I am."
-            ],
-            "sub": "René Descartes, Discourse on Method (1637)"
+            ]
           },
           "gap": {
             "type": "node",
-            "x": 17.86,
-            "y": -2.14,
+            "x": -1,
+            "y": -6,
             "label": "the gap",
             "glyph": "route"
           },
           "rationalism": {
             "type": "node",
-            "x": -17.86,
-            "y": -0.71,
+            "x": -21,
+            "y": 6,
             "label": "reason first",
             "glyph": "idea"
           },
           "empiricism": {
             "type": "node",
-            "x": -2.14,
-            "y": -13.57,
+            "x": 0.5,
+            "y": -16.5,
             "label": "experience first",
             "glyph": "search"
           },
           "induction": {
             "type": "card",
-            "x": -12.14,
-            "y": 12.14,
+            "x": 29,
+            "y": -20,
+            "lift": 0,
             "title": "Hume's problem",
             "lines": [
               "The future resembles",
               "the past... but why?"
             ],
-            "glyph": "bolt",
-            "color": "amber"
+            "color": "amber",
+            "glyph": "bolt"
           }
         },
         "links": {
@@ -901,24 +930,18 @@
           "circle": {
             "from": "induction",
             "to": "claim",
-            "heads": "end",
-            "label": "predicts again",
-            "style": "dashed",
             "via": [
               [
                 -7,
                 -15
               ]
-            ]
+            ],
+            "heads": "end",
+            "label": "predicts again",
+            "style": "dashed"
           }
         },
         "flows": []
-      },
-      "motion": {
-        "focus": [
-          "induction",
-          "claim"
-        ]
       }
     },
     {
@@ -946,83 +969,87 @@
         "entities": {
           "knower": {
             "type": "people",
-            "x": -12.86,
-            "y": -10,
+            "x": -18,
+            "y": -7.5,
             "label": "the knower",
             "count": 1
           },
           "claim": {
             "type": "card",
-            "x": 0,
-            "y": 0,
+            "x": -4,
+            "y": 12.5,
+            "lift": 0,
             "title": "The claim",
             "lines": [
               "The sun will rise",
               "tomorrow."
             ],
-            "glyph": "idea",
-            "color": "sand"
+            "color": "sand",
+            "glyph": "idea"
           },
           "doubt": {
             "type": "card",
-            "x": 11.43,
-            "y": 11.43,
+            "x": 7.5,
+            "y": 1.5,
+            "lift": 0,
             "title": "Descartes' doubt",
             "lines": [
               "Senses deceive.",
               "Dreams feel real.",
               "A demon could lie."
             ],
-            "glyph": "search",
-            "color": "red"
+            "color": "red",
+            "glyph": "search"
           },
           "cogito": {
             "type": "quote",
-            "x": 11.43,
-            "y": -11.43,
+            "x": 18.5,
+            "y": -9.5,
+            "lift": 0,
+            "sub": "René Descartes, Discourse on Method (1637)",
             "lines": [
               "I think,",
               "therefore I am."
-            ],
-            "sub": "René Descartes, Discourse on Method (1637)"
+            ]
           },
           "gap": {
             "type": "node",
-            "x": 17.86,
-            "y": -2.14,
+            "x": -8,
+            "y": -14.5,
             "label": "the gap",
             "glyph": "route"
           },
           "rationalism": {
             "type": "node",
-            "x": -17.86,
-            "y": -0.71,
+            "x": -21,
+            "y": 6,
             "label": "reason first",
             "glyph": "idea"
           },
           "empiricism": {
             "type": "node",
-            "x": -2.14,
-            "y": -13.57,
+            "x": 2,
+            "y": -15.5,
             "label": "experience first",
             "glyph": "search"
           },
           "induction": {
             "type": "card",
-            "x": -12.14,
-            "y": 12.14,
+            "x": 29,
+            "y": -20,
+            "lift": 0,
             "title": "Hume's problem",
             "lines": [
               "The future resembles",
               "the past... but why?"
             ],
-            "glyph": "bolt",
-            "color": "amber"
+            "color": "amber",
+            "glyph": "bolt"
           },
           "layers": {
             "type": "stack",
-            "x": -2.86,
-            "y": -20,
+            "x": -7.5,
+            "y": -21,
             "label": [
               "logic",
               "science",
@@ -1115,57 +1142,60 @@
         "entities": {
           "knower": {
             "type": "people",
-            "x": -12.86,
+            "x": -13,
             "y": -10,
             "label": "the knower",
             "count": 1
           },
           "claim": {
             "type": "card",
-            "x": 0,
-            "y": 0,
+            "x": -4,
+            "y": 12.5,
+            "lift": 0,
             "title": "The claim",
             "lines": [
               "The sun will rise",
               "tomorrow."
             ],
-            "glyph": "idea",
-            "color": "sand"
+            "color": "sand",
+            "glyph": "idea"
           },
           "doubt": {
             "type": "card",
-            "x": 11.43,
-            "y": 11.43,
+            "x": 7.5,
+            "y": 1.5,
+            "lift": 0,
             "title": "Descartes' doubt",
             "lines": [
               "Senses deceive.",
               "Dreams feel real.",
               "A demon could lie."
             ],
-            "glyph": "search",
-            "color": "red"
+            "color": "red",
+            "glyph": "search"
           },
           "cogito": {
             "type": "quote",
-            "x": 11.43,
-            "y": -11.43,
+            "x": 18.5,
+            "y": -9.5,
+            "lift": 0,
+            "sub": "René Descartes, Discourse on Method (1637)",
             "lines": [
               "I think,",
               "therefore I am."
-            ],
-            "sub": "René Descartes, Discourse on Method (1637)"
+            ]
           },
           "gap": {
             "type": "node",
-            "x": 17.86,
-            "y": -2.14,
+            "x": -3.5,
+            "y": -6,
             "label": "the gap",
             "glyph": "route"
           },
           "layers": {
             "type": "stack",
-            "x": -2.86,
-            "y": -20,
+            "x": -3.5,
+            "y": -18,
             "label": [
               "logic",
               "science",

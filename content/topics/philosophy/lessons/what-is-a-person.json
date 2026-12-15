@@ -65,15 +65,15 @@
         "entities": {
           "you10": {
             "type": "people",
-            "x": -13.57,
-            "y": -9.29,
+            "x": -10.5,
+            "y": -7,
             "label": "you at ten",
             "count": 1
           },
           "younow": {
             "type": "people",
-            "x": 0,
-            "y": 0,
+            "x": -3,
+            "y": -2,
             "label": "you now",
             "count": 1
           }
@@ -114,29 +114,30 @@
         "entities": {
           "you10": {
             "type": "people",
-            "x": -13.57,
-            "y": -9.29,
+            "x": -10.5,
+            "y": -7,
             "label": "you at ten",
             "count": 1
           },
           "younow": {
             "type": "people",
-            "x": 0,
-            "y": 0,
+            "x": -3,
+            "y": -2,
             "label": "you now",
             "count": 1
           },
           "ship": {
             "type": "card",
-            "x": -23.57,
-            "y": 2.14,
+            "x": 16,
+            "y": 13.5,
+            "lift": 0,
             "title": "The ship of Theseus",
             "lines": [
               "Every plank replaced.",
               "Still the same ship?"
             ],
-            "glyph": "waves",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "waves"
           }
         },
         "links": {
@@ -182,34 +183,35 @@
         "entities": {
           "you10": {
             "type": "people",
-            "x": -13.57,
-            "y": -9.29,
+            "x": -10.5,
+            "y": -7,
             "label": "you at ten",
             "count": 1
           },
           "younow": {
             "type": "people",
-            "x": 0,
-            "y": 0,
+            "x": -3,
+            "y": -2,
             "label": "you now",
             "count": 1
           },
           "ship": {
             "type": "card",
-            "x": -23.57,
-            "y": 2.14,
+            "x": 16,
+            "y": 13.5,
+            "lift": 0,
             "title": "The ship of Theseus",
             "lines": [
               "Every plank replaced.",
               "Still the same ship?"
             ],
-            "glyph": "waves",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "waves"
           },
           "body": {
             "type": "stack",
-            "x": 7.14,
-            "y": 10,
+            "x": 1,
+            "y": 4.5,
             "label": [
               "body",
               "brain"
@@ -265,34 +267,35 @@
         "entities": {
           "you10": {
             "type": "people",
-            "x": -13.57,
-            "y": -9.29,
+            "x": -10.5,
+            "y": -7,
             "label": "you at ten",
             "count": 1
           },
           "younow": {
             "type": "people",
-            "x": 0,
-            "y": 0,
+            "x": -3,
+            "y": -3.5,
             "label": "you now",
             "count": 1
           },
           "ship": {
             "type": "card",
-            "x": -23.57,
-            "y": 2.14,
+            "x": 16,
+            "y": 13.5,
+            "lift": 0,
             "title": "The ship of Theseus",
             "lines": [
               "Every plank replaced.",
               "Still the same ship?"
             ],
-            "glyph": "waves",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "waves"
           },
           "body": {
             "type": "stack",
-            "x": 7.14,
-            "y": 10,
+            "x": 1,
+            "y": 4.5,
             "label": [
               "body",
               "brain"
@@ -300,8 +303,8 @@
           },
           "memory": {
             "type": "term",
-            "x": 14.29,
-            "y": 0,
+            "x": 8.5,
+            "y": -3.5,
             "label": "memory"
           }
         },
@@ -358,34 +361,35 @@
         "entities": {
           "you10": {
             "type": "people",
-            "x": -13.57,
-            "y": -9.29,
+            "x": -10.5,
+            "y": -7,
             "label": "you at ten",
             "count": 1
           },
           "younow": {
             "type": "people",
-            "x": 0,
-            "y": 0,
+            "x": -1.5,
+            "y": -4,
             "label": "you now",
             "count": 1
           },
           "ship": {
             "type": "card",
-            "x": -23.57,
-            "y": 2.14,
+            "x": 16,
+            "y": 13.5,
+            "lift": 0,
             "title": "The ship of Theseus",
             "lines": [
               "Every plank replaced.",
               "Still the same ship?"
             ],
-            "glyph": "waves",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "waves"
           },
           "body": {
             "type": "stack",
-            "x": 7.14,
-            "y": 10,
+            "x": 0,
+            "y": 4,
             "label": [
               "body",
               "brain"
@@ -393,14 +397,14 @@
           },
           "memory": {
             "type": "term",
-            "x": 14.29,
-            "y": 0,
+            "x": 8,
+            "y": -4,
             "label": "memory"
           },
           "gap": {
             "type": "node",
-            "x": 20,
-            "y": 2.86,
+            "x": 11.5,
+            "y": -0.5,
             "label": "the gaps",
             "glyph": "route"
           }
@@ -465,34 +469,35 @@
         "entities": {
           "you10": {
             "type": "people",
-            "x": -13.57,
-            "y": -9.29,
+            "x": -10.5,
+            "y": -7,
             "label": "you at ten",
             "count": 1
           },
           "younow": {
             "type": "people",
-            "x": 0,
-            "y": 0,
+            "x": -1.5,
+            "y": -4,
             "label": "you now",
             "count": 1
           },
           "ship": {
             "type": "card",
-            "x": -23.57,
-            "y": 2.14,
+            "x": 16,
+            "y": 13.5,
+            "lift": 0,
             "title": "The ship of Theseus",
             "lines": [
               "Every plank replaced.",
               "Still the same ship?"
             ],
-            "glyph": "waves",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "waves"
           },
           "body": {
             "type": "stack",
-            "x": 7.14,
-            "y": 10,
+            "x": 0,
+            "y": 3.5,
             "label": [
               "body",
               "brain"
@@ -500,28 +505,29 @@
           },
           "memory": {
             "type": "term",
-            "x": 14.29,
-            "y": 0,
+            "x": 8.5,
+            "y": -4,
             "label": "memory"
           },
           "gap": {
             "type": "node",
-            "x": 20,
-            "y": 2.86,
+            "x": 12.5,
+            "y": -0.5,
             "label": "the gaps",
             "glyph": "route"
           },
           "teleporter": {
             "type": "card",
-            "x": -2.14,
-            "y": 23.57,
+            "x": 26.5,
+            "y": 2.5,
+            "lift": 0,
             "title": "The teleporter",
             "lines": [
               "Scan. Destroy.",
               "Rebuild the copy."
             ],
-            "glyph": "bolt",
-            "color": "amber"
+            "color": "amber",
+            "glyph": "bolt"
           }
         },
         "links": {
@@ -590,34 +596,35 @@
         "entities": {
           "you10": {
             "type": "people",
-            "x": -13.57,
-            "y": -9.29,
+            "x": -11,
+            "y": -7,
             "label": "you at ten",
             "count": 1
           },
           "younow": {
             "type": "people",
-            "x": 0,
-            "y": 0,
+            "x": -4.5,
+            "y": -3,
             "label": "you now",
             "count": 1
           },
           "ship": {
             "type": "card",
-            "x": -23.57,
-            "y": 2.14,
+            "x": 16,
+            "y": 13.5,
+            "lift": 0,
             "title": "The ship of Theseus",
             "lines": [
               "Every plank replaced.",
               "Still the same ship?"
             ],
-            "glyph": "waves",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "waves"
           },
           "body": {
             "type": "stack",
-            "x": 7.14,
-            "y": 10,
+            "x": 0,
+            "y": 4,
             "label": [
               "body",
               "brain"
@@ -625,33 +632,34 @@
           },
           "memory": {
             "type": "term",
-            "x": 14.29,
-            "y": 0,
+            "x": 5.5,
+            "y": -7.5,
             "label": "memory"
           },
           "gap": {
             "type": "node",
-            "x": 20,
-            "y": 2.86,
+            "x": 11.5,
+            "y": -1,
             "label": "the gaps",
             "glyph": "route"
           },
           "teleporter": {
             "type": "card",
-            "x": -2.14,
-            "y": 23.57,
+            "x": 26.5,
+            "y": 2.5,
+            "lift": 0,
             "title": "The teleporter",
             "lines": [
               "Scan. Destroy.",
               "Rebuild the copy."
             ],
-            "glyph": "bolt",
-            "color": "amber"
+            "color": "amber",
+            "glyph": "bolt"
           },
           "chains": {
             "type": "node",
-            "x": 1.43,
-            "y": -15.71,
+            "x": 4,
+            "y": -15,
             "label": "overlapping chains",
             "glyph": "route"
           }
@@ -728,34 +736,35 @@
         "entities": {
           "you10": {
             "type": "people",
-            "x": -13.57,
-            "y": -9.29,
+            "x": -10.5,
+            "y": -7,
             "label": "you at ten",
             "count": 1
           },
           "younow": {
             "type": "people",
-            "x": 0,
-            "y": 0,
+            "x": -2.5,
+            "y": -3.5,
             "label": "you now",
             "count": 1
           },
           "ship": {
             "type": "card",
-            "x": -23.57,
-            "y": 2.14,
+            "x": 16,
+            "y": 13.5,
+            "lift": 0,
             "title": "The ship of Theseus",
             "lines": [
               "Every plank replaced.",
               "Still the same ship?"
             ],
-            "glyph": "waves",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "waves"
           },
           "body": {
             "type": "stack",
-            "x": 7.14,
-            "y": 10,
+            "x": 1,
+            "y": 4.5,
             "label": [
               "body",
               "brain"
@@ -763,45 +772,47 @@
           },
           "memory": {
             "type": "term",
-            "x": 14.29,
-            "y": 0,
+            "x": 8,
+            "y": -3.5,
             "label": "memory"
           },
           "gap": {
             "type": "node",
-            "x": 20,
-            "y": 2.86,
+            "x": 12,
+            "y": 0,
             "label": "the gaps",
             "glyph": "route"
           },
           "teleporter": {
             "type": "card",
-            "x": -2.14,
-            "y": 23.57,
+            "x": 26.5,
+            "y": 2.5,
+            "lift": 0,
             "title": "The teleporter",
             "lines": [
               "Scan. Destroy.",
               "Rebuild the copy."
             ],
-            "glyph": "bolt",
-            "color": "amber"
+            "color": "amber",
+            "glyph": "bolt"
           },
           "chains": {
             "type": "node",
-            "x": 1.43,
-            "y": -15.71,
+            "x": 8,
+            "y": -12.5,
             "label": "overlapping chains",
             "glyph": "route"
           },
           "bundle": {
             "type": "quote",
-            "x": 17.14,
-            "y": -17.14,
+            "x": 37,
+            "y": -8,
+            "lift": 0,
+            "sub": "David Hume, Treatise (1739–40)",
             "lines": [
               "a bundle or collection",
               "of different perceptions"
-            ],
-            "sub": "David Hume, Treatise (1739–40)"
+            ]
           }
         },
         "links": {
@@ -878,33 +889,34 @@
         "entities": {
           "younow": {
             "type": "people",
-            "x": 0,
-            "y": 0,
+            "x": -3,
+            "y": -3.5,
             "label": "you now",
             "count": 1
           },
           "memory": {
             "type": "term",
-            "x": 14.29,
-            "y": 0,
+            "x": 8,
+            "y": -3.5,
             "label": "memory"
           },
           "chains": {
             "type": "node",
-            "x": 1.43,
-            "y": -15.71,
+            "x": 8,
+            "y": -12.5,
             "label": "overlapping chains",
             "glyph": "route"
           },
           "bundle": {
             "type": "quote",
-            "x": 17.14,
-            "y": -17.14,
+            "x": 37,
+            "y": -8,
+            "lift": 0,
+            "sub": "David Hume, Treatise (1739–40)",
             "lines": [
               "a bundle or collection",
               "of different perceptions"
-            ],
-            "sub": "David Hume, Treatise (1739–40)"
+            ]
           }
         },
         "links": {

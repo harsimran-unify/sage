@@ -74,19 +74,19 @@
         "entities": {
           "users": {
             "type": "people",
-            "x": -10.71,
-            "y": -10.71,
-            "count": 18000,
+            "x": -13,
+            "y": -15,
             "label": "readers",
-            "color": "green"
+            "color": "green",
+            "count": 18000
           },
           "app": {
             "type": "block",
-            "x": -10,
-            "y": -2.86,
+            "x": -13,
+            "y": -4,
             "label": "App A",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           }
         },
         "links": {
@@ -134,24 +134,24 @@
         "entities": {
           "users": {
             "type": "people",
-            "x": -10.71,
-            "y": -10.71,
-            "count": 18000,
+            "x": -13,
+            "y": -15,
             "label": "readers",
-            "color": "green"
+            "color": "green",
+            "count": 18000
           },
           "app": {
             "type": "block",
-            "x": -10,
-            "y": -2.86,
+            "x": -13,
+            "y": -5.5,
             "label": "App A",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "db": {
             "type": "db",
-            "x": 0.71,
-            "y": 0.71,
+            "x": -5.5,
+            "y": -5.5,
             "label": "photos",
             "color": "violet"
           }
@@ -207,39 +207,40 @@
         "entities": {
           "users": {
             "type": "people",
-            "x": -10.71,
-            "y": -10.71,
-            "count": 18000,
+            "x": -13,
+            "y": -15,
             "label": "readers",
-            "color": "green"
+            "color": "green",
+            "count": 18000
           },
           "app": {
             "type": "block",
-            "x": -10,
-            "y": -2.86,
+            "x": -13,
+            "y": -4.5,
             "label": "App A",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "db": {
             "type": "db",
-            "x": 0.71,
-            "y": 0.71,
+            "x": -3,
+            "y": -4.5,
             "label": "photos",
             "color": "violet"
           },
           "chart": {
             "type": "card",
-            "x": -15,
-            "y": 15,
+            "x": 8.5,
+            "y": 10,
+            "lift": 0,
             "title": "Percentiles",
             "lines": [
               "p50 — the typical visit",
               "p99 — 1 in 100 users",
               "the tail is the promise"
             ],
-            "glyph": "scale",
             "color": "paper",
+            "glyph": "scale",
             "dock": "br"
           }
         },
@@ -295,19 +296,19 @@
         "entities": {
           "users": {
             "type": "people",
-            "x": -10.71,
-            "y": -10.71,
-            "count": 36000,
+            "x": -13,
+            "y": -15,
             "label": "readers",
-            "color": "green"
+            "color": "green",
+            "count": 36000
           },
           "app": {
             "type": "block",
-            "x": -10,
-            "y": -2.86,
+            "x": -13,
+            "y": -4.5,
             "label": "App A",
-            "glyph": "server",
             "color": "blue",
+            "glyph": "server",
             "tags": [
               {
                 "text": "70% busy",
@@ -317,23 +318,24 @@
           },
           "db": {
             "type": "db",
-            "x": 0.71,
-            "y": 0.71,
+            "x": -3,
+            "y": -4.5,
             "label": "photos",
             "color": "violet"
           },
           "chart": {
             "type": "card",
-            "x": -15,
-            "y": 15,
+            "x": 8.5,
+            "y": 10,
+            "lift": 0,
             "title": "Percentiles",
             "lines": [
               "p50 — the typical visit",
               "p99 — 1 in 100 users",
               "the tail is the promise"
             ],
-            "glyph": "scale",
             "color": "paper",
+            "glyph": "scale",
             "dock": "br"
           }
         },
@@ -389,47 +391,48 @@
         "entities": {
           "users": {
             "type": "people",
-            "x": -10.71,
-            "y": -10.71,
-            "count": 36000,
+            "x": -13,
+            "y": -14,
             "label": "readers",
-            "color": "green"
+            "color": "green",
+            "count": 36000
           },
           "app": {
             "type": "block",
-            "x": -10,
-            "y": -2.86,
+            "x": -13,
+            "y": -4.5,
             "label": "App A",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "app2": {
             "type": "block",
-            "x": -3.57,
-            "y": -9.29,
+            "x": -3,
+            "y": -12,
             "label": "App B",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "db": {
             "type": "db",
-            "x": 0.71,
-            "y": 0.71,
+            "x": -3,
+            "y": -4.5,
             "label": "photos",
             "color": "violet"
           },
           "chart": {
             "type": "card",
-            "x": -15,
-            "y": 15,
+            "x": 8.5,
+            "y": 10,
+            "lift": 0,
             "title": "Percentiles",
             "lines": [
               "p50 — the typical visit",
               "p99 — 1 in 100 users",
               "the tail is the promise"
             ],
-            "glyph": "scale",
             "color": "paper",
+            "glyph": "scale",
             "dock": "br"
           }
         },
@@ -503,47 +506,48 @@
         "entities": {
           "users": {
             "type": "people",
-            "x": -10.71,
-            "y": -10.71,
-            "count": 54000,
+            "x": -15,
+            "y": -12.5,
             "label": "readers",
-            "color": "green"
+            "color": "green",
+            "count": 54000
           },
           "app": {
             "type": "block",
-            "x": -10,
-            "y": -2.86,
+            "x": -13,
+            "y": -4.5,
             "label": "App A",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "app2": {
             "type": "block",
-            "x": -3.57,
-            "y": -9.29,
+            "x": -1.5,
+            "y": -17,
             "label": "App B",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "db": {
             "type": "db",
-            "x": 0.71,
-            "y": 0.71,
+            "x": -1.5,
+            "y": -4.5,
             "label": "photos",
             "color": "violet"
           },
           "chart": {
             "type": "card",
-            "x": -15,
-            "y": 15,
+            "x": 8.5,
+            "y": 10,
+            "lift": 0,
             "title": "Percentiles",
             "lines": [
               "p50 — the typical visit",
               "p99 — 1 in 100 users",
               "the tail is the promise"
             ],
-            "glyph": "scale",
             "color": "paper",
+            "glyph": "scale",
             "dock": "br"
           }
         },
@@ -618,60 +622,61 @@
         "entities": {
           "users": {
             "type": "people",
-            "x": -10.71,
-            "y": -10.71,
-            "count": 54000,
+            "x": -13,
+            "y": -14,
             "label": "readers",
-            "color": "green"
+            "color": "green",
+            "count": 54000
           },
           "app": {
             "type": "block",
-            "x": -10,
-            "y": -2.86,
+            "x": -13,
+            "y": -4.5,
             "label": "App A",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "app2": {
             "type": "block",
-            "x": -3.57,
-            "y": -9.29,
+            "x": 3,
+            "y": -14,
             "label": "App B",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "db": {
             "type": "db",
-            "x": 0.71,
-            "y": 0.71,
+            "x": -5.5,
+            "y": -4.5,
             "label": "photos",
             "color": "violet"
           },
           "queue": {
             "type": "queue",
-            "x": 10.71,
-            "y": 2.14,
+            "x": 5,
+            "y": -8,
             "label": "waiting",
+            "color": "orange",
             "items": [
               "req",
               "req",
               "req",
               "req"
-            ],
-            "color": "orange"
+            ]
           },
           "chart": {
             "type": "card",
-            "x": -15,
-            "y": 15,
+            "x": 8.5,
+            "y": 10,
+            "lift": 0,
             "title": "Percentiles",
             "lines": [
               "p50 — the typical visit",
               "p99 — 1 in 100 users",
               "the tail is the promise"
             ],
-            "glyph": "scale",
             "color": "paper",
+            "glyph": "scale",
             "dock": "br"
           }
         },
@@ -756,6 +761,11 @@
         "~ Queue drained",
         "~ p99 2,600 → 620 ms"
       ],
+      "motion": {
+        "focus": [
+          "queue"
+        ]
+      },
       "metrics": {
         "p50": 46,
         "p99": 620,
@@ -766,65 +776,66 @@
         "entities": {
           "users": {
             "type": "people",
-            "x": -10.71,
-            "y": -10.71,
-            "count": 54000,
+            "x": -12,
+            "y": -18,
             "label": "readers",
-            "color": "green"
+            "color": "green",
+            "count": 54000
           },
           "app": {
             "type": "block",
-            "x": -10,
-            "y": -2.86,
+            "x": -12,
+            "y": -5,
             "label": "App A",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "app2": {
             "type": "block",
-            "x": -3.57,
-            "y": -9.29,
+            "x": -3,
+            "y": -18,
             "label": "App B",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "app3": {
             "type": "block",
-            "x": 2.86,
-            "y": -15.71,
+            "x": 3,
+            "y": -15.5,
             "label": "App C",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "db": {
             "type": "db",
-            "x": 0.71,
-            "y": 0.71,
+            "x": -3.5,
+            "y": -4,
             "label": "photos",
             "color": "violet"
           },
           "queue": {
             "type": "queue",
-            "x": 10.71,
-            "y": 2.14,
+            "x": 5,
+            "y": -5,
             "label": "drained",
+            "color": "green",
             "items": [
               "req"
-            ],
-            "color": "green"
+            ]
           },
           "chart": {
             "type": "card",
-            "x": -15,
-            "y": 15,
+            "x": 8.5,
+            "y": 10,
+            "lift": 0,
             "title": "Percentiles",
             "lines": [
               "p50 — the typical visit",
               "p99 — 1 in 100 users",
               "the tail is the promise"
             ],
-            "glyph": "scale",
             "color": "paper",
+            "glyph": "scale",
             "dock": "br"
           }
         },
@@ -901,11 +912,6 @@
             "kind": "req"
           }
         ]
-      },
-      "motion": {
-        "focus": [
-          "queue"
-        ]
       }
     },
     {
@@ -930,65 +936,66 @@
         "entities": {
           "users": {
             "type": "people",
-            "x": -10.71,
-            "y": -10.71,
-            "count": 54000,
+            "x": -11.5,
+            "y": -16.5,
             "label": "readers",
-            "color": "green"
+            "color": "green",
+            "count": 54000
           },
           "app": {
             "type": "block",
-            "x": -10,
-            "y": -2.86,
+            "x": -11.5,
+            "y": -4.5,
             "label": "App A",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "app2": {
             "type": "block",
-            "x": -3.57,
-            "y": -9.29,
+            "x": 0.5,
+            "y": -16.5,
             "label": "App B",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "app3": {
             "type": "block",
-            "x": 2.86,
-            "y": -15.71,
+            "x": 12.5,
+            "y": -19.5,
             "label": "App C",
-            "glyph": "server",
-            "color": "blue"
+            "color": "blue",
+            "glyph": "server"
           },
           "db": {
             "type": "db",
-            "x": 0.71,
-            "y": 0.71,
+            "x": -3,
+            "y": -4.5,
             "label": "photos",
             "color": "violet"
           },
           "queue": {
             "type": "queue",
-            "x": 10.71,
-            "y": 2.14,
+            "x": 5.5,
+            "y": -4.5,
             "label": "drained",
+            "color": "green",
             "items": [
               "req"
-            ],
-            "color": "green"
+            ]
           },
           "chart": {
             "type": "card",
-            "x": -15,
-            "y": 15,
+            "x": 8.5,
+            "y": 10,
+            "lift": 0,
             "title": "Percentiles",
             "lines": [
               "p50 — the typical visit",
               "p99 — 1 in 100 users",
               "the tail is the promise"
             ],
-            "glyph": "scale",
             "color": "paper",
+            "glyph": "scale",
             "dock": "br"
           }
         },

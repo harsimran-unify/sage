@@ -11,12 +11,13 @@ The animation is not decoration; it is how a step teaches. Every step should hav
 | Changed entity | content refresh + warm focus glow | 420 ms |
 | New link | straight when clear, 90° elbow run when blocked/`via`; draws from source edge to target edge, then its arrow fades in | 380 ms, 90 ms stagger |
 | Removed link | fades out with its label/arrow | 220 ms |
+| Reflowed entity | glides to its new spot while exits run; bounded local move | 520 ms, starts ~120 ms into the step when it also removes something |
 | Focused entity | soft gold drop shadow | 900 ms |
 | Camera | frames the current step's measured content (art, tags, labels); smoothly pans/zooms to make room when a step adds content outside the frame; stays still for small changes | 520 ms ease-in-out |
 | HUD number | counts to the new value | 650 ms |
 | Guide text | small slide + fade | 260–320 ms |
 
-Entities do **not** move between steps unless the author changes their coordinates. The camera only reserves space for the current step — never for future nodes — and refits as content grows, preferring to keep the previous centre. Docked cards reserve a bottom strip only on steps that contain them, so they never cover the diagram.
+Entities keep their coordinates between steps by default — a step that only changes values or labels is position-frozen. When a step adds or removes an entity, `npm run layout:lesson` reflows the few neighbours that must shift **in that step**, so the new node arrives into a gap the diagram visibly makes for it, not into a slot you pre-reserved. Reflow moves are bounded (existing entities ≤3.5 grid units, new arrivals ≤6) and animate as part of the step's motion. The camera only reserves space for the current step — never for future nodes — and refits as content grows, preferring to keep the previous centre. Docked cards reserve a bottom strip only on steps that contain them, so they never cover the diagram.
 
 ## Chapter default choreography
 
@@ -52,6 +53,15 @@ A step can override the defaults without adding prose:
 
 Docked cards: put `"dock": "br"` on a standalone `card`/`panel` (no links) to pin it to the stage’s bottom-right corner. It stays fixed while the world animates behind it.
 
+## Placement
+
+Layout is a tool pass, not hand placement:
+
+- Sketch each step's entities roughly where the story wants them (clusters, reading order), then run `npm run layout:lesson -- <slug> <lesson>`. It keeps every step compact and evenly spaced (neighbour gaps settle in the ~64–150px band), nudges linked pairs onto a shared grid axis so connectors run straight, and — in the step that adds or removes a node — reflows the neighbours that must shift. Review the printed per-step diff (moved ids + grid deltas) before `--write`.
+- Value-only steps never move: with no structural change the previous layout is kept verbatim.
+- Cards/panels/quotes belong to `npm run layout:cards` (run it first); docked entities are never reflowed.
+- `npm run validate` warns on overlaps, crowds (<10px), sparse layouts (<25% fill with 3+ bodies) and strays (>300px from the nearest diagram body; cards excluded) — clear those warnings before you finish a lesson.
+
 ## Per-topic direction
 
 **System Design** — the diagram is an instrument panel. New servers, caches, queues and replicas enter; changed CPU/tags glow; requests move along links only where the current claim is about traffic. Never animate five new things at once. Failure steps should make one node/tag change, not rearrange the system.
@@ -63,7 +73,7 @@ Docked cards: put `"dock": "br"` on a standalone `card`/`panel` (no links) to pi
 ## Author checklist
 
 - [ ] The step changes one thing; the focus is obvious without reading the callout.
-- [ ] Entities keep their coordinates unless movement is the lesson; no blank slots are reserved for later nodes.
+- [ ] Entities keep their coordinates unless `layout:lesson` reflowed them to make room in this step; no blank slots are reserved for later nodes.
 - [ ] Links read as straight lines unless blocked or given `via`, in which case they turn 90° on the iso grid; arrowheads sit at the target edge and labels hug the line.
 - [ ] The camera fills the stage with the current step; when content grows it makes room smoothly, and it stays still for small value/label changes.
 - [ ] Traffic is on only when the step is about traffic.
