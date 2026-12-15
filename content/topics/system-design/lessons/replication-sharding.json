@@ -697,13 +697,15 @@
             "from": "app",
             "to": "router",
             "heads": "end",
-            "label": "writes"
+            "label": "writes",
+            "labelAt": 0.8
           },
           "r1": {
             "from": "router",
             "to": "db1",
             "heads": "end",
-            "label": "hash A"
+            "label": "hash A",
+            "labelAt": 0.85
           },
           "r2": {
             "from": "router",
@@ -853,7 +855,8 @@
             "from": "router",
             "to": "db1",
             "heads": "end",
-            "label": "hash A"
+            "label": "hash A",
+            "labelAt": 0.85
           },
           "r2": {
             "from": "router",
@@ -1023,7 +1026,8 @@
             "from": "router",
             "to": "db1",
             "heads": "end",
-            "label": "hash A"
+            "label": "hash A",
+            "labelAt": 0.85
           },
           "r2": {
             "from": "router",
@@ -1190,7 +1194,8 @@
             "from": "router",
             "to": "db1",
             "heads": "end",
-            "label": "hash A"
+            "label": "hash A",
+            "labelAt": 0.85
           },
           "r2": {
             "from": "router",

@@ -6,14 +6,14 @@ The animation is not decoration; it is how a step teaches. Every step should hav
 
 | Element | Motion | Timing |
 |---|---|---|
-| New entity | fades in, settles from 14px above, scale .985 → 1; waits for the camera when it has to make room | 460 ms, 60 ms stagger (starts ~300 ms into a camera refit, otherwise ~80 ms) |
-| Removed entity | fades out, lifts 14px | 320 ms |
+| New entity | fades in while it settles from 14px above, scale .982 → 1 with a slight back-overshoot; waits for the camera when it has to make room | 380 ms fade + 420 ms settle, 45 ms stagger (starts ~60% into a camera move, otherwise ~80 ms) |
+| Removed entity | fades out, lifts 14px, accelerating (ease-in) | 200 ms |
 | Changed entity | content refresh + warm focus glow | 420 ms |
-| New link | straight when clear, 90° elbow run when blocked/`via`; draws from source edge to target edge, then its arrow fades in | 380 ms, 90 ms stagger |
-| Removed link | fades out with its label/arrow | 220 ms |
+| New link | straight when clear, 90° elbow run when blocked/`via`; draws from source edge to target edge, then its arrow fades in | 380 ms ease-out, 90 ms stagger |
+| Removed link | fades out with its label/arrow, accelerating (ease-in) | 170 ms |
 | Reflowed entity | glides to its new spot while exits run; bounded local move | 520 ms, starts ~120 ms into the step when it also removes something |
-| Focused entity | soft gold drop shadow | 900 ms |
-| Camera | frames the current step's measured content (art, tags, labels); smoothly pans/zooms to make room when a step adds content outside the frame; stays still for small changes | 520 ms ease-in-out |
+| Focused entity | soft gold halo | stays on until the next step |
+| Camera | frames the current step's measured content (art, tags, labels); smoothly pans/zooms to make room when a step adds content outside the frame; stays still for small changes | 280–520 ms ease-in-out, scaled by travel distance (user zoom is a distinct 180 ms ease-out) |
 | HUD number | counts to the new value | 650 ms |
 | Guide text | small slide + fade | 260–320 ms |
 

@@ -239,8 +239,22 @@ export interface OffAxisLink {
   fix: { id: string; axis: 'x' | 'y'; units: number } | null;
 }
 
+export interface LabelPill {
+  /** Link id. */
+  id: string;
+  /** Pill center in screen px. */
+  x: number;
+  y: number;
+  /** Half-extents of the pill rect (hw = label.length * 6.8 + 16 over 2, hh = 21/2). */
+  hw: number;
+  hh: number;
+}
+
 export interface SceneAudit {
   fill: number;
+  /** Hull fill of the diagram bodies alone (no label pills) — the label-free
+   *  series the solver compares so its revert decisions never see pills. */
+  bodyFill: number;
   minGap: number;
   maxGap: number;
   /** Non-docked, non-zone, non-card entity count (the diagram bodies). */
@@ -248,6 +262,10 @@ export interface SceneAudit {
   overlaps: PairIssue[];
   strays: { id: string; gap: number }[];
   offAxis: OffAxisLink[];
+  /** Screen rects of rendered link-label pills (detection only — the solver
+   *  never moves anything because of them; validate flags overlaps and their
+   *  area counts toward fill). */
+  labelPills: LabelPill[];
 }
 
 /** Static quality metrics for one step's scene (excluding docked entities).
@@ -290,17 +308,46 @@ export function auditScene(scene: Scene): SceneAudit {
     .filter(([id, e]) => !isPinned(e) && bodyOnly.length > 1 && (bodyNearest.get(id) ?? Infinity) > STRAY_MAX)
     .map(([id]) => ({ id, gap: Math.round(nearest.get(id) ?? 0) }));
 
+  // Link labels paint ~len*6.8+16 × 21px pills along the straight endpoint
+  // line (scene.ts link rendering; labelAt scales along it, default midpoint).
+  // Mirrors the drawn footprint the audit metrics used to miss. Links whose
+  // endpoints are docked or missing are skipped — the renderer skips those too.
+  const labelPills: LabelPill[] = [];
+  for (const [id, link] of Object.entries(scene.links ?? {})) {
+    if (!link.label) continue;
+    const from = ents.find(([eid]) => eid === link.from);
+    const to = ents.find(([eid]) => eid === link.to);
+    if (!from || !to) continue;
+    const fp = project(from[1].x, from[1].y, from[1].lift ?? 0);
+    const tp = project(to[1].x, to[1].y, to[1].lift ?? 0);
+    const t = link.labelAt ?? 0.5;
+    labelPills.push({
+      id,
+      x: fp.x + (tp.x - fp.x) * t,
+      y: fp.y + (tp.y - fp.y) * t,
+      hw: (link.label.length * 6.8 + 16) / 2,
+      hh: 21 / 2,
+    });
+  }
+
   // Hull fill: drawn diagram-body area over the bounding box of the bodies.
+  // `fill` adds link-label pill area on top (labels are drawn ink and belong
+  // in the reported metric); `bodyFill` stays bodies-only for the solver.
   const all = bodies.filter(([, e]) => !isCard(e)).map(([id]) => rects.get(id)!);
   let fill = 1;
+  let bodyFill = 1;
   if (all.length > 1) {
     const x0 = Math.min(...all.map((r) => r.x0));
     const x1 = Math.max(...all.map((r) => r.x1));
     const y0 = Math.min(...all.map((r) => r.y0));
     const y1 = Math.max(...all.map((r) => r.y1));
     const box = (x1 - x0) * (y1 - y0);
-    const area = all.reduce((s, r) => s + (r.x1 - r.x0) * (r.y1 - r.y0), 0);
-    fill = box > 0 ? Math.min(1, area / box) : 1;
+    const bodyArea = all.reduce((s, r) => s + (r.x1 - r.x0) * (r.y1 - r.y0), 0);
+    const pillArea = labelPills.reduce((s, p) => s + 4 * p.hw * p.hh, 0);
+    if (box > 0) {
+      bodyFill = Math.min(1, bodyArea / box);
+      fill = Math.min(1, (bodyArea + pillArea) / box);
+    }
   }
 
   const offAxis: OffAxisLink[] = [];
@@ -318,12 +365,14 @@ export function auditScene(scene: Scene): SceneAudit {
 
   return {
     fill,
+    bodyFill,
     minGap: gaps.length ? Math.round(Math.min(...gaps)) : 9999, // no pairs = nothing crowded
     maxGap: gaps.length ? Math.round(Math.max(...gaps)) : 0,
     bodies: bodyOnly.length,
     overlaps,
     strays,
     offAxis,
+    labelPills,
   };
 }
 
@@ -944,7 +993,11 @@ function solveStep(prev: Map<string, Placed>, prevScene: Scene | null, scene: Sc
     !appliedFillOK &&
     after.overlaps.length === appliedOverlaps.length &&
     after.strays.length === appliedStrays.length &&
-    after.fill > appliedFill + 0.01;
+    after.bodyFill > appliedFill + 0.01;
+  // `denser` reads the label-free bodyFill series (audit.fill now includes
+  // link-label pill area, which must never influence the revert decision):
+  // appliedFill is computed from the same bodies-only math below, so this
+  // comparison is bit-for-bit the pre-pill behavior.
   if (!(fewerOverlaps || fewerStrays || sameAndClearer || denser)) {
     for (const n of nodes) {
       const p = inputPos.get(n.id)!;

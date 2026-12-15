@@ -709,7 +709,8 @@
             "from": "app",
             "to": "queue",
             "heads": "end",
-            "label": "spill"
+            "label": "spill",
+            "labelAt": 0.8
           },
           "bq": {
             "from": "app2",
@@ -856,7 +857,8 @@
             "from": "users",
             "to": "app3",
             "heads": "end",
-            "label": "third"
+            "label": "third",
+            "labelAt": 0.8
           },
           "ad": {
             "from": "app",
@@ -880,13 +882,15 @@
             "from": "app",
             "to": "queue",
             "heads": "end",
-            "label": "spill"
+            "label": "spill",
+            "labelAt": 0.8
           },
           "bq": {
             "from": "app2",
             "to": "queue",
             "heads": "end",
-            "label": "spill"
+            "label": "spill",
+            "labelAt": 0.7
           }
         },
         "flows": [
@@ -1016,7 +1020,8 @@
             "from": "users",
             "to": "app3",
             "heads": "end",
-            "label": "third"
+            "label": "third",
+            "labelAt": 0.8
           },
           "ad": {
             "from": "app",
@@ -1040,7 +1045,8 @@
             "from": "app",
             "to": "queue",
             "heads": "end",
-            "label": "spill"
+            "label": "spill",
+            "labelAt": 0.8
           },
           "bq": {
             "from": "app2",

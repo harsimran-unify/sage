@@ -458,7 +458,8 @@
             "from": "knower",
             "to": "claim",
             "heads": "end",
-            "label": "asserts"
+            "label": "asserts",
+            "labelAt": 0.6
           },
           "suspend": {
             "from": "claim",
@@ -477,13 +478,15 @@
             "from": "cogito",
             "to": "gap",
             "heads": "end",
-            "label": "does not reach"
+            "label": "does not reach",
+            "labelAt": 0.4
           },
           "reason": {
             "from": "cogito",
             "to": "rationalism",
             "heads": "end",
-            "label": "reason"
+            "label": "reason",
+            "labelAt": 0.8
           }
         },
         "flows": []
@@ -604,19 +607,22 @@
             "from": "cogito",
             "to": "gap",
             "heads": "end",
-            "label": "does not reach"
+            "label": "does not reach",
+            "labelAt": 0.4
           },
           "reason": {
             "from": "cogito",
             "to": "rationalism",
             "heads": "end",
-            "label": "reason"
+            "label": "reason",
+            "labelAt": 0.8
           },
           "experience": {
             "from": "claim",
             "to": "empiricism",
             "heads": "end",
-            "label": "experience"
+            "label": "experience",
+            "labelAt": 0.3
           }
         },
         "flows": []
@@ -750,25 +756,29 @@
             "from": "cogito",
             "to": "gap",
             "heads": "end",
-            "label": "does not reach"
+            "label": "does not reach",
+            "labelAt": 0.4
           },
           "reason": {
             "from": "cogito",
             "to": "rationalism",
             "heads": "end",
-            "label": "reason"
+            "label": "reason",
+            "labelAt": 0.8
           },
           "experience": {
             "from": "claim",
             "to": "empiricism",
             "heads": "end",
-            "label": "experience"
+            "label": "experience",
+            "labelAt": 0.3
           },
           "lead": {
             "from": "empiricism",
             "to": "induction",
             "heads": "end",
-            "label": "leads to"
+            "label": "leads to",
+            "labelAt": 0.65
           }
         },
         "flows": []
@@ -907,25 +917,29 @@
             "from": "cogito",
             "to": "gap",
             "heads": "end",
-            "label": "does not reach"
+            "label": "does not reach",
+            "labelAt": 0.4
           },
           "reason": {
             "from": "cogito",
             "to": "rationalism",
             "heads": "end",
-            "label": "reason"
+            "label": "reason",
+            "labelAt": 0.8
           },
           "experience": {
             "from": "claim",
             "to": "empiricism",
             "heads": "end",
-            "label": "experience"
+            "label": "experience",
+            "labelAt": 0.3
           },
           "lead": {
             "from": "empiricism",
             "to": "induction",
             "heads": "end",
-            "label": "leads to"
+            "label": "leads to",
+            "labelAt": 0.65
           },
           "circle": {
             "from": "induction",
@@ -1081,32 +1095,36 @@
             "from": "cogito",
             "to": "gap",
             "heads": "end",
-            "label": "does not reach"
+            "label": "does not reach",
+            "labelAt": 0.4
           },
           "reason": {
             "from": "cogito",
             "to": "rationalism",
             "heads": "end",
-            "label": "reason"
+            "label": "reason",
+            "labelAt": 0.8
           },
           "experience": {
             "from": "claim",
             "to": "empiricism",
             "heads": "end",
-            "label": "experience"
+            "label": "experience",
+            "labelAt": 0.3
           },
           "lead": {
             "from": "empiricism",
             "to": "induction",
             "heads": "end",
-            "label": "leads to"
+            "label": "leads to",
+            "labelAt": 0.65
           },
           "circle": {
             "from": "induction",
             "to": "claim",
             "heads": "end",
             "label": "predicts again",
-            "labelAt": 0.8,
+            "labelAt": 0.85,
             "style": "dashed"
           },
           "support": {
@@ -1227,7 +1245,8 @@
             "from": "cogito",
             "to": "gap",
             "heads": "end",
-            "label": "does not reach"
+            "label": "does not reach",
+            "labelAt": 0.4
           },
           "support": {
             "from": "gap",

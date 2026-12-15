@@ -42,10 +42,15 @@ export class LessonPlayer {
   private stage: SceneStage | null = null;
   private keyHandler: (e: KeyboardEvent) => void;
   private hudValues = new Map<string, string | number | null>();
+  private hudRafs = new Map<string, number>();
   private hudFrame = 0;
   private destroyed = false;
-  private onView: (() => void) | null = null;
+  private stageHost: HTMLElement | null = null;
+  private onReduced: (() => void) | null = null;
   private onSettle: (() => void) | null = null;
+  private chromeTimers = new Map<HTMLElement, number>();
+  private swapTimer: number | null = null;
+  private trafficOn = false;
 
   constructor(host: HTMLElement, topicSlug: string, lessonId: string, step: number) {
     const entry = getTopic(topicSlug);
@@ -71,6 +76,8 @@ export class LessonPlayer {
         e.preventDefault();
         this.goRelative(-1);
       } else if (e.key === ' ') {
+        // Space activates the focused control (WCAG 2.1.1) — don't hijack it.
+        if (target?.closest('button, a, [role="button"]')) return;
         e.preventDefault();
         this.togglePause();
       } else if (e.key === 'r' || e.key === 'R') {
@@ -94,11 +101,17 @@ export class LessonPlayer {
   destroy(): void {
     this.destroyed = true;
     window.removeEventListener('keydown', this.keyHandler);
-    if (this.onView) this.host.removeEventListener('sagestage:view', this.onView);
     if (this.onSettle) this.host.removeEventListener('sagestage:settle', this.onSettle);
+    if (this.onReduced && this.stageHost) this.stageHost.removeEventListener('sagestage:reduced', this.onReduced);
     this.stage?.destroy();
     this.stage = null;
     if (this.hudFrame) cancelAnimationFrame(this.hudFrame);
+    for (const id of this.hudRafs.values()) cancelAnimationFrame(id);
+    this.hudRafs.clear();
+    for (const t of this.chromeTimers.values()) clearTimeout(t);
+    this.chromeTimers.clear();
+    if (this.swapTimer !== null) clearTimeout(this.swapTimer);
+    this.swapTimer = null;
   }
 
   private render(): void {
@@ -159,12 +172,12 @@ export class LessonPlayer {
               <div class="stage-hud" id="hud"></div>
               <div class="stage-toolbar">
                 <button class="tool" type="button" data-tool="replay" title="Replay this step (R)">↺ Replay</button>
-                <button class="tool" type="button" data-tool="pause" title="Pause traffic (Space)">❚❚ Pause</button>
-                <button class="tool" type="button" data-tool="fit" title="Fit the diagram (0)" hidden>⤢ Fit</button>
+                <button class="tool" type="button" data-tool="pause" title="Pause traffic (Space)" hidden>❚❚ Pause</button>
+                <button class="tool" type="button" data-tool="fit" title="Fit the diagram (0)">⤢ Fit</button>
               </div>
             </div>
             <div class="stage-canvas" id="stage"></div>
-            <div class="stage-legend" id="legend"></div>
+            <div class="stage-legend" id="legend" hidden></div>
           </section>
 
           <section class="card timeline-card" aria-label="Lesson steps">
@@ -174,6 +187,8 @@ export class LessonPlayer {
             </div>
             <div class="timeline-track" id="timeline"></div>
           </section>
+
+          <div class="sr-only" role="status" aria-live="polite" id="step-announcer"></div>
         </main>
 
         <aside class="guide-rail">
@@ -201,15 +216,15 @@ export class LessonPlayer {
     if (!stageHost) throw new Error('Missing stage');
     this.stage = new SceneStage(stageHost);
     this.stage.frame(this.lesson.steps.map((s) => s.scene));
-    this.onView = () => {
-      const fit = this.host.querySelector<HTMLElement>('[data-tool="fit"]');
-      if (fit) fit.hidden = !this.stage?.isZoomed;
-    };
+    this.stageHost = stageHost;
     this.onSettle = () => {
       this.host.querySelector('.stage-card')?.classList.remove('is-settling');
     };
-    this.host.addEventListener('sagestage:view', this.onView);
     this.host.addEventListener('sagestage:settle', this.onSettle);
+    // The stage announces reduced-motion flips; re-sync so the pause/legend
+    // controls follow the live media query.
+    this.onReduced = () => this.syncTrafficControls(this.trafficOn);
+    stageHost.addEventListener('sagestage:reduced', this.onReduced);
 
     this.host.querySelector('[data-tool="replay"]')?.addEventListener('click', () => this.stage?.replay());
     this.host.querySelector('[data-tool="pause"]')?.addEventListener('click', () => this.togglePause());
@@ -219,6 +234,7 @@ export class LessonPlayer {
     this.syncPauseButton();
 
     this.renderLegend();
+    this.renderTimeline();
     this.update(true);
   }
 
@@ -227,10 +243,9 @@ export class LessonPlayer {
     if (!step) return;
     markVisited(this.topic.id, this.lesson.id, this.step);
     if (this.step === this.lesson.steps.length - 1) markDone(this.topic.id, this.lesson.id);
-    this.renderGuide(step);
-    this.renderTimeline();
-    this.renderGoals();
+    this.announce(step);
     this.updateHud(step, initial);
+    this.renderGoals();
     this.updateTree();
     const chapterTraffic = ['problem', 'solution', 'technique'].includes(step.chapter);
     const traffic = step.motion?.traffic ?? (this.topic.domain === 'system-design' && chapterTraffic);
@@ -241,6 +256,53 @@ export class LessonPlayer {
     this.host.querySelector('.scene-svg')?.setAttribute('aria-label', `Diagram: ${step.title}`);
     this.host.querySelector('.stage-card')?.classList.add('is-settling');
     hostTitle(`${this.lesson.title} · ${this.topic.title} · Sage`);
+
+    if (initial) {
+      this.clearSwapTimer();
+      this.applyStepChrome(step);
+      return;
+    }
+
+    // Chrome follows the scene: let the old guide text fade out, then swap
+    // the guide / WHAT CHANGED / timeline together.
+    if (this.swapTimer !== null) {
+      // Advanced again mid-swap — skip the delay and apply right away.
+      this.clearSwapTimer();
+      this.applyStepChrome(step);
+    } else {
+      this.host.querySelector('#guide-content')?.classList.add('is-out');
+      this.swapTimer = window.setTimeout(() => {
+        this.swapTimer = null;
+        this.applyStepChrome(step);
+      }, 150);
+    }
+    if (document.documentElement.dataset.layout === 'stack') {
+      this.host.querySelector<HTMLElement>('.stage-card')?.scrollIntoView({
+        block: 'nearest',
+        behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+      });
+    }
+  }
+
+  private applyStepChrome(step: Step): void {
+    this.renderGuide(step);
+    this.syncTimeline();
+  }
+
+  private clearSwapTimer(): void {
+    if (this.swapTimer !== null) {
+      clearTimeout(this.swapTimer);
+      this.swapTimer = null;
+    }
+  }
+
+  /** Screen-reader announcement for the current step. */
+  private announce(step: Step): void {
+    const live = this.host.querySelector('#step-announcer');
+    if (!live) return;
+    let msg = `Step ${this.step + 1} of ${this.lesson.steps.length}: ${step.title}. ${plainText(step.body[0] ?? '')}`;
+    if (step.changes?.length) msg += ` Changed: ${step.changes.map((c) => c.trim()).join('; ')}.`;
+    live.textContent = msg;
   }
 
   private renderGuide(step: Step): void {
@@ -253,7 +315,7 @@ export class LessonPlayer {
     }
     const content = this.host.querySelector('#guide-content');
     if (!content) return;
-    content.classList.remove('is-in');
+    content.classList.remove('is-out', 'is-in');
     content.innerHTML = `
       <h2 class="guide-title">${escapeHtml(step.title)}</h2>
       <div class="guide-body">${step.body.map((p) => `<p>${rich(p)}</p>`).join('')}</div>
@@ -290,28 +352,48 @@ export class LessonPlayer {
     }
   }
 
+  /** Rendered once per lesson; afterwards only syncTimeline touches it. */
   private renderTimeline(): void {
     const track = this.host.querySelector('#timeline');
     if (!track) return;
-    track.innerHTML = `<div class="timeline-fill"><span style="width:${(this.step / Math.max(1, this.lesson.steps.length - 1)) * 100}%"></span></div>
+    track.innerHTML = `<div class="timeline-fill"><span></span></div>
       <ol class="timeline-steps">${this.lesson.steps
         .map(
-          (s, i) => `<li class="${i === this.step ? 'is-current' : ''} ${i < this.step ? 'is-past' : ''}">
-            <button type="button" data-step="${i}" title="${escapeHtml(s.title)}" ${i === this.step ? 'aria-current="step"' : ''}>
+          (s, i) => `<li>
+            <button type="button" data-step="${i}" title="${escapeHtml(s.title)}">
               <span class="timeline-dot chapter-dot--${CHAPTER_TONE[s.chapter]}">${i + 1}</span>
               <span class="timeline-label">${escapeHtml(s.short)}</span>
             </button>
           </li>`,
         )
         .join('')}</ol>`;
-    const count = this.host.querySelector('#timeline-count');
-    if (count) count.textContent = `Step ${this.step + 1} of ${this.lesson.steps.length}`;
     track.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const n = Number(btn.dataset.step) + 1;
         navigate(lessonHash(this.topic.id, this.lesson.id, n));
       });
     });
+    this.syncTimeline();
+  }
+
+  /** Toggles classes/aria/fill on the existing skeleton — no rebuild, so keyboard focus survives. */
+  private syncTimeline(): void {
+    const track = this.host.querySelector('#timeline');
+    if (!track) return;
+    const fill = track.querySelector<HTMLElement>('.timeline-fill > span');
+    if (fill) fill.style.width = `${(this.step / Math.max(1, this.lesson.steps.length - 1)) * 100}%`;
+    track.querySelectorAll<HTMLLIElement>('.timeline-steps > li').forEach((li) => {
+      const btn = li.querySelector<HTMLButtonElement>('button[data-step]');
+      if (!btn) return;
+      const i = Number(btn.dataset.step);
+      const current = i === this.step;
+      li.classList.toggle('is-current', current);
+      li.classList.toggle('is-past', i < this.step);
+      if (current) btn.setAttribute('aria-current', 'step');
+      else btn.removeAttribute('aria-current');
+    });
+    const count = this.host.querySelector('#timeline-count');
+    if (count) count.textContent = `Step ${this.step + 1} of ${this.lesson.steps.length}`;
   }
 
   private renderGoals(): void {
@@ -343,9 +425,25 @@ export class LessonPlayer {
   private animateMetric(el: HTMLElement, fmt: Lesson['metrics'][number]['fmt'], target: string | number | null, instant: boolean): void {
     const key = el.dataset.value ?? '';
     const prev = this.hudValues.get(key);
-    this.hudValues.set(key, target);
     const fromNum = typeof prev === 'number' ? prev : null;
     const toNum = typeof target === 'number' ? target : null;
+    // Write the level first so the level-aware --flash color matches this value
+    // on the first frame of the flash (finding 60).
+    const level = metricLevel(target);
+    el.dataset.level = level;
+    el.closest<HTMLElement>('.chip')?.setAttribute('data-level', level);
+    // A new count-up cancels the previous one for the same chip (race fix).
+    const pending = this.hudRafs.get(key);
+    if (pending !== undefined) {
+      cancelAnimationFrame(pending);
+      this.hudRafs.delete(key);
+    }
+    // Unchanged values: no count-up, no flash — chips only signal real changes.
+    if (prev !== undefined && prev === target) {
+      el.textContent = formatMetric(target, fmt);
+      return;
+    }
+    this.hudValues.set(key, target);
     if (fromNum !== null && toNum !== null && !instant && !prefersReducedMotion()) {
       const start = performance.now();
       const dur = 650;
@@ -354,9 +452,10 @@ export class LessonPlayer {
         const t = Math.min(1, (now - start) / dur);
         const ease = 1 - Math.pow(1 - t, 3);
         el.textContent = formatMetric(fromNum + (toNum - fromNum) * ease, fmt);
-        if (t < 1) requestAnimationFrame(step);
+        if (t < 1) this.hudRafs.set(key, requestAnimationFrame(step));
+        else this.hudRafs.delete(key);
       };
-      requestAnimationFrame(step);
+      this.hudRafs.set(key, requestAnimationFrame(step));
     } else {
       el.textContent = formatMetric(target, fmt);
       if (!instant) {
@@ -365,15 +464,6 @@ export class LessonPlayer {
         el.classList.add('is-flash');
       }
     }
-    const raw = typeof target === 'string' ? target.toLowerCase() : '';
-    const level =
-      raw.includes('down') || raw.includes('collide') || raw.includes('none') || raw === 'no'
-        ? 'bad'
-        : raw.includes('yes') || raw.includes('easy') || raw.includes('good')
-          ? 'good'
-          : 'none';
-    el.dataset.level = level;
-    el.closest<HTMLElement>('.chip')?.setAttribute('data-level', level);
   }
 
   private renderLegend(): void {
@@ -453,11 +543,58 @@ export class LessonPlayer {
     btn.title = paused ? 'Resume traffic (Space)' : 'Pause traffic (Space)';
   }
 
+  /** True when the stage has no traffic to show (reduced motion) — the pause control hides. */
+  private trafficSuppressed(): boolean {
+    // Feature-detected: SceneStage may not expose this getter yet (scene agent in flight).
+    const stage = this.stage as (SceneStage & { suppressesTraffic?: boolean }) | null;
+    return !!stage && stage.suppressesTraffic === true;
+  }
+
   private syncTrafficControls(on: boolean): void {
+    this.trafficOn = on;
     const pause = this.host.querySelector<HTMLElement>('[data-tool="pause"]');
-    if (pause) pause.hidden = !on;
+    if (pause) {
+      // Reduced users get no traffic and no play control (finding 12/75).
+      if (on && !this.trafficSuppressed()) this.showChrome(pause);
+      else this.hideChrome(pause);
+    }
     const legend = this.host.querySelector<HTMLElement>('#legend');
-    if (legend) legend.hidden = !on;
+    if (legend) {
+      if (on) this.showChrome(legend);
+      else this.hideChrome(legend);
+    }
+  }
+
+  /** show: un-hide now, add .is-shown on the next frame (CSS transition contract). */
+  private showChrome(el: HTMLElement): void {
+    const t = this.chromeTimers.get(el);
+    if (t !== undefined) {
+      clearTimeout(t);
+      this.chromeTimers.delete(el);
+    }
+    if (!el.hidden && el.classList.contains('is-shown')) return;
+    el.hidden = false;
+    requestAnimationFrame(() => {
+      if (!this.destroyed) el.classList.add('is-shown');
+    });
+  }
+
+  /** hide: drop .is-shown, then hidden after ~180ms (CSS transition contract). */
+  private hideChrome(el: HTMLElement): void {
+    const t = this.chromeTimers.get(el);
+    if (t !== undefined) {
+      clearTimeout(t);
+      this.chromeTimers.delete(el);
+    }
+    if (el.hidden) return;
+    el.classList.remove('is-shown');
+    this.chromeTimers.set(
+      el,
+      window.setTimeout(() => {
+        this.chromeTimers.delete(el);
+        el.hidden = true;
+      }, 180),
+    );
   }
 
   private bind(): void {
@@ -470,8 +607,28 @@ export class LessonPlayer {
   }
 }
 
+/** Metric tone for the HUD chips: bad / good / none, from the metric text. */
+function metricLevel(target: string | number | null): 'bad' | 'good' | 'none' {
+  const raw = typeof target === 'string' ? target.toLowerCase() : '';
+  if (raw.includes('down') || raw.includes('collide') || raw.includes('none') || raw === 'no') return 'bad';
+  if (raw.includes('yes') || raw.includes('easy') || raw.includes('good')) return 'good';
+  return 'none';
+}
+
+/** Authored prose may carry inline tags; strip them for plain-text surfaces. */
+function plainText(text: string): string {
+  return text
+    .replace(/<[^>]*>/g, '')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+// Content is authored in this repo; allow a small inline vocabulary.
 function rich(text: string): string {
-  // Content is authored in this repo; allow a small inline vocabulary.
   return text
     .replaceAll('<b>', '\u0001b\u0002')
     .replaceAll('</b>', '\u0001/b\u0002')

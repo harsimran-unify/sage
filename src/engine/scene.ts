@@ -1,6 +1,6 @@
 import type { Entity, Flow, Link, Scene } from '../content/schema';
 import { renderEntity } from './entities';
-import { anchorOf, edgePoint, entityBounds, project, unionBounds, type Bounds, type Point } from './iso';
+import { COLORS, anchorOf, edgePoint, entityBounds, project, unionBounds, type Bounds, type Point } from './iso';
 import { escapeHtml } from '../ui/dom';
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -8,22 +8,30 @@ const GRID_EPS = 0.02;
 const CAMERA_PAD = 46;
 const CAMERA_MIN_W = 440;
 const CAMERA_MIN_H = 280;
+/** Legibility floor: a fitted view never renders the art below this on-screen
+ * scale. Past it the frame keeps the content centred and crops the edges
+ * instead of shrinking further (host.dataset.cropped marks it for the chrome). */
+const SCALE_MIN = 0.75;
 
 export const MOTION = {
-  exit: 320,
+  exit: 200,
+  linkExit: 170,
   move: 520,
-  enter: 460,
-  stagger: 60,
+  enter: 380,
+  enterTransform: 420,
+  stagger: 45,
   draw: 380,
   exitDelay: 120,
-  camera: 520,
-  text: 260,
+  camera: 440,
+  zoom: 180,
 };
 
 const EASE = {
   inOut: (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2),
   out: (t: number) => 1 - Math.pow(1 - t, 3),
   back: (t: number) => 1 + 2.35 * Math.pow(t - 1, 3) + 1.35 * Math.pow(t - 1, 2),
+  in: (t: number) => t * t * t,
+  outQuart: (t: number) => 1 - Math.pow(1 - t, 4),
 };
 
 interface Tween {
@@ -35,6 +43,9 @@ interface Tween {
   ease: (t: number) => number;
   apply: (v: number) => void;
   done?: () => void;
+  /** Which scene object this tween drives (`ent:<id>` / `link:<id>`); lets an
+   * interrupt drop a leaving object's tween mid-flight instead of snapping it. */
+  key?: string;
 }
 
 interface EntRuntime {
@@ -60,12 +71,28 @@ interface LinkRuntime {
   labelHidden: boolean;
   arrows: SVGPolygonElement[];
   points: Point[];
+  /** True only on the tick this link was created, so flow spawning can gate
+   * on the draw order of the links that are actually new. */
+  isNew: boolean;
+  drawIndex?: number;
+}
+
+/** A pre-sampled polyline (LUT) of one flow route, so packets never call
+ * getPointAtLength per frame. */
+interface PathRoute {
+  path: SVGPathElement;
+  length: number;
+  xs: Float64Array;
+  ys: Float64Array;
+  segs: number;
 }
 
 interface Packet {
   el: SVGGElement;
-  path: SVGPathElement;
   length: number;
+  xs: Float64Array;
+  ys: Float64Array;
+  segs: number;
   dist: number;
   dir: 1 | -1;
   speed: number;
@@ -79,8 +106,11 @@ interface FlowRuntime {
   flow: Flow;
   acc: number;
   n: number;
-  paths: { path: SVGPathElement; length: number }[];
+  paths: PathRoute[];
   rr: number;
+  /** ms after goTo before this flow may spawn; gated on its own links' draw. */
+  spawnDelay: number;
+  spawnAt: number;
 }
 
 interface ViewBox {
@@ -231,22 +261,34 @@ export class SceneStage {
   private tweens: Tween[] = [];
   private current: Scene | null = null;
   private previousScene: Scene | null = null;
-  private replayTimer: number | null = null;
-  frameScenes: Scene[] = [];
   private stepIndex: number | null = null;
   private trafficEnabled = true;
-  private spawnAt = 0;
   private dockHeight = 0;
-  private focusTimer: number | null = null;
+  private dockCorners = new Set<string>();
   private dockLayer: HTMLDivElement;
   private dockKey = '';
   private view: ViewBox = { x: -400, y: -260, w: 800, h: 520 };
-  private viewTween: { from: ViewBox; to: ViewBox; start: number; dur: number } | null = null;
+  private viewTween: { from: ViewBox; to: ViewBox; start: number; dur: number; kind: 'camera' | 'zoom' } | null = null;
   private userView: ViewBox | null = null;
+  /** Content box of the last fitted step; a step whose box matches it is
+   * value-only, so the camera — including a user pan or zoom — stays put. */
+  private lastContent: Bounds | null = null;
+  /** Last committed fitted view. Zoom clamps measure against this baseline so
+   * the zoom-out limit stays stable while any view tween is mid-flight. */
+  private fitView: ViewBox | null = null;
   private paused = false;
-  private reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  private motionMql: MediaQueryList;
+  /** Separate from user pause: true whenever prefers-reduced-motion is on, so
+   * the Play button can never re-enable traffic against the OS preference. */
+  private trafficSuppressed: boolean;
+  /** Timestamp of the last pause toggle; null once the 150ms ramp has settled. */
+  private pausedAt: number | null = null;
+  private pausedRamp = 1;
+  private epoch = 0;
+  private reduced: boolean;
   private last = performance.now();
   private running = true;
+  private cachedRect: DOMRect | null = null;
   private resizeObs: ResizeObserver;
   private drag: { x: number; y: number } | null = null;
   private onWheel: (e: WheelEvent) => void;
@@ -254,11 +296,20 @@ export class SceneStage {
   private onMove: (e: PointerEvent) => void;
   private onUp: () => void;
   private onDbl: (e: MouseEvent) => void;
+  private onKey: (e: KeyboardEvent) => void;
+  private onMql: () => void;
+  private onResize: () => void;
+  private onScroll: () => void;
+  private onVis: () => void;
   private settleTimer: number | null = null;
+  private rectRaf = 0;
 
   constructor(host: HTMLElement) {
     this.host = host;
     host.classList.add('scene');
+    host.tabIndex = 0;
+    host.setAttribute('role', 'application');
+    host.setAttribute('aria-label', 'Interactive diagram. Plus and minus zoom, arrow keys pan after zooming, 0 or Escape fits.');
     this.svg = document.createElementNS(NS, 'svg') as SVGSVGElement;
     this.svg.classList.add('scene-svg');
     this.svg.setAttribute('role', 'img');
@@ -266,11 +317,12 @@ export class SceneStage {
     this.svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
     this.svg.innerHTML = `
       <defs>
-        <pattern id="iso-grid" width="56" height="28" patternUnits="userSpaceOnUse">
-          <path class="grid-line" d="M0 14 L28 0 L56 14 L28 28 Z" fill="none" stroke-width=".7" opacity=".5"/>
-        </pattern>
+        <radialGradient id="ent-halo-grad">
+          <stop offset="0" stop-color="#e2b264" stop-opacity=".55"/>
+          <stop offset=".7" stop-color="#e2b264" stop-opacity=".22"/>
+          <stop offset="1" stop-color="#e2b264" stop-opacity="0"/>
+        </radialGradient>
       </defs>
-      <rect class="scene-grid" x="-4000" y="-4000" width="8000" height="8000" fill="url(#iso-grid)"/>
       <g class="layer-floor"></g>
       <g class="layer-links"></g>
       <g class="layer-packets"></g>
@@ -282,6 +334,9 @@ export class SceneStage {
     this.dockLayer = document.createElement('div');
     this.dockLayer.className = 'stage-dock';
     host.appendChild(this.dockLayer);
+    this.motionMql = window.matchMedia('(prefers-reduced-motion: reduce)');
+    this.reduced = this.motionMql.matches;
+    this.trafficSuppressed = this.reduced;
     liveStages.add(this);
     if (this.reduced) this.paused = true;
     this.layers = {
@@ -293,11 +348,14 @@ export class SceneStage {
     };
     this.routeHost = this.svg.querySelector('.route-host') as SVGGElement;
 
-    this.resizeObs = new ResizeObserver(() => this.refit());
+    this.resizeObs = new ResizeObserver(() => {
+      this.cachedRect = this.host.getBoundingClientRect();
+      this.refit();
+    });
     this.resizeObs.observe(host);
 
     this.onWheel = (e) => {
-      const rect = this.host.getBoundingClientRect();
+      const rect = this.hostRect();
       if (e.ctrlKey || e.metaKey) {
         e.preventDefault();
         const factor = Math.exp(-e.deltaY * 0.0015);
@@ -309,13 +367,14 @@ export class SceneStage {
     };
     this.onDown = (e) => {
       if (!this.userView) return;
+      this.viewTween = null;
       this.drag = { x: e.clientX, y: e.clientY };
       this.host.setPointerCapture(e.pointerId);
       this.host.classList.add('is-dragging');
     };
     this.onMove = (e) => {
       if (!this.drag) return;
-      const rect = this.host.getBoundingClientRect();
+      const rect = this.hostRect();
       this.panBy((e.clientX - this.drag.x) / rect.width, (e.clientY - this.drag.y) / rect.height);
       this.drag = { x: e.clientX, y: e.clientY };
     };
@@ -324,8 +383,58 @@ export class SceneStage {
       this.host.classList.remove('is-dragging');
     };
     this.onDbl = (e) => {
-      const rect = this.host.getBoundingClientRect();
+      const rect = this.hostRect();
       this.zoomAt(this.userView ? 0 : 2, e.clientX - rect.left, e.clientY - rect.top);
+    };
+    this.onKey = (e) => {
+      const rect = this.hostRect();
+      if (e.key === '+' || e.key === '=') {
+        e.preventDefault();
+        this.zoomAt(1.3, rect.width / 2, rect.height / 2);
+      } else if (e.key === '-') {
+        e.preventDefault();
+        this.zoomAt(1 / 1.3, rect.width / 2, rect.height / 2);
+      } else if (e.key === '0' || e.key === 'Escape') {
+        e.preventDefault();
+        this.fit();
+      } else if (this.userView && e.key.startsWith('Arrow')) {
+        // Only when the reader has zoomed in; otherwise the lesson's own
+        // step navigation owns the arrow keys.
+        e.preventDefault();
+        if (e.key === 'ArrowLeft') this.panBy(0.06, 0);
+        else if (e.key === 'ArrowRight') this.panBy(-0.06, 0);
+        else if (e.key === 'ArrowUp') this.panBy(0, 0.06);
+        else if (e.key === 'ArrowDown') this.panBy(0, -0.06);
+      }
+    };
+    this.onMql = () => {
+      this.reduced = this.motionMql.matches;
+      if (this.reduced) {
+        this.finishTweens();
+        this.viewTween = null;
+        this.paused = true;
+        this.trafficSuppressed = true;
+      } else {
+        this.trafficSuppressed = false;
+      }
+      this.wake();
+      this.host.dispatchEvent(new CustomEvent('sagestage:reduced', { bubbles: true }));
+    };
+    this.onResize = () => {
+      this.cachedRect = this.host.getBoundingClientRect();
+    };
+    // Page scroll moves the host without resizing it, so the cached rect's
+    // left/top would go stale and misplace wheel/dblclick anchors. Re-read it,
+    // coalesced to one read per frame, on any scroll anywhere in the page.
+    this.onScroll = () => {
+      if (this.rectRaf) return;
+      this.rectRaf = requestAnimationFrame(() => {
+        this.rectRaf = 0;
+        this.cachedRect = this.host.getBoundingClientRect();
+      });
+    };
+    this.onVis = () => {
+      if (!document.hidden) this.last = performance.now();
     };
     host.addEventListener('wheel', this.onWheel, { passive: false });
     host.addEventListener('pointerdown', this.onDown);
@@ -333,6 +442,12 @@ export class SceneStage {
     host.addEventListener('pointerup', this.onUp);
     host.addEventListener('pointercancel', this.onUp);
     host.addEventListener('dblclick', this.onDbl);
+    host.addEventListener('keydown', this.onKey);
+    window.addEventListener('resize', this.onResize);
+    window.addEventListener('scroll', this.onScroll, { capture: true, passive: true });
+    document.addEventListener('visibilitychange', this.onVis);
+    if (typeof this.motionMql.addEventListener === 'function') this.motionMql.addEventListener('change', this.onMql);
+    else this.motionMql.addListener(this.onMql);
 
     this.loop();
   }
@@ -341,41 +456,76 @@ export class SceneStage {
     return this.paused;
   }
 
+  /** True while prefers-reduced-motion suppresses traffic; the player uses it
+   * to hide/disable the Play button for traffic steps. */
+  get suppressesTraffic(): boolean {
+    return this.trafficSuppressed;
+  }
+
   get isZoomed(): boolean {
     return !!this.userView;
   }
 
   setPaused(value: boolean): void {
+    this.wake();
+    if (this.paused !== value) this.pausedAt = performance.now();
     this.paused = value;
   }
 
   togglePaused(): boolean {
+    this.wake();
     this.paused = !this.paused;
+    this.pausedAt = performance.now();
     return this.paused;
   }
 
-  frame(scenes: Scene[]): void {
-    // Kept for the player's API; the camera now frames each step independently
-    // instead of reserving the whole lesson's final composition.
-    this.frameScenes = scenes;
-  }
+  /** Kept for the player's API; a deprecated no-op. The camera now frames each
+   * step independently instead of reserving the whole lesson's composition. */
+  frame(_scenes: Scene[]): void {}
 
   setTraffic(enabled: boolean): void {
+    this.wake();
     if (this.trafficEnabled === enabled) return;
     this.trafficEnabled = enabled;
     if (!enabled) {
       this.clearPackets(true);
       this.flows = [];
     } else if (this.current) {
-      this.rebuildFlows(this.current);
+      // Traffic re-enabled mid-scene: its links are all already drawn, so no
+      // flow may gate on a stale "new link" from an earlier step.
+      for (const rt of this.links.values()) rt.isNew = false;
+      this.rebuildFlows(this.current, true, 0);
     }
   }
 
+  /** Cached host box for pointer/wheel math; refreshed by the ResizeObserver
+   * and window resize, falling back to a live read before the first fire. */
+  private hostRect(): DOMRect {
+    return this.cachedRect ?? this.host.getBoundingClientRect();
+  }
+
+  /** Restart the rAF loop after an idle sleep. */
+  private wake(): void {
+    if (this.running) return;
+    this.running = true;
+    this.last = performance.now();
+    requestAnimationFrame((t) => this.tick(t));
+  }
+
+  /** Camera tween duration collapses to a frame under reduced motion. */
+  private cameraDur(d: number): number {
+    return this.reduced ? 1 : d;
+  }
+
   private clearPackets(fade = false): void {
+    const ep = this.epoch;
     for (const p of this.packets) {
       if (fade) {
         p.el.classList.add('pkt--leave');
-        window.setTimeout(() => p.el.remove(), 180);
+        window.setTimeout(() => {
+          if (ep !== this.epoch) return;
+          p.el.remove();
+        }, 180);
       } else {
         p.el.remove();
       }
@@ -393,16 +543,27 @@ export class SceneStage {
       if (!spec.dock) boxes.push(this.entityVisualBox(id, spec));
     }
     for (const link of Object.values(scene.links ?? {}) as Link[]) {
+      const from = scene.entities?.[link.from];
+      const to = scene.entities?.[link.to];
+      // Mirror rebuildLinks: links with missing or docked endpoints never draw.
+      if (!from || !to || from.dock || to.dock) continue;
       const route = this.orthoRoute(link, scene);
-      const screen = route.map((p) => project(p.x, p.y));
-      for (const p of screen) {
-        boxes.push({ x0: p.x - 16, y0: p.y - 16, x1: p.x + 16, y1: p.y + 16 });
+      // A straight 2-point route is trimmed to the entity edges, so it never
+      // extends past the anchors — only elbow waypoints need clearance boxes.
+      if (route.length > 2) {
+        for (const p of route) {
+          const sp = project(p.x, p.y);
+          boxes.push({ x0: sp.x - 16, y0: sp.y - 16, x1: sp.x + 16, y1: sp.y + 16 });
+        }
       }
-      if (link.label && screen.length) {
-        const at = pointAlong(screen, link.labelAt ?? 0.5);
-        const hw = Math.max(28, link.label.length * 6.8 + 16) / 2 + 40;
-        const hh = 21 / 2 + 44;
-        boxes.push({ x0: at.x - hw, y0: at.y - hh, x1: at.x + hw, y1: at.y + hh });
+      if (link.label) {
+        const screen = route.map((p) => project(p.x, p.y));
+        if (screen.length) {
+          const at = pointAlong(screen, link.labelAt ?? 0.5);
+          const hw = (link.label.length * 6.8 + 16) / 2 + 12;
+          const hh = 14;
+          boxes.push({ x0: at.x - hw, y0: at.y - hh, x1: at.x + hw, y1: at.y + hh });
+        }
       }
     }
     return boxes.length ? unionBounds(boxes) : { x0: -200, y0: -140, x1: 200, y1: 140 };
@@ -456,55 +617,140 @@ export class SceneStage {
     const dy = Math.abs(a.y + a.h / 2 - (b.y + b.h / 2)) / Math.max(1, b.h);
     const dw = Math.abs(a.w - b.w) / Math.max(1, b.w);
     const dh = Math.abs(a.h - b.h) / Math.max(1, b.h);
-    return dx < 0.02 && dy < 0.02 && dw < 0.035 && dh < 0.035;
+    return dx < 0.004 && dy < 0.004 && dw < 0.008 && dh < 0.008;
   }
 
+  /** The viewsClose dead-zone thresholds applied to content boxes instead of
+   * views: a step whose content box matches the previous step's is value-only
+   * and must not move the camera at all, even under a panned user view. */
+  private contentClose(a: Bounds, b: Bounds): boolean {
+    const w = Math.max(1, a.x1 - a.x0);
+    const h = Math.max(1, a.y1 - a.y0);
+    const dcx = Math.abs((a.x0 + a.x1) / 2 - (b.x0 + b.x1) / 2) / w;
+    const dcy = Math.abs((a.y0 + a.y1) / 2 - (b.y0 + b.y1) / 2) / h;
+    const dw = Math.abs(a.x1 - a.x0 - (b.x1 - b.x0)) / w;
+    const dh = Math.abs(a.y1 - a.y0 - (b.y1 - b.y0)) / h;
+    return dcx < 0.004 && dcy < 0.004 && dw < 0.008 && dh < 0.008;
+  }
+
+  /**
+   * Legibility floor: a fitted view may not render the art below SCALE_MIN on
+   * screen. When content is too large to fit at that scale the frame zooms in
+   * to exactly the floor, stays centred on the content box, and lets the edges
+   * crop — the reader pans, zooms or Fits from there.
+   */
+  private applyFloor(v: ViewBox, cb: Bounds): { view: ViewBox; cropped: boolean } {
+    const hw = this.host.clientWidth;
+    const hh = this.host.clientHeight;
+    const scale = hw && hh ? Math.min(hw / v.w, hh / v.h) : Infinity;
+    if (scale >= SCALE_MIN) return { view: v, cropped: false };
+    const k = scale / SCALE_MIN;
+    const cx = (cb.x0 + cb.x1) / 2;
+    const cy = (cb.y0 + cb.y1) / 2;
+    return {
+      view: { x: cx - (v.w * k) / 2, y: cy - (v.h * k) / 2, w: v.w * k, h: v.h * k },
+      cropped: true,
+    };
+  }
+
+  private markCropped(cropped: boolean): void {
+    if (cropped) this.host.dataset.cropped = '1';
+    else this.host.removeAttribute('data-cropped');
+  }
+
+  /**
+   * Reserve a strip for each occupied dock corner (bottom corners take a
+   * bottom strip, top corners a top strip starting at the HUD line), and grow
+   * the view into the remaining rect. When the measured content already clears
+   * a corner's strip, that corner reserves nothing.
+   */
   private presentView(v: ViewBox, content?: Bounds): ViewBox {
-    if (!this.dockHeight || !this.host.clientWidth || !this.host.clientHeight) return v;
-    if (content) {
-      const hw = this.host.clientWidth;
-      const hh = this.host.clientHeight;
-      const sx1 = ((content.x1 - v.x) / v.w) * hw;
-      const sy1 = ((content.y1 - v.y) / v.h) * hh;
-      const dockW = Math.min(262, hw * 0.68);
-      if (sx1 < hw - dockW - 12 || sy1 < hh - this.dockHeight - 12) return v;
+    if (!this.dockHeight || !this.dockCorners.size || !this.host.clientWidth || !this.host.clientHeight) return v;
+    const hw = this.host.clientWidth;
+    const hh = this.host.clientHeight;
+    const dockW = Math.min(262, hw * 0.68);
+    let out = v;
+    let reserved = false;
+    for (const corner of this.dockCorners) {
+      const bottom = corner === 'bl' || corner === 'br';
+      const stripH = bottom ? this.dockHeight : 44 + this.dockHeight;
+      const fh = Math.min(0.42, stripH / hh);
+      if (fh <= 0) continue;
+      if (content) {
+        const sx0 = ((content.x0 - v.x) / v.w) * hw;
+        const sx1 = ((content.x1 - v.x) / v.w) * hw;
+        const sy0 = ((content.y0 - v.y) / v.h) * hh;
+        const sy1 = ((content.y1 - v.y) / v.h) * hh;
+        const xClear = corner === 'bl' || corner === 'tl' ? sx0 > dockW + 12 : sx1 < hw - dockW - 12;
+        const yClear = bottom ? sy1 < hh - stripH - 12 : sy0 > stripH + 12;
+        if (xClear || yClear) continue;
+      }
+      const scale = 1 / (1 - fh);
+      const w = v.w * scale;
+      const h = v.h * scale;
+      const cx = v.x + v.w / 2;
+      const cy = v.y + v.h / 2;
+      // Bottom corners pin the top edge; top corners pin the bottom edge.
+      const nv: ViewBox = bottom
+        ? { x: cx - w / 2, y: cy - v.h / 2, w, h }
+        : { x: cx - w / 2, y: cy + v.h / 2 - h, w, h };
+      if (!reserved || nv.w * nv.h > out.w * out.h) {
+        out = nv;
+        reserved = true;
+      }
     }
-    const fh = Math.min(0.42, this.dockHeight / this.host.clientHeight);
-    if (fh <= 0) return v;
-    const scale = 1 / (1 - fh);
-    const w = v.w * scale;
-    const h = v.h * scale;
-    const cx = v.x + v.w / 2;
-    const cy = v.y + v.h / 2;
-    return { x: cx - w / 2, y: cy - (h * (1 - fh)) / 2, w, h };
+    return reserved ? out : v;
   }
 
   goTo(scene: Scene, opts: { instant?: boolean; focus?: string[]; camera?: 'lesson' | 'fit'; stepIndex?: number; keepView?: boolean } = {}): void {
+    this.wake();
     const instant = opts.instant || this.reduced;
-    this.finishTweens();
     this.previousScene = this.current;
     this.current = scene;
     const docked = Object.entries(scene.entities ?? {}).filter(([, e]) => !!(e as Entity).dock) as [string, Entity][];
     const dockHeight = docked.reduce((sum, [, spec]) => sum + 42 + (spec.lines?.length ?? 1) * 17, 12);
     this.dockHeight = dockHeight;
+    this.dockCorners = new Set(
+      docked.map(([, spec]) => spec.dock).filter((c): c is 'tl' | 'tr' | 'bl' | 'br' => !!c),
+    );
     if (opts.stepIndex !== undefined) this.stepIndex = opts.stepIndex;
 
     const desired = Object.fromEntries(Object.entries(scene.entities ?? {}).filter(([, e]) => !(e as Entity).dock));
+    const desiredLinks = scene.links ?? {};
     this.syncDock(docked, instant);
+
+    // Interrupt blending: drop (never snap) tweens whose target is leaving or
+    // still arriving, so the tweens planned below start from the live values.
+    // Tweens on objects that stay put run to their end as before.
+    const dyingLink = new Set<string>();
+    for (const id of this.links.keys()) if (!desiredLinks[id]) dyingLink.add(id);
+    for (const tw of this.tweens) {
+      const key = tw.key;
+      if (key?.startsWith('ent:')) continue;
+      if (key?.startsWith('link:') && dyingLink.has(key.slice(5))) continue;
+      tw.apply(tw.to);
+      tw.done?.();
+    }
+    this.tweens = [];
+
     let removedCount = 0;
     for (const [id, rt] of [...this.ents]) {
       if (!desired[id]) {
         removedCount++;
         rt.dying = true;
+        // Exits accelerate (ease-in) and blend from wherever the interrupt
+        // froze this entity — opacity from its current value, lift from where
+        // the drop stopped.
+        const fromOp = rt.opacity;
         const fromLift = rt.lift;
-        this.addTween(MOTION.exit, 0, 0, 1, EASE.inOut, (t) => {
-          rt.opacity = 1 - t;
+        this.addTween(MOTION.exit, 0, 0, 1, EASE.in, (t) => {
+          rt.opacity = fromOp * (1 - t);
           rt.lift = fromLift + 14 * t;
           this.applyEnt(rt);
         }, () => {
           rt.el.remove();
           this.ents.delete(id);
-        });
+        }, `ent:${id}`);
       }
     }
 
@@ -522,10 +768,21 @@ export class SceneStage {
         if (changed) {
           if (autoFocus) focus.add(id);
           existing.el.innerHTML = renderEntity(spec);
+          // Restart the refresh animation without a forced reflow: drop the
+          // class, let a frame be computed, then re-add it.
           existing.el.classList.remove('is-refreshed');
-          void existing.el.getBoundingClientRect();
-          existing.el.classList.add('is-refreshed');
-          window.setTimeout(() => existing.el.classList.remove('is-refreshed'), 420);
+          const el = existing.el;
+          const ep = this.epoch;
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              if (ep !== this.epoch) return;
+              el.classList.add('is-refreshed');
+            });
+          });
+          window.setTimeout(() => {
+            if (ep !== this.epoch) return;
+            existing.el.classList.remove('is-refreshed');
+          }, 420);
         }
         const moved =
           Math.abs(existing.sx - p.x) > 0.05 ||
@@ -547,7 +804,7 @@ export class SceneStage {
             existing.opacity = op0 + (1 - op0) * t;
             existing.scale = scale0 + (1 - scale0) * t;
             this.applyEnt(existing);
-          });
+          }, undefined, `ent:${id}`);
         } else {
           existing.sx = p.x;
           existing.sy = p.y;
@@ -570,7 +827,7 @@ export class SceneStage {
           sy: p.y,
           lift: (spec.lift ?? 0) + 14,
           opacity: 0,
-          scale: 0.985,
+          scale: 0.982,
           dying: false,
         };
         this.applyEnt(rt);
@@ -581,59 +838,85 @@ export class SceneStage {
     }
 
     let cameraMoved = false;
+    let cameraDur = 0;
     if (!opts.keepView) {
       const cb = this.contentBox(scene);
-      const anchor = this.previousScene ? { ...this.view } : null;
-      const target = this.fitTarget(cb, anchor);
-      const presented = this.presentView(target, cb);
-      if (instant) {
-        this.view = presented;
-        this.viewTween = null;
-      } else if (this.viewsClose(this.view, presented)) {
-        // Ignore sub-pixel refits so a small tag or label change cannot make the
-        // diagram drift on every step.
-        this.view = presented;
+      const unchanged = !!this.lastContent && this.contentClose(this.lastContent, cb);
+      this.lastContent = cb;
+      if (unchanged) {
+        // Value-only step: the content box matches the previous step's, so the
+        // frame the reader already has — including a pan or zoom they made —
+        // still frames it exactly. The camera does not animate and their view
+        // survives untouched; a structural change is what refits.
         this.viewTween = null;
       } else {
-        this.viewTween = { from: { ...this.view }, to: presented, start: performance.now(), dur: MOTION.camera };
-        cameraMoved = true;
+        const anchor = this.previousScene ? { ...this.view } : null;
+        const floored = this.applyFloor(this.presentView(this.fitTarget(cb, anchor), cb), cb);
+        const presented = floored.view;
+        this.markCropped(floored.cropped);
+        this.fitView = { ...presented };
+        if (instant) {
+          this.view = presented;
+          this.viewTween = null;
+        } else if (this.viewsClose(this.view, presented)) {
+          // A sub-pixel refit leaves the previous view untouched — the frame is
+          // genuinely still instead of snapping the residual delta in one frame.
+          this.viewTween = null;
+        } else {
+          // Camera duration scales with travel distance: a big make-room move
+          // gets more time than a small nudge.
+          const from = this.view;
+          const dcx = presented.x + presented.w / 2 - (from.x + from.w / 2);
+          const dcy = presented.y + presented.h / 2 - (from.y + from.h / 2);
+          const dist = Math.max(
+            Math.abs(dcx) / from.w,
+            Math.abs(dcy) / from.h,
+            Math.abs(presented.w - from.w) / from.w,
+          );
+          cameraDur = this.cameraDur(280 + 240 * Math.min(1, dist * 3));
+          this.viewTween = { from: { ...from }, to: presented, start: performance.now(), dur: cameraDur, kind: 'camera' };
+          cameraMoved = true;
+        }
+        this.userView = null;
+        this.applyView();
+        this.setFitted(true);
       }
-      this.userView = null;
-      this.applyView();
-      this.setFitted(true);
     }
 
     // When the frame itself has to grow, let it make room first, then bring the
     // new node/link in. A node never pops into the old, too-small frame.
-    const contentLead = instant ? 0 : cameraMoved ? 300 : 80;
+    const contentLead = instant ? 0 : cameraMoved ? Math.round(cameraDur * 0.58) : 80;
+    // Dock cards read this to delay their entrance until the camera has made
+    // room (CSS contract: animation-delay: var(--sage-lead, 240ms)).
+    this.host.style.setProperty('--sage-lead', instant ? '0ms' : `${contentLead}ms`);
     for (const plan of entrancePlans) {
       const delay = instant ? 0 : contentLead + plan.order * MOTION.stagger;
-      this.addTween(
-        instant ? 1 : MOTION.enter,
-        delay,
-        0,
-        1,
-        EASE.out,
-        (t) => {
-          plan.rt.opacity = t;
-          plan.rt.lift = (plan.spec.lift ?? 0) + 14 * (1 - t);
-          plan.rt.scale = 0.985 + 0.015 * t;
-          this.applyEnt(plan.rt);
-        },
-        () => {
-          plan.rt.lift = plan.spec.lift ?? 0;
-          plan.rt.scale = 1;
-          plan.rt.opacity = 1;
-          this.applyEnt(plan.rt);
-        },
-      );
+      const rest = plan.spec.lift ?? 0;
+      // Fade channel.
+      this.addTween(instant ? 1 : MOTION.enter, delay, 0, 1, EASE.out, (t) => {
+        plan.rt.opacity = t;
+        this.applyEnt(plan.rt);
+      }, () => {
+        plan.rt.opacity = 1;
+        this.applyEnt(plan.rt);
+      }, `ent:${plan.rt.id}`);
+      // Lift + scale channel, settling with a gentle back-overshoot.
+      this.addTween(instant ? 1 : MOTION.enterTransform, delay, 0, 1, EASE.back, (t) => {
+        plan.rt.lift = rest + 14 * (1 - t);
+        plan.rt.scale = 0.982 + 0.018 * t;
+        this.applyEnt(plan.rt);
+      }, () => {
+        plan.rt.lift = rest;
+        plan.rt.scale = 1;
+        plan.rt.opacity = 1;
+        this.applyEnt(plan.rt);
+      }, `ent:${plan.rt.id}`);
     }
 
     this.pulseFocus(focus);
     this.rebuildLinks(scene, instant, contentLead);
     if (this.trafficEnabled) {
-      this.rebuildFlows(scene);
-      this.spawnAt = performance.now() + (instant ? 0 : 360);
+      this.rebuildFlows(scene, instant, contentLead);
     } else {
       this.flows = [];
       this.clearPackets(true);
@@ -643,13 +926,11 @@ export class SceneStage {
   }
 
   private pulseFocus(ids: Set<string>): void {
-    if (this.focusTimer) clearTimeout(this.focusTimer);
+    // The halo stays on until the next goTo re-plans focus — the reader keeps
+    // the spotlight while they read, and the CSS transition eases it out.
     for (const rt of this.ents.values()) rt.el.classList.remove('is-focus');
     if (!ids.size) return;
     for (const rt of this.ents.values()) rt.el.classList.toggle('is-focus', ids.has(rt.id));
-    this.focusTimer = window.setTimeout(() => {
-      for (const rt of this.ents.values()) rt.el.classList.remove('is-focus');
-    }, this.reduced ? 20 : 900);
   }
 
   private syncDock(entries: [string, Entity][], instant: boolean): void {
@@ -686,41 +967,73 @@ export class SceneStage {
     const current = this.current;
     const previous = this.previousScene;
     const index = this.stepIndex ?? undefined;
-    if (this.replayTimer) clearTimeout(this.replayTimer);
-    if (previous) {
+    const ep = this.epoch;
+    if (previous && previous !== current) {
       this.goTo(previous, { instant: true, stepIndex: index, keepView: true });
-      this.replayTimer = window.setTimeout(() => {
-        if (this.current !== current) this.goTo(current, { stepIndex: index, keepView: true });
-      }, 40);
+      // One rAF lands after the stage's own tick callback in the same frame, so
+      // the previous scene's final state never paints — the real transition's
+      // start state is what reaches the screen. If the reader navigated in the
+      // one-frame window, this.current is no longer `previous` and we stand down.
+      requestAnimationFrame(() => {
+        if (ep !== this.epoch) return;
+        if (this.current === previous) this.goTo(current, { stepIndex: index, keepView: true });
+      });
     } else {
-      for (const rt of this.ents.values()) {
-        rt.opacity = 0;
-        rt.scale = 0.985;
-        rt.lift = (rt.spec.lift ?? 0) + 14;
-        this.applyEnt(rt);
-      }
+      // First render, or a replay of the very first step: wipe the stage and
+      // let the real staggered entrance play — no mass-fade, no flash.
+      this.previousScene = null;
+      this.clearSceneDom();
       this.goTo(current, { stepIndex: index, keepView: true });
     }
   }
 
+  /** Remove every drawn entity, link and packet so the next goTo enters from an
+   * empty stage (used by replay when there is no previous step to show). */
+  private clearSceneDom(): void {
+    this.tweens = [];
+    for (const rt of this.ents.values()) rt.el.remove();
+    this.ents.clear();
+    for (const rt of this.links.values()) {
+      rt.el.remove();
+      rt.label?.remove();
+      for (const arrow of rt.arrows) arrow.remove();
+    }
+    this.links.clear();
+    this.clearPackets(false);
+    this.flows = [];
+  }
+
   fit(): void {
+    this.wake();
     this.userView = null;
     if (!this.current) return;
     const cb = this.contentBox(this.current);
-    const target = this.presentView(this.fitTarget(cb, null), cb);
-    this.viewTween = { from: { ...this.view }, to: target, start: performance.now(), dur: MOTION.camera };
+    const floored = this.applyFloor(this.presentView(this.fitTarget(cb, null), cb), cb);
+    this.markCropped(floored.cropped);
+    this.fitView = { ...floored.view };
+    this.viewTween = { from: { ...this.view }, to: floored.view, start: performance.now(), dur: this.cameraDur(MOTION.camera), kind: 'camera' };
+    // A manual fit carries no entrance choreography, so dock cards get no lead.
+    this.host.style.setProperty('--sage-lead', '0ms');
     this.setFitted(true);
   }
 
   refit(): void {
+    this.wake();
     if (!this.current || !this.host.clientWidth || this.userView) return;
     const cb = this.contentBox(this.current);
-    this.view = this.presentView(this.fitTarget(cb, null), cb);
+    // Keep the previous centre where containment allows — the same policy
+    // goTo follows — so a resize reflows the frame instead of re-centring on
+    // the content centroid.
+    const floored = this.applyFloor(this.presentView(this.fitTarget(cb, { ...this.view }), cb), cb);
+    this.markCropped(floored.cropped);
+    this.fitView = { ...floored.view };
+    this.view = floored.view;
     this.viewTween = null;
     this.applyView();
   }
 
   destroy(): void {
+    this.epoch++;
     this.running = false;
     liveStages.delete(this);
     this.resizeObs.disconnect();
@@ -731,6 +1044,13 @@ export class SceneStage {
     this.host.removeEventListener('pointerup', this.onUp);
     this.host.removeEventListener('pointercancel', this.onUp);
     this.host.removeEventListener('dblclick', this.onDbl);
+    this.host.removeEventListener('keydown', this.onKey);
+    window.removeEventListener('resize', this.onResize);
+    window.removeEventListener('scroll', this.onScroll, { capture: true });
+    if (this.rectRaf) cancelAnimationFrame(this.rectRaf);
+    document.removeEventListener('visibilitychange', this.onVis);
+    if (typeof this.motionMql.removeEventListener === 'function') this.motionMql.removeEventListener('change', this.onMql);
+    else this.motionMql.removeListener(this.onMql);
     if (this.settleTimer) clearTimeout(this.settleTimer);
     this.svg.remove();
   }
@@ -745,7 +1065,8 @@ export class SceneStage {
   }
 
   private zoomAt(factor: number, px: number, py: number): void {
-    const rect = this.host.getBoundingClientRect();
+    this.wake();
+    const rect = this.hostRect();
     const fx = px / rect.width;
     const fy = py / rect.height;
     if (factor === 0) {
@@ -755,20 +1076,27 @@ export class SceneStage {
     const base = this.userView ?? this.view;
     let w = base.w / factor;
     let h = base.h / factor;
-    w = Math.max(140, Math.min(w, this.view.w * 4));
-    h = Math.max(90, Math.min(h, this.view.h * 4));
+    // Clamp against the fitted baseline, not the currently animating view, so
+    // the zoom-out limit cannot ratchet when zooming during or right after a
+    // camera or zoom tween.
+    const fitW = this.fitView?.w ?? this.view.w;
+    const fitH = this.fitView?.h ?? this.view.h;
+    w = Math.max(140, Math.min(w, fitW * 4));
+    h = Math.max(90, Math.min(h, fitH * 4));
     const x = base.x + base.w * fx - w * fx;
     const y = base.y + base.h * fy - h * fy;
     this.userView = { x, y, w, h };
-    this.viewTween = { from: { ...this.view }, to: this.userView, start: performance.now(), dur: MOTION.camera };
+    // A user zoom is a quick, decelerating move — distinct from a camera refit.
+    this.viewTween = { from: { ...this.view }, to: this.userView, start: performance.now(), dur: this.cameraDur(MOTION.zoom), kind: 'zoom' };
     this.setFitted(false);
   }
 
   private panBy(dx: number, dy: number): void {
+    this.wake();
+    this.viewTween = null;
     if (!this.userView) return;
-    const rect = this.host.getBoundingClientRect();
     const base = this.userView;
-    base.x -= dx * base.w * (rect.width / Math.max(1, rect.width));
+    base.x -= dx * base.w;
     base.y -= dy * base.h;
     this.view = { ...base };
     this.applyView();
@@ -865,30 +1193,37 @@ export class SceneStage {
 
   private rebuildLinks(scene: Scene, instant: boolean, cameraLead = 0): void {
     const desired = scene.links ?? {};
+    for (const rt of this.links.values()) rt.isNew = false;
     for (const [id, rt] of [...this.links]) {
       if (!desired[id]) {
         const el = rt.el;
         const label = rt.label;
         const arrows = [...rt.arrows];
-        this.tweens.push({
-          start: performance.now(),
-          delay: 0,
-          dur: 220,
-          from: 1,
-          to: 0,
-          ease: EASE.inOut,
-          apply: (v) => {
-            el.setAttribute('opacity', String(v));
-            label?.setAttribute('opacity', String(v));
-            for (const arrow of arrows) arrow.setAttribute('opacity', String(v));
-          },
-          done: () => {
-            el.remove();
-            label?.remove();
-            for (const arrow of arrows) arrow.remove();
-            this.links.delete(id);
-          },
-        });
+        // A link interrupted mid-draw keeps its frozen dash offset and fades
+        // from where it stopped; dash styles only clear once it is gone.
+        const frozen = parseFloat(el.style.strokeDashoffset);
+        if (Number.isFinite(frozen) && frozen > 0) {
+          const len = el.getTotalLength();
+          el.style.strokeDasharray = `${len}`;
+          el.style.strokeDashoffset = `${frozen}`;
+        }
+        const liveOp = (n: Element | null) => {
+          const v = n?.getAttribute('opacity');
+          return v === null || v === undefined ? 1 : parseFloat(v);
+        };
+        const elOp = liveOp(el);
+        const labelOp = liveOp(label);
+        const arrowOps = arrows.map(liveOp);
+        this.addTween(MOTION.linkExit, 0, 1, 0, EASE.in, (v) => {
+          el.setAttribute('opacity', String(elOp * v));
+          label?.setAttribute('opacity', String(labelOp * v));
+          arrows.forEach((arrow, ai) => arrow.setAttribute('opacity', String(arrowOps[ai] * v)));
+        }, () => {
+          el.remove();
+          label?.remove();
+          for (const arrow of arrows) arrow.remove();
+          this.links.delete(id);
+        }, `link:${id}`);
       }
     }
     let i = 0;
@@ -925,11 +1260,11 @@ export class SceneStage {
           labelX = at.x;
           labelY = at.y;
           const w = Math.max(28, spec.label.length * 6.8 + 16);
-          label.innerHTML = `<rect x="${-w / 2}" y="-11" width="${w}" height="21" rx="5" fill="#fbf7f1" stroke="#1d1b18" stroke-width="1.1"/><text x="0" y="3.5" text-anchor="middle" font-family="inherit" font-size="10.5" font-weight="600" fill="#34302b">${escapeHtml(spec.label)}</text>`;
+          label.innerHTML = `<rect class="link-label-rect" x="${-w / 2}" y="-11" width="${w}" height="21" rx="5" stroke-width="1.1"/><text class="link-label-text" x="0" y="3.5" text-anchor="middle" font-family="inherit" font-size="10.5" font-weight="600">${escapeHtml(spec.label)}</text>`;
           label.setAttribute('transform', `translate(${at.x.toFixed(2)} ${at.y.toFixed(2)})`);
           this.layers.over.appendChild(label);
         }
-        rt = { id, spec, el, label, labelX, labelY, labelRevealing: !instant, labelHidden: false, arrows: [], points };
+        rt = { id, spec, el, label, labelX, labelY, labelRevealing: !instant, labelHidden: false, arrows: [], points, isNew: true, drawIndex: i };
         this.links.set(id, rt);
         const rtRef = rt;
         this.syncArrows(rt);
@@ -938,50 +1273,24 @@ export class SceneStage {
           el.style.strokeDasharray = `${len}`;
           el.style.strokeDashoffset = `${len}`;
           const delay = 120 + cameraLead + i * 90;
-          this.tweens.push({
-            start: performance.now(),
-            delay,
-            dur: MOTION.draw,
-            from: len,
-            to: 0,
-            ease: EASE.inOut,
-            apply: (v) => {
-              el.style.strokeDashoffset = `${v}`;
-            },
-            done: () => {
-              el.style.strokeDasharray = '';
-              el.style.strokeDashoffset = '';
-            },
-          });
+          this.addTween(MOTION.draw, delay, len, 0, EASE.out, (v) => {
+            el.style.strokeDashoffset = `${v}`;
+          }, () => {
+            el.style.strokeDasharray = '';
+            el.style.strokeDashoffset = '';
+          }, `link:${id}`);
           label?.setAttribute('opacity', '0');
           if (label) {
             const labelRef = label;
-            this.tweens.push({
-              start: performance.now(),
-              delay: delay + MOTION.draw * 0.7,
-              dur: 220,
-              from: 0,
-              to: 1,
-              ease: EASE.out,
-              apply: (v) => {
-                if (!rtRef.labelHidden) labelRef.setAttribute('opacity', String(v));
-              },
-              done: () => {
-                rtRef.labelRevealing = false;
-              },
-            });
+            this.addTween(220, delay + MOTION.draw * 0.7, 0, 1, EASE.out, (v) => {
+              if (!rtRef.labelHidden) labelRef.setAttribute('opacity', String(v));
+            }, () => {
+              rtRef.labelRevealing = false;
+            }, `link:${id}`);
           }
           for (const arrow of rtRef.arrows) {
             arrow.setAttribute('opacity', '0');
-            this.tweens.push({
-              start: performance.now(),
-              delay: delay + MOTION.draw * 0.72,
-              dur: 180,
-              from: 0,
-              to: 1,
-              ease: EASE.out,
-              apply: (v) => arrow.setAttribute('opacity', String(v)),
-            });
+            this.addTween(180, delay + MOTION.draw * 0.72, 0, 1, EASE.out, (v) => arrow.setAttribute('opacity', String(v)), undefined, `link:${id}`);
           }
         }
       } else {
@@ -1110,13 +1419,14 @@ export class SceneStage {
     }
   }
 
-  private rebuildFlows(scene: Scene): void {
+  private rebuildFlows(scene: Scene, instant = false, cameraLead = 0): void {
     this.clearPackets(true);
     this.routeHost.replaceChildren();
     this.flows = [];
+    const now = performance.now();
     for (const [flowIndex, flow] of (scene.flows ?? []).entries()) {
       const links = flow.route.filter((r): r is string => typeof r === 'string');
-      const paths: { path: SVGPathElement; length: number }[] = [];
+      const paths: PathRoute[] = [];
       if (links.length) {
         const points: Point[] = [];
         for (const linkId of links) {
@@ -1129,10 +1439,31 @@ export class SceneStage {
           const path = document.createElementNS(NS, 'path') as SVGPathElement;
           path.setAttribute('d', pathThrough(points));
           this.routeHost.appendChild(path);
-          paths.push({ path, length: path.getTotalLength() });
+          // Pre-sample the route so packets lerp a polyline per frame instead
+          // of querying getPointAtLength for their whole lifetime.
+          const length = path.getTotalLength();
+          const segs = Math.max(32, Math.ceil(length / 24));
+          const xs = new Float64Array(segs + 1);
+          const ys = new Float64Array(segs + 1);
+          for (let s = 0; s <= segs; s++) {
+            const pt = path.getPointAtLength((s / segs) * length);
+            xs[s] = pt.x;
+            ys[s] = pt.y;
+          }
+          paths.push({ path, length, xs, ys, segs });
         }
       }
-      this.flows.push({ id: flowIndex, flow, acc: 0.6, n: 0, paths, rr: 0 });
+      // Packets never run on undrawn links: gate each flow on its own links'
+      // draw. The latest NEW link on the route finishes at
+      // 120 + cameraLead + i*90 + draw + 80; flows on pre-existing links keep
+      // the flat 360ms minimum.
+      let maxIdx = -1;
+      for (const linkId of links) {
+        const rt = this.links.get(linkId);
+        if (rt?.isNew && rt.drawIndex !== undefined && rt.drawIndex > maxIdx) maxIdx = rt.drawIndex;
+      }
+      const spawnDelay = maxIdx < 0 ? 360 : Math.max(360, 120 + cameraLead + maxIdx * 90 + MOTION.draw + 80);
+      this.flows.push({ id: flowIndex, flow, acc: 0.6, n: 0, paths, rr: 0, spawnDelay, spawnAt: now + (instant ? 0 : spawnDelay) });
     }
   }
 
@@ -1156,13 +1487,16 @@ export class SceneStage {
       : flowRt.flow.kind ?? 'req';
     flowRt.n++;
     const el = document.createElementNS(NS, 'g') as SVGGElement;
-    el.classList.add('pkt', `pkt--${kind}`);
+    el.classList.add('pkt', 'pkt--in', `pkt--${kind}`);
+    el.addEventListener('animationend', () => el.classList.remove('pkt--in'), { once: true });
     el.innerHTML = packetShape(kind);
     this.layers.packets.appendChild(el);
     const speed = 155 * (flowRt.flow.speed ?? 1) * ({ heavy: 0.7, ping: 0.85, slow: 0.32 }[kind] ?? 1);
     this.packets.push({
       el,
-      path: route.path,
+      xs: route.xs,
+      ys: route.ys,
+      segs: route.segs,
       length: route.length,
       dist: 0,
       dir: 1,
@@ -1179,7 +1513,7 @@ export class SceneStage {
 
     if (this.viewTween) {
       const t = Math.max(0, Math.min(1, (now - this.viewTween.start) / Math.max(1, this.viewTween.dur)));
-      const e = EASE.inOut(t);
+      const e = this.viewTween.kind === 'zoom' ? EASE.outQuart(t) : EASE.inOut(t);
       const f = this.viewTween.from;
       const to = this.viewTween.to;
       this.view = {
@@ -1209,19 +1543,33 @@ export class SceneStage {
       this.tweens = keep;
     }
 
-    if (!this.paused) {
+    // Pause ramps packet speed 1 -> 0 -> 1 over ~150ms instead of freezing in
+    // one frame; spawning stops instantly.
+    if (this.pausedAt !== null) {
+      const k = Math.min(1, (now - this.pausedAt) / 150);
+      this.pausedRamp = this.paused ? 1 - k : k;
+      if (k >= 1) {
+        this.pausedAt = null;
+        this.pausedRamp = this.paused ? 0 : 1;
+      }
+    }
+
+    if (!this.paused || this.pausedRamp > 0.001) {
+      const canSpawn = !this.paused && !this.trafficSuppressed;
       for (const flowRt of this.flows) {
+        if (!canSpawn) break;
         const rate = flowRt.flow.rate ?? 1;
         flowRt.acc += dt * rate;
-        if (now >= this.spawnAt) {
+        if (now >= flowRt.spawnAt) {
           while (flowRt.acc >= 1) {
             flowRt.acc -= 1;
             this.spawn(flowRt);
           }
         }
       }
+      const pdt = dt * this.pausedRamp;
       for (const p of [...this.packets]) {
-        p.dist += p.speed * dt * p.dir;
+        p.dist += p.speed * pdt * p.dir;
         if (p.dist >= p.length) {
           if (p.bounce) {
             p.dist = p.length;
@@ -1238,12 +1586,33 @@ export class SceneStage {
           this.packets.splice(this.packets.indexOf(p), 1);
           continue;
         }
-        const pt = p.path.getPointAtLength(Math.max(0, Math.min(p.length, p.dist)));
-        p.el.setAttribute('transform', `translate(${pt.x.toFixed(2)} ${pt.y.toFixed(2)})`);
+        // LUT lerp: no getPointAtLength per packet per frame.
+        const at = Math.max(0, Math.min(p.length, p.dist));
+        const fIdx = (at / p.length) * p.segs;
+        const si = Math.min(p.segs - 1, Math.floor(fIdx));
+        const f = fIdx - si;
+        const x = p.xs[si] + (p.xs[si + 1] - p.xs[si]) * f;
+        const y = p.ys[si] + (p.ys[si + 1] - p.ys[si]) * f;
+        p.el.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)})`);
+        // Fade out over the last stretch of travel while still moving.
+        const remaining = p.dir === 1 ? p.length - p.dist : p.dist;
+        if (remaining < 24) p.el.classList.add('pkt--out');
+        else p.el.classList.remove('pkt--out');
       }
     }
 
-    if (this.running) requestAnimationFrame((t) => this.tick(t));
+    // Idle sleep: when nothing is animating, stop the loop and wait for a wake
+    // call from an interaction or step change.
+    const busy =
+      !!this.viewTween ||
+      this.tweens.length > 0 ||
+      this.pausedAt !== null ||
+      (!this.paused && !this.trafficSuppressed && (this.packets.length > 0 || this.flows.length > 0));
+    if (!busy) {
+      this.running = false;
+      return;
+    }
+    requestAnimationFrame((t) => this.tick(t));
   }
 
   private loop(): void {
@@ -1259,8 +1628,9 @@ export class SceneStage {
     ease: (t: number) => number,
     apply: (v: number) => void,
     done?: () => void,
+    key?: string,
   ): void {
-    this.tweens.push({ start: performance.now(), delay, dur: this.reduced ? 1 : dur, from, to, ease, apply, done });
+    this.tweens.push({ start: performance.now(), delay, dur: this.reduced ? 1 : dur, from, to, ease, apply, done, key });
   }
 
   private finishTweens(): void {
@@ -1273,17 +1643,31 @@ export class SceneStage {
 
   private scheduleSettle(): void {
     if (this.settleTimer) clearTimeout(this.settleTimer);
+    const ep = this.epoch;
     this.settleTimer = window.setTimeout(() => {
+      if (ep !== this.epoch) return;
       this.host.dispatchEvent(new CustomEvent('sagestage:settle', { bubbles: true }));
     }, this.reduced ? 20 : 720);
   }
 }
 
+/** Packet fills derive from the shared entity palette instead of a third
+ * mini-palette; the stroke itself is themed by CSS via `.pkt-stroke`. */
+const PKT_COLOR: Record<string, string> = {
+  req: COLORS.blue.dark,
+  res: COLORS.green.dark,
+  write: COLORS.violet.dark,
+  heavy: COLORS.orange.dark,
+  ping: COLORS.amber.dark,
+  slow: COLORS.red.dark,
+  msg: COLORS.teal.dark,
+};
+
 function packetShape(kind: string): string {
-  const color = kind === 'res' ? '#7fc278' : kind === 'write' ? '#ac93d2' : kind === 'heavy' ? '#e8834d' : kind === 'ping' ? '#e2b264' : '#7fa7d8';
-  if (kind === 'heavy') return `<rect x="-6" y="-6" width="12" height="12" rx="3" fill="${color}" stroke="#1d1b18" stroke-width="1.2"/>`;
-  if (kind === 'write') return `<rect x="-4.4" y="-4.4" width="8.8" height="8.8" rx="2" fill="${color}" stroke="#1d1b18" stroke-width="1.1"/>`;
-  return `<circle r="${kind === 'ping' ? 3.4 : 4.2}" fill="${color}" stroke="#1d1b18" stroke-width="1.1"/>`;
+  const color = PKT_COLOR[kind] ?? COLORS.blue.dark;
+  if (kind === 'heavy') return `<rect x="-6" y="-6" width="12" height="12" rx="3" fill="${color}" class="pkt-stroke" stroke-width="1.2"/>`;
+  if (kind === 'write') return `<rect x="-4.4" y="-4.4" width="8.8" height="8.8" rx="2" fill="${color}" class="pkt-stroke" stroke-width="1.1"/>`;
+  return `<circle r="${kind === 'ping' ? 3.4 : 4.2}" fill="${color}" class="pkt-stroke" stroke-width="1.1"/>`;
 }
 
 export { pointAlong };

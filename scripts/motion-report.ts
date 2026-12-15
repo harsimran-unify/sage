@@ -1,10 +1,45 @@
 import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
-import { LessonSchema, TopicSchema } from '../src/content/schema';
+import { LessonSchema, TopicSchema, type Entity } from '../src/content/schema';
 
 const ROOT = path.join(process.cwd(), 'content', 'topics');
 const only = process.argv[2] && !process.argv[2].startsWith('-') ? process.argv[2] : null;
 const dirs = (await readdir(ROOT, { withFileTypes: true })).filter((d) => d.isDirectory() && (!only || d.name === only)).map((d) => d.name).sort();
+
+/** Deep equality for entity content fields (tags, values, lines, …). */
+function sameValue(a: unknown, b: unknown): boolean {
+  if (a === b) return true;
+  if (Array.isArray(a) && Array.isArray(b)) {
+    return a.length === b.length && a.every((v, i) => sameValue(v, b[i]));
+  }
+  if (a !== null && b !== null && typeof a === 'object' && typeof b === 'object') {
+    const ak = Object.keys(a).sort();
+    const bk = Object.keys(b).sort();
+    if (ak.length !== bk.length || ak.some((k, i) => k !== bk[i])) return false;
+    const ao = a as Record<string, unknown>;
+    const bo = b as Record<string, unknown>;
+    return ak.every((k) => sameValue(ao[k], bo[k]));
+  }
+  return false;
+}
+
+/**
+ * Explicit change detection for the "~" column: has this entity's drawn
+ * content changed since the previous step? Everything the renderer shows is
+ * compared field by field (deep for tags/values/lines), including passthrough
+ * extras; x/y are excluded because movement has its own "mv" column. Replaces
+ * the old JSON.stringify-of-spread check — same semantics, but robust to key
+ * order and serialization quirks.
+ */
+function equalEntity(a: Entity, b: Entity): boolean {
+  const ao = a as unknown as Record<string, unknown>;
+  const bo = b as unknown as Record<string, unknown>;
+  const ka = Object.keys(ao).filter((k) => k !== 'x' && k !== 'y');
+  const kb = Object.keys(bo).filter((k) => k !== 'x' && k !== 'y');
+  if (ka.length !== kb.length) return false;
+  const present = new Set(kb);
+  return ka.every((k) => present.has(k) && sameValue(ao[k], bo[k]));
+}
 
 let flagged = 0;
 for (const slug of dirs) {
@@ -17,7 +52,7 @@ for (const slug of dirs) {
     for (const file of files) {
       const lesson = LessonSchema.parse(JSON.parse(await readFile(path.join(lessonDir, file), 'utf8')));
       console.log(`\n${lesson.title} — ${lesson.steps.length} steps, ${lesson.minutes} min`);
-      let prev: Record<string, unknown> | null = null;
+      let prev: Record<string, Entity> | null = null;
       for (const [i, step] of lesson.steps.entries()) {
         const entities = step.scene.entities;
         const ids = Object.keys(entities);
@@ -27,16 +62,14 @@ for (const slug of dirs) {
         const changed = ids.filter((id) => {
           if (!prev || !ids.includes(id) || !prev[id]) return false;
           // positions are covered by the mv column — compare content only
-          const a = JSON.stringify({ ...prev[id], x: 0, y: 0 });
-          const b = JSON.stringify({ ...entities[id], x: 0, y: 0 });
-          return a !== b;
+          return !equalEntity(prev[id], entities[id]);
         });
-        const prevSnapshot = prev;
-        const moved = prevSnapshot
+        const prevStep = prev; // closure alias: prev is reassigned below
+        const moved = prevStep
           ? ids.filter((id) => {
-              const p = prevSnapshot[id] as { x?: number; y?: number } | undefined;
+              const p = prevStep[id];
               const e = entities[id];
-              return p && typeof p.x === 'number' && typeof p.y === 'number' && (p.x !== e.x || p.y !== e.y);
+              return p && (p.x !== e.x || p.y !== e.y);
             })
           : [];
         const cards = Object.values(entities).filter((e) => e.type === 'card' || e.type === 'panel' || e.type === 'quote').length;

@@ -380,13 +380,15 @@
             "from": "queue",
             "to": "worker",
             "heads": "end",
-            "label": "take"
+            "label": "take",
+            "labelAt": 0.8
           },
           "we": {
             "from": "worker",
             "to": "email",
             "heads": "end",
-            "label": "send"
+            "label": "send",
+            "labelAt": 0.8
           }
         },
         "flows": [
@@ -495,13 +497,15 @@
             "from": "queue",
             "to": "worker",
             "heads": "end",
-            "label": "take"
+            "label": "take",
+            "labelAt": 0.8
           },
           "we": {
             "from": "worker",
             "to": "email",
             "heads": "end",
-            "label": "retry"
+            "label": "retry",
+            "labelAt": 0.8
           }
         },
         "flows": [
@@ -619,13 +623,15 @@
             "from": "queue",
             "to": "worker",
             "heads": "end",
-            "label": "take"
+            "label": "take",
+            "labelAt": 0.8
           },
           "we": {
             "from": "worker",
             "to": "email",
             "heads": "end",
-            "label": "send"
+            "label": "send",
+            "labelAt": 0.8
           }
         },
         "flows": [
@@ -760,13 +766,15 @@
             "from": "queue",
             "to": "worker",
             "heads": "end",
-            "label": "take"
+            "label": "take",
+            "labelAt": 0.8
           },
           "we": {
             "from": "worker",
             "to": "email",
             "heads": "end",
-            "label": "send"
+            "label": "send",
+            "labelAt": 0.8
           }
         },
         "flows": [
@@ -912,19 +920,22 @@
             "from": "queue",
             "to": "worker",
             "heads": "end",
-            "label": "take"
+            "label": "take",
+            "labelAt": 0.8
           },
           "we": {
             "from": "worker",
             "to": "email",
             "heads": "end",
-            "label": "send"
+            "label": "send",
+            "labelAt": 0.8
           },
           "wd": {
             "from": "worker",
             "to": "dlq",
             "heads": "end",
             "label": "exhausted",
+            "labelAt": 0.25,
             "style": "dashed"
           }
         },
@@ -1060,19 +1071,22 @@
             "from": "queue",
             "to": "worker",
             "heads": "end",
-            "label": "take"
+            "label": "take",
+            "labelAt": 0.8
           },
           "we": {
             "from": "worker",
             "to": "email",
             "heads": "end",
-            "label": "send"
+            "label": "send",
+            "labelAt": 0.8
           },
           "wd": {
             "from": "worker",
             "to": "dlq",
             "heads": "end",
             "label": "exhausted",
+            "labelAt": 0.25,
             "style": "dashed"
           }
         },

@@ -545,6 +545,7 @@
             "to": "cache",
             "heads": "both",
             "label": "read",
+            "labelAt": 0.6,
             "style": "dashed"
           },
           "cd": {
@@ -797,13 +798,15 @@
             "from": "cache",
             "to": "db",
             "heads": "end",
-            "label": "on miss"
+            "label": "on miss",
+            "labelAt": 0.6
           },
           "aq": {
             "from": "app",
             "to": "queue",
             "heads": "end",
-            "label": "piles up"
+            "label": "piles up",
+            "labelAt": 0.8
           }
         },
         "flows": [
@@ -952,7 +955,8 @@
             "from": "app",
             "to": "queue",
             "heads": "end",
-            "label": "spill"
+            "label": "spill",
+            "labelAt": 0.8
           }
         },
         "flows": [
@@ -1080,7 +1084,8 @@
             "from": "app",
             "to": "queue",
             "heads": "end",
-            "label": "spill"
+            "label": "spill",
+            "labelAt": 0.8
           }
         },
         "flows": [

@@ -1,5 +1,5 @@
 import type { Entity } from '../content/schema';
-import { colorOf, shade, TONES } from './iso';
+import { colorOf, TONES } from './iso';
 import { escapeHtml } from '../ui/dom';
 
 const GLYPHS: Record<string, string> = {
@@ -37,6 +37,12 @@ function shadow(cx: number, cy: number, rx: number, ry: number): string {
   return `<ellipse class="ent-shadow" cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#1d1b18" opacity=".07"/>`;
 }
 
+/** Anchor glow behind the drawn art (scene.ts supplies #ent-halo-grad; CSS fades
+ * it in for focus states, so it starts fully transparent). */
+function halo(r = 58): string {
+  return `<circle class="ent-halo" r="${r}" fill="url(#ent-halo-grad)" opacity="0"/>`;
+}
+
 /** Approximate rendered text width. Shared with the layout tooling
  * (scripts/layout-core.ts) so modeled extents match drawn extents. */
 export function textWidth(text: string, size: number): number {
@@ -67,13 +73,11 @@ function pill(
   opts: { size?: number; tone?: string; strong?: boolean } = {},
 ): string {
   const size = opts.size ?? 10.5;
-  const tone = TONES[opts.tone ?? 'blue'] ?? TONES.blue;
   const w = textWidth(text, size) + 14;
   const h = size + 9;
-  const fill = opts.strong ? '#1d1b18' : tone.fill;
-  const stroke = opts.strong ? '#1d1b18' : tone.stroke;
-  const color = opts.strong ? '#fbf7f1' : tone.text;
-  return `<g class="pill"><rect x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx="${h / 2}" fill="${fill}" stroke="${stroke}" stroke-width="1.2"/><text x="${x}" y="${y + size * 0.34}" text-anchor="middle" font-family="inherit" font-size="${size}" font-weight="700" letter-spacing=".2" fill="${color}">${escapeHtml(text)}</text></g>`;
+  // Paint comes from CSS (.pill-rect/.pill-text); strong pills opt into their
+  // inverted look via the .pill--strong modifier instead of inline fills.
+  return `<g class="pill${opts.strong ? ' pill--strong' : ''}"><rect class="pill-rect" x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx="${h / 2}" stroke-width="1.2"/><text class="pill-text" x="${x}" y="${y + size * 0.34}" text-anchor="middle" font-family="inherit" font-size="${size}" font-weight="700" letter-spacing=".2">${escapeHtml(text)}</text></g>`;
 }
 
 function labelBlock(spec: Entity, y: number): string {
@@ -82,11 +86,11 @@ function labelBlock(spec: Entity, y: number): string {
   let cursor = y;
   for (const line of lines) {
     const w = textWidth(line, 12) + 18;
-    out += `<g class="ent-label"><rect x="${-w / 2}" y="${cursor - 9}" width="${w}" height="20" rx="6" fill="#fbf7f1" stroke="#1d1b18" stroke-width="1.4"/><text x="0" y="${cursor + 5}" text-anchor="middle" font-family="inherit" font-size="12" font-weight="700" fill="#1d1b18">${escapeHtml(line)}</text></g>`;
+    out += `<g class="ent-label"><rect class="lbl-rect" x="${-w / 2}" y="${cursor - 9}" width="${w}" height="20" rx="6" stroke-width="1.4"/><text class="lbl-text" x="0" y="${cursor + 5}" text-anchor="middle" font-family="inherit" font-size="12" font-weight="700">${escapeHtml(line)}</text></g>`;
     cursor += 24;
   }
   if (spec.sub) {
-    out += `<text x="0" y="${cursor + 3}" text-anchor="middle" font-family="inherit" font-size="10.5" font-weight="500" fill="#6f6961">${escapeHtml(spec.sub)}</text>`;
+    out += `<text class="ent-sub" x="0" y="${cursor + 3}" text-anchor="middle" font-family="inherit" font-size="10.5" font-weight="500">${escapeHtml(spec.sub)}</text>`;
   }
   return out;
 }
@@ -118,21 +122,25 @@ function isoBox(width: number, height: number, depth: number, spec: Entity): str
   const right = `M${W / 2} ${-H + D} L0 ${-H + D * 2} L0 ${-H + D * 2 + H * 0.72} L${W / 2} ${-H + D + H * 0.72} Z`;
   const base = -H + D * 2 + H * 0.72;
   const dead = spec.dead ? ' opacity=".55"' : '';
+  // Vents live on the left face so the icon can own the right face.
   const vents =
     spec.type === 'server'
-      ? `<g opacity=".38" stroke="${c.ink}" stroke-width="1.1" stroke-linecap="round">
-          <path d="M8 ${base - 9}H${W / 2 - 8}"/>
-          <path d="M8 ${base - 17}H${W / 2 - 8}"/>
-          <path d="M8 ${base - 25}H${W / 2 - 8}"/>
+      ? `<g opacity=".5" stroke="${c.ink}" stroke-width="1.2" stroke-linecap="round">
+          <path d="M${-W / 2 + 8} ${base - 9}H-8"/>
+          <path d="M${-W / 2 + 8} ${base - 17}H-8"/>
+          <path d="M${-W / 2 + 8} ${base - 25}H-8"/>
         </g>`
       : '';
+  // Icon centered on the right face: glyph() draws a 24-unit icon box, so its
+  // center sits at (x + 12*s, y + 12*s) — pin that to (W/4, previous center).
+  const gs = 1.5;
   return `<g${dead}>
     ${shadow(0, 24, 42, 11)}
     <polygon points="${top}" fill="${c.top}" stroke="${c.ink}" stroke-width="1.5" stroke-linejoin="round"/>
     <path d="${left}" fill="${c.side}" stroke="${c.ink}" stroke-width="1.5" stroke-linejoin="round"/>
     <path d="${right}" fill="${c.dark}" stroke="${c.ink}" stroke-width="1.5" stroke-linejoin="round"/>
     ${vents}
-    ${glyph(spec.glyph ?? 'server', 0, -H + D + H * 0.34, 1.3, c.ink)}
+    ${glyph(spec.glyph ?? 'server', W / 4 - 12 * gs, -H + D + H * 0.34 - 12 * (gs - 1.3), gs, c.ink)}
     ${spec.dead ? `<path d="M-10 ${base - 18} l20 20 M10 ${base - 18} l-20 20" stroke="#8f2a22" stroke-width="3" stroke-linecap="round"/>` : ''}
   </g>`;
 }
@@ -140,18 +148,22 @@ function isoBox(width: number, height: number, depth: number, spec: Entity): str
 export function renderEntity(spec: Entity): string {
   switch (spec.type) {
     case 'block':
-      return `${isoBox(78, 44, 17, spec)}${tagsBlock(spec, -80)}${labelBlock(spec, 40)}`;
+      // Tag row hangs 13 below the box apex (-H = -44), matching the db gap.
+      return `${halo()}<g class="ent-art">${isoBox(78, 44, 17, spec)}</g>${tagsBlock(spec, -57)}${labelBlock(spec, 40)}`;
     case 'server':
-      return `${isoBox(72, 42, 16, spec)}${tagsBlock(spec, -76)}${labelBlock(spec, 38)}`;
+      return `${halo()}<g class="ent-art">${isoBox(72, 42, 16, spec)}</g>${tagsBlock(spec, -55)}${labelBlock(spec, 38)}`;
     case 'db': {
       const c = colorOf(spec.color ?? 'violet');
       return `<g>
-        ${shadow(0, 29, 31, 9)}
-        <ellipse cx="0" cy="-28" rx="28" ry="10" fill="${c.top}" stroke="${c.ink}" stroke-width="1.5"/>
-        <path d="M-28-28v46c0 6 12.5 10 28 10s28-4 28-10v-46" fill="${c.side}" stroke="${c.ink}" stroke-width="1.5"/>
-        <ellipse cx="0" cy="18" rx="28" ry="10" fill="${c.dark}" stroke="${c.ink}" stroke-width="1.5"/>
-        <path d="M-28-9c0 6 12.5 10 28 10s28-4 28-10" fill="none" stroke="${c.ink}" stroke-width="1.1" opacity=".45"/>
-        ${glyph('database', 0, -6, 1.02, c.ink)}
+        ${halo()}
+        <g class="ent-art">
+          ${shadow(0, 29, 31, 9)}
+          <ellipse cx="0" cy="-28" rx="28" ry="10" fill="${c.top}" stroke="${c.ink}" stroke-width="1.5"/>
+          <path d="M-28-28v46c0 6 12.5 10 28 10s28-4 28-10v-46" fill="${c.side}" stroke="${c.ink}" stroke-width="1.5"/>
+          <ellipse cx="0" cy="18" rx="28" ry="10" fill="${c.dark}" stroke="${c.ink}" stroke-width="1.5"/>
+          <path d="M-28-9c0 6 12.5 10 28 10s28-4 28-10" fill="none" stroke="${c.ink}" stroke-width="1.1" opacity=".45"/>
+          ${glyph('database', 0, -6, 1.02, c.ink)}
+        </g>
         ${tagsBlock(spec, -56)}${labelBlock(spec, 48)}
       </g>`;
     }
@@ -159,11 +171,14 @@ export function renderEntity(spec: Entity): string {
       const c = colorOf(spec.color ?? 'orange');
       const items = spec.items ?? ['·', '·', '·'];
       return `<g>
-        ${shadow(0, 33, 47, 11)}
-        <rect x="-43" y="-23" width="86" height="52" rx="7" fill="${c.side}" stroke="${c.ink}" stroke-width="1.5"/>
-        <rect x="-43" y="-23" width="86" height="16" rx="7" fill="${c.top}" stroke="${c.ink}" stroke-width="1.5"/>
-        ${items.map((it, i) => `<rect x="${-34 + i * 24}" y="1" width="19" height="19" rx="3" fill="#fbf7f1" stroke="${c.ink}" stroke-width="1.1"/><text x="${-24.5 + i * 24}" y="14.5" text-anchor="middle" font-family="inherit" font-size="9" fill="${c.ink}">${escapeHtml(it)}</text>`).join('')}
-        ${glyph('inbox', 0, -15, 0.6, c.ink)}
+        ${halo()}
+        <g class="ent-art">
+          ${shadow(0, 33, 47, 11)}
+          <rect x="-43" y="-23" width="86" height="52" rx="7" fill="${c.side}" stroke="${c.ink}" stroke-width="1.5"/>
+          <rect x="-43" y="-23" width="86" height="16" rx="7" fill="${c.top}" stroke="${c.ink}" stroke-width="1.5"/>
+          ${items.map((it, i) => `<rect x="${-34 + i * 24}" y="1" width="19" height="19" rx="3" fill="#fbf7f1" stroke="${c.ink}" stroke-width="1.1"/><text x="${-24.5 + i * 24}" y="14.5" text-anchor="middle" font-family="inherit" font-size="9" fill="${c.ink}">${escapeHtml(it)}</text>`).join('')}
+          ${glyph('inbox', 0, -15, 0.6, c.ink)}
+        </g>
         ${tagsBlock(spec, -32)}${labelBlock(spec, 47)}
       </g>`;
     }
@@ -181,17 +196,17 @@ export function renderEntity(spec: Entity): string {
         [11, 16],
       ];
       const persons = spots.slice(0, shown).map(([x, y]) => `<g transform="translate(${x} ${y})"><circle cx="0" cy="-11" r="6.2" fill="${c.top}" stroke="${c.ink}" stroke-width="1.2"/><path d="M-9 11c0-7 4-11.2 9-11.2s9 4.2 9 11.2Z" fill="${c.side}" stroke="${c.ink}" stroke-width="1.2"/></g>`).join('');
-      return `<g>${shadow(0, 22, 61, 12)}${persons}${spec.count ? pill(`${typeof spec.count === 'number' ? spec.count.toLocaleString() : spec.count}`, 0, 38, { size: 10, tone: 'green' }) : ''}${tagsBlock(spec, -34)}${labelBlock(spec, spec.count ? 58 : 44)}</g>`;
+      return `<g>${halo()}<g class="ent-art">${shadow(0, 22, 61, 12)}${persons}${spec.count ? pill(`${typeof spec.count === 'number' ? spec.count.toLocaleString() : spec.count}`, 0, 38, { size: 10, tone: 'green' }) : ''}</g>${tagsBlock(spec, -34)}${labelBlock(spec, spec.count ? 58 : 44)}</g>`;
     }
     case 'device': {
       const c = colorOf(spec.color ?? 'sand');
-      return `<g>${shadow(0, 22, 49, 9)}<rect x="-38" y="-38" width="76" height="50" rx="5" fill="${c.top}" stroke="${c.ink}" stroke-width="1.5"/><rect x="-32" y="-32" width="64" height="38" rx="2" fill="#fbf7f1" stroke="${c.ink}" stroke-width="1"/><path d="M-47 12h94l-9 11h-76Z" fill="${c.side}" stroke="${c.ink}" stroke-width="1.5" stroke-linejoin="round"/>${glyph(spec.glyph ?? 'globe', 0, -12, 0.95, c.ink)}${tagsBlock(spec, -50)}${labelBlock(spec, 46)}</g>`;
+      return `<g>${halo()}<g class="ent-art">${shadow(0, 22, 49, 9)}<rect x="-38" y="-38" width="76" height="50" rx="5" fill="${c.top}" stroke="${c.ink}" stroke-width="1.5"/><rect x="-32" y="-32" width="64" height="38" rx="2" fill="#fbf7f1" stroke="${c.ink}" stroke-width="1"/><path d="M-47 12h94l-9 11h-76Z" fill="${c.side}" stroke="${c.ink}" stroke-width="1.5" stroke-linejoin="round"/>${glyph(spec.glyph ?? 'globe', 0, -12, 0.95, c.ink)}</g>${tagsBlock(spec, -50)}${labelBlock(spec, 46)}</g>`;
     }
     case 'zone': {
       const c = colorOf(spec.color ?? 'gray');
       const w = spec.w ?? 220;
       const h = spec.h ?? 140;
-      return `<g><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="18" fill="${c.soft}" fill-opacity=".42" stroke="${c.dark}" stroke-width="1.5" stroke-dasharray="7 5"/>${spec.label ? `<text x="${-w / 2 + 12}" y="${-h / 2 + 17}" font-family="inherit" font-size="9.5" font-weight="700" letter-spacing=".8" fill="#6f6961">${escapeHtml(Array.isArray(spec.label) ? spec.label.join(' ') : spec.label).toUpperCase()}</text>` : ''}</g>`;
+      return `<g class="ent-art"><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="18" fill="${c.soft}" fill-opacity=".42" stroke="${c.dark}" stroke-width="1.5" stroke-dasharray="7 5"/>${spec.label ? `<text x="${-w / 2 + 12}" y="${-h / 2 + 17}" font-family="inherit" font-size="9.5" font-weight="700" letter-spacing=".8" fill="#6f6961">${escapeHtml(Array.isArray(spec.label) ? spec.label.join(' ') : spec.label).toUpperCase()}</text>` : ''}</g>`;
     }
     case 'ring': {
       const c = colorOf(spec.color ?? 'amber');
@@ -203,7 +218,7 @@ export function renderEntity(spec: Entity): string {
         const y = Math.sin(a) * r;
         return `<circle cx="${x}" cy="${y}" r="9" fill="${c.top}" stroke="${c.ink}" stroke-width="1.4"/><text x="${x}" y="${y + 3}" text-anchor="middle" font-family="inherit" font-size="8.5" font-weight="700" fill="${c.ink}">${escapeHtml(n)}</text>`;
       }).join('');
-      return `<g><circle r="${r}" fill="none" stroke="${c.dark}" stroke-width="2" stroke-dasharray="4 4"/>${nodeEls}${labelBlock(spec, r + 26)}</g>`;
+      return `<g>${halo()}<g class="ent-art"><circle r="${r}" fill="none" stroke="${c.dark}" stroke-width="2" stroke-dasharray="4 4"/>${nodeEls}</g>${labelBlock(spec, r + 26)}</g>`;
     }
     case 'panel':
     case 'card': {
@@ -211,14 +226,16 @@ export function renderEntity(spec: Entity): string {
       const w = 250;
       const lines = (spec.lines ?? []).flatMap((line) => wrapLine(line, 38));
       const h = 42 + lines.length * 16 + 12;
-      return `<g transform="translate(${-w / 2} ${-h / 2})">
-        <rect x="6" y="6" width="${w}" height="${h}" rx="10" fill="#1d1b18" opacity=".12"/>
-        <rect x="0" y="0" width="${w}" height="${h}" rx="10" fill="${c.top}" stroke="#1d1b18" stroke-width="1.5"/>
-        <rect x="0" y="0" width="${w}" height="32" rx="10" fill="${c.soft}" stroke="#1d1b18" stroke-width="1.5"/>
-        <rect x="0" y="24" width="${w}" height="8" fill="${c.soft}" stroke="none"/>
-        ${glyph(spec.glyph ?? 'book', 18, 16, 0.62, '#34302b')}
-        <text x="34" y="20" font-family="inherit" font-size="10" font-weight="800" letter-spacing=".7" fill="#34302b">${escapeHtml((spec.title ?? (Array.isArray(spec.label) ? spec.label[0] : spec.label) ?? '').toUpperCase().slice(0, 34))}</text>
-        ${lines.map((line, i) => `<text x="14" y="${50 + i * 16}" font-family="inherit" font-size="10" font-weight="500" fill="#34302b">${escapeHtml(line)}</text>`).join('')}
+      return `${halo()}<g transform="translate(${-w / 2} ${-h / 2})">
+        <g class="ent-art">
+          <rect x="6" y="6" width="${w}" height="${h}" rx="10" fill="#1d1b18" opacity=".12"/>
+          <rect x="0" y="0" width="${w}" height="${h}" rx="10" fill="${c.top}" stroke="#1d1b18" stroke-width="1.5"/>
+          <rect x="0" y="0" width="${w}" height="32" rx="10" fill="${c.soft}" stroke="#1d1b18" stroke-width="1.5"/>
+          <rect x="0" y="24" width="${w}" height="8" fill="${c.soft}" stroke="none"/>
+          ${glyph(spec.glyph ?? 'book', 18, 16, 0.62, '#34302b')}
+          <text x="34" y="20" font-family="inherit" font-size="10" font-weight="800" letter-spacing=".7" fill="#34302b">${escapeHtml((spec.title ?? (Array.isArray(spec.label) ? spec.label[0] : spec.label) ?? '').toUpperCase().slice(0, 34))}</text>
+          ${lines.map((line, i) => `<text x="14" y="${50 + i * 16}" font-family="inherit" font-size="10" font-weight="500" fill="#34302b">${escapeHtml(line)}</text>`).join('')}
+        </g>
         ${tagsBlock(spec, -12)}
       </g>`;
     }
@@ -226,48 +243,37 @@ export function renderEntity(spec: Entity): string {
       const c = colorOf(spec.color ?? 'sand');
       const lines = (spec.lines ?? []).flatMap((line) => wrapLine(line, 36));
       const h = 44 + lines.length * 18;
-      return `<g transform="translate(-125 ${-h / 2})"><rect x="6" y="6" width="250" height="${h}" rx="8" fill="#1d1b18" opacity=".14"/><rect width="250" height="${h}" rx="8" fill="${c.soft}" stroke="#1d1b18" stroke-width="1.5"/><text x="14" y="34" font-family="Georgia,serif" font-size="34" fill="${c.dark}">“</text>${lines.map((line, i) => `<text x="36" y="${30 + i * 18}" font-family="inherit" font-size="10.5" font-style="italic" fill="#34302b">${escapeHtml(line)}</text>`).join('')}${spec.sub ? `<text x="14" y="${34 + lines.length * 18}" font-family="inherit" font-size="9" fill="#6f6961">— ${escapeHtml(spec.sub)}</text>` : ''}</g>`;
+      return `${halo()}<g class="ent-art" transform="translate(-125 ${-h / 2})"><rect x="6" y="6" width="250" height="${h}" rx="8" fill="#1d1b18" opacity=".14"/><rect width="250" height="${h}" rx="8" fill="${c.soft}" stroke="#1d1b18" stroke-width="1.5"/><text x="14" y="34" font-family="Georgia,serif" font-size="34" fill="${c.dark}">“</text>${lines.map((line, i) => `<text x="36" y="${30 + i * 18}" font-family="inherit" font-size="10.5" font-style="italic" fill="#34302b">${escapeHtml(line)}</text>`).join('')}${spec.sub ? `<text x="14" y="${34 + lines.length * 18}" font-family="inherit" font-size="9" fill="#6f6961">— ${escapeHtml(spec.sub)}</text>` : ''}</g>`;
     }
     case 'term': {
       const text = Array.isArray(spec.label) ? spec.label.join(' ') : (spec.label ?? '');
-      return pill(text, 0, 0, { size: 11, tone: 'green', strong: false });
+      return `${halo(20)}<g class="ent-art">${pill(text, 0, 0, { size: 11, tone: 'green', strong: false })}</g>`;
     }
     case 'timeline': {
       const items = spec.items ?? [];
       const gap = 92;
       const w = Math.max(1, items.length - 1) * gap;
-      return `<g><path d="M${-w / 2} 0H${w / 2}" stroke="#8f877c" stroke-width="1.5"/>${items.map((it, i) => {
+      return `<g>${halo()}<g class="ent-art"><path d="M${-w / 2} 0H${w / 2}" stroke="#8f877c" stroke-width="1.5"/>${items.map((it, i) => {
         const x = -w / 2 + i * gap;
         return `<circle cx="${x}" cy="0" r="4.5" fill="#fbf7f1" stroke="#1d1b18" stroke-width="1.4"/><text x="${x}" y="18" text-anchor="middle" font-family="inherit" font-size="8.8" font-weight="600" fill="#34302b">${escapeHtml(it)}</text>`;
-      }).join('')}${spec.label ? `<text x="0" y="-14" text-anchor="middle" font-family="inherit" font-size="9.5" font-weight="700" fill="#6f6961">${escapeHtml(Array.isArray(spec.label) ? spec.label.join(' ') : spec.label)}</text>` : ''}</g>`;
+      }).join('')}${spec.label ? `<text x="0" y="-14" text-anchor="middle" font-family="inherit" font-size="9.5" font-weight="700" fill="#6f6961">${escapeHtml(Array.isArray(spec.label) ? spec.label.join(' ') : spec.label)}</text>` : ''}</g></g>`;
     }
     case 'tree': {
       const nodes = spec.nodes ?? [];
-      return `<g>${nodes.map((n, i) => {
+      return `<g>${halo()}<g class="ent-art">${nodes.map((n, i) => {
         const y = -((nodes.length - 1) * 23) + i * 46;
         const w = textWidth(n, 10) + 22;
         return `${i > 0 ? `<path d="M0 ${y - 46 + 10}V${y - 10}" stroke="#8f877c" stroke-width="1.4"/>` : ''}<rect x="${-w / 2}" y="${y - 10}" width="${w}" height="20" rx="10" fill="#fbf7f1" stroke="#1d1b18" stroke-width="1.3"/><text x="0" y="${y + 3.4}" text-anchor="middle" font-family="inherit" font-size="9.5" font-weight="600" fill="#34302b">${escapeHtml(n)}</text>`;
-      }).join('')}${spec.label ? `<text x="0" y="${(nodes.length * 46) / 2 + 12}" text-anchor="middle" font-family="inherit" font-size="9" fill="#6f6961">${escapeHtml(Array.isArray(spec.label) ? spec.label.join(' ') : spec.label)}</text>` : ''}</g>`;
+      }).join('')}${spec.label ? `<text x="0" y="${(nodes.length * 46) / 2 + 12}" text-anchor="middle" font-family="inherit" font-size="9" fill="#6f6961">${escapeHtml(Array.isArray(spec.label) ? spec.label.join(' ') : spec.label)}</text>` : ''}</g></g>`;
     }
     case 'stack': {
       const c = colorOf(spec.color ?? 'teal');
-      return `<g>${shadow(0, 6, 40, 7)}${[2, 1, 0].map((i) => `<path d="M${-36 + i * 4} ${-8 - i * 12} L0 ${-18 - i * 12} L${36 - i * 4} ${-8 - i * 12} L0 ${2 - i * 12} Z" fill="${i === 0 ? c.top : i === 1 ? c.side : c.dark}" stroke="${c.ink}" stroke-width="1.3"/>`).join('')}${labelBlock(spec, 34)}</g>`;
+      return `<g>${halo()}<g class="ent-art">${shadow(0, 6, 40, 7)}${[2, 1, 0].map((i) => `<path d="M${-36 + i * 4} ${-8 - i * 12} L0 ${-18 - i * 12} L${36 - i * 4} ${-8 - i * 12} L0 ${2 - i * 12} Z" fill="${i === 0 ? c.top : i === 1 ? c.side : c.dark}" stroke="${c.ink}" stroke-width="1.3"/>`).join('')}</g>${labelBlock(spec, 34)}</g>`;
     }
     case 'node':
     default: {
       const c = colorOf(spec.color ?? 'blue');
-      return `<g>${shadow(0, 30, 31, 8)}<circle r="27" fill="${c.top}" stroke="${c.ink}" stroke-width="1.5"/>${glyph(spec.glyph ?? 'spark', 0, 0, 0.95, c.ink)}${labelBlock(spec, 46)}</g>`;
+      return `<g>${halo()}<g class="ent-art">${shadow(0, 30, 31, 8)}<circle r="27" fill="${c.top}" stroke="${c.ink}" stroke-width="1.5"/>${glyph(spec.glyph ?? 'spark', 0, 0, 0.95, c.ink)}</g>${labelBlock(spec, 46)}</g>`;
     }
   }
-}
-
-export function entityAccent(spec: Entity): string {
-  const c = colorOf(spec.color);
-  return c.top;
-}
-
-// Kept for renderers that need a slightly darker accent.
-export function entityInk(spec: Entity): string {
-  const c = colorOf(spec.color);
-  return shade(c.dark, -20);
 }

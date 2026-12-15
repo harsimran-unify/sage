@@ -2,7 +2,7 @@ import { readFile, readdir, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { LessonSchema, PracticeSchema, TopicSchema, type Lesson, type Practice, type Topic } from '../src/content/schema';
 import { project } from '../src/engine/iso';
-import { auditScene, FILL_ERROR_SPARSE } from './layout-core';
+import { auditScene, rectGap, visualRect, FILL_ERROR_SPARSE } from './layout-core';
 
 const ROOT = process.cwd();
 const CONTENT = path.join(ROOT, 'content', 'topics');
@@ -42,6 +42,7 @@ function zodIssues(where: string, result: { success: false; error: { issues: { p
 
 function checkLesson(lesson: Lesson, where: string): void {
   const at = `${where}/${lesson.id}`;
+  const labelHits: string[] = []; // one lesson-level warning caps the noise
   if (lesson.steps.length < 6) warn(at, `only ${lesson.steps.length} steps; target 8–14`);
   if (lesson.steps.length > 14) warn(at, `${lesson.steps.length} steps; target 8–14`);
   if (lesson.steps[lesson.steps.length - 1]?.chapter !== 'recap') {
@@ -117,7 +118,32 @@ function checkLesson(lesson: Lesson, where: string): void {
         break; // one warning per step is enough
       }
     }
+
+    // Link labels render as ~70x20px pills (audit.labelPills) — flag pills that
+    // sit on top of an entity's drawn footprint. Rect intersection via rectGap;
+    // docked entities are skipped (they paint in viewport corners, not world
+    // space, and are already excluded from the pills themselves) and zones are
+    // skipped too — they are background frames, and a label inside its zone is
+    // placement, not collision.
+    for (const pill of audit.labelPills) {
+      const pillRect = { x0: pill.x - pill.hw, y0: pill.y - pill.hh, x1: pill.x + pill.hw, y1: pill.y + pill.hh };
+      const link = step.scene.links[pill.id];
+      for (const [eid, spec] of Object.entries(step.scene.entities)) {
+        if (spec.dock || spec.type === 'zone') continue;
+        if (eid === link?.from || eid === link?.to) continue; // a pill between its own endpoints is placement, not collision
+        if (rectGap(pillRect, visualRect(spec)) < 0) {
+          labelHits.push(`step-${index + 1}: link "${pill.id}" ("${link?.label}") over "${eid}"`);
+        }
+      }
+    }
   });
+
+  if (labelHits.length) {
+    warn(
+      at,
+      `link labels overlap entities (${labelHits.length}): ${labelHits.slice(0, 8).join('; ')}${labelHits.length > 8 ? '; …' : ''}`,
+    );
+  }
 }
 
 function checkPractice(practice: Practice, where: string, lessons: Map<string, Lesson>): void {

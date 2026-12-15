@@ -525,7 +525,8 @@
             "from": "you",
             "to": "choice",
             "heads": "end",
-            "label": "faces"
+            "label": "faces",
+            "labelAt": 0.6
           },
           "pulls": {
             "from": "choice",
@@ -785,7 +786,7 @@
           "duty": {
             "type": "term",
             "x": -15,
-            "y": -0.5,
+            "y": -2.5,
             "label": "duty"
           },
           "consequence": {
@@ -797,14 +798,14 @@
           "clash": {
             "type": "node",
             "x": 8,
-            "y": -8.5,
+            "y": -7.5,
             "label": "clash",
             "glyph": "bolt"
           },
           "cost": {
             "type": "term",
-            "x": 7.5,
-            "y": 0.5,
+            "x": 5.5,
+            "y": -0.5,
             "label": "each lens costs"
           },
           "verdict": {
@@ -827,7 +828,8 @@
             "from": "you",
             "to": "choice",
             "heads": "end",
-            "label": "faces"
+            "label": "faces",
+            "labelAt": 0.6
           },
           "pulls": {
             "from": "choice",
@@ -972,7 +974,8 @@
             "from": "you",
             "to": "choice",
             "heads": "end",
-            "label": "faces"
+            "label": "faces",
+            "labelAt": 0.6
           },
           "vclash": {
             "from": "virtue",

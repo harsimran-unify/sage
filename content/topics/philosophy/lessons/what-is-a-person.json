@@ -319,7 +319,8 @@
             "from": "younow",
             "to": "ship",
             "heads": "end",
-            "label": "like the ship"
+            "label": "like the ship",
+            "labelAt": 0.6
           },
           "bodylink": {
             "from": "younow",
@@ -541,7 +542,8 @@
             "from": "younow",
             "to": "ship",
             "heads": "end",
-            "label": "like the ship"
+            "label": "like the ship",
+            "labelAt": 0.6
           },
           "bodylink": {
             "from": "younow",
@@ -564,7 +566,8 @@
             "from": "younow",
             "to": "teleporter",
             "heads": "end",
-            "label": "copy"
+            "label": "copy",
+            "labelAt": 0.7
           }
         },
         "flows": []
@@ -698,7 +701,8 @@
             "from": "younow",
             "to": "teleporter",
             "heads": "end",
-            "label": "copy"
+            "label": "copy",
+            "labelAt": 0.7
           },
           "chain": {
             "from": "memory",
@@ -826,7 +830,8 @@
             "from": "younow",
             "to": "ship",
             "heads": "end",
-            "label": "like the ship"
+            "label": "like the ship",
+            "labelAt": 0.6
           },
           "bodylink": {
             "from": "younow",
@@ -849,7 +854,8 @@
             "from": "younow",
             "to": "teleporter",
             "heads": "end",
-            "label": "copy"
+            "label": "copy",
+            "labelAt": 0.7
           },
           "chain": {
             "from": "memory",

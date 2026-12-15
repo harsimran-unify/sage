@@ -343,6 +343,7 @@
             "to": "edge",
             "heads": "both",
             "label": "connect",
+            "labelAt": 0.7,
             "style": "dashed"
           }
         },
@@ -447,6 +448,7 @@
             "to": "edge",
             "heads": "end",
             "label": "address",
+            "labelAt": 0.7,
             "style": "dashed"
           },
           "be": {
@@ -454,6 +456,7 @@
             "to": "edge",
             "heads": "both",
             "label": "connect",
+            "labelAt": 0.7,
             "style": "dashed"
           },
           "eo": {
@@ -584,7 +587,8 @@
             "from": "edge",
             "to": "origin",
             "heads": "end",
-            "label": "miss"
+            "label": "miss",
+            "labelAt": 0.8
           },
           "od": {
             "from": "origin",
@@ -641,14 +645,14 @@
           },
           "url": {
             "type": "term",
-            "x": -16,
-            "y": -8,
+            "x": -15.5,
+            "y": -7.5,
             "label": "teashop.example"
           },
           "dns": {
             "type": "block",
-            "x": -6,
-            "y": 3,
+            "x": -5,
+            "y": 2,
             "label": "DNS",
             "color": "blue",
             "glyph": "globe",
@@ -676,16 +680,16 @@
           },
           "origin": {
             "type": "block",
-            "x": 7.5,
-            "y": 5.5,
+            "x": 5.5,
+            "y": 3.5,
             "label": "Origin",
             "color": "blue",
             "glyph": "server"
           },
           "db": {
             "type": "db",
-            "x": 16.5,
-            "y": -8.5,
+            "x": 15.5,
+            "y": -7.5,
             "label": "products",
             "color": "violet"
           }

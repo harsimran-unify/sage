@@ -584,7 +584,8 @@
             "from": "elenchus",
             "to": "aporia",
             "heads": "end",
-            "label": "yields"
+            "label": "yields",
+            "labelAt": 0.65
           }
         },
         "flows": []
@@ -714,7 +715,8 @@
             "from": "elenchus",
             "to": "aporia",
             "heads": "end",
-            "label": "yields"
+            "label": "yields",
+            "labelAt": 0.65
           },
           "defend": {
             "from": "socrates",
@@ -809,7 +811,8 @@
             "from": "elenchus",
             "to": "aporia",
             "heads": "end",
-            "label": "yields"
+            "label": "yields",
+            "labelAt": 0.65
           },
           "defend": {
             "from": "socrates",

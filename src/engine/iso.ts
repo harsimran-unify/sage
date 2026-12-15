@@ -235,8 +235,8 @@ export function anchorOf(spec: Entity): AnchorBox {
       hh = 34;
       break;
     case 'people':
-      hw = 70;
-      hh = 32;
+      hw = 30;
+      hh = 26;
       break;
     case 'device':
       hw = 50;
@@ -257,8 +257,10 @@ export function anchorOf(spec: Entity): AnchorBox {
       hh = 55;
       break;
     case 'term':
-      hw = 58;
-      hh = 18;
+      // Match the drawn pill width (textWidth(label, 11) + 14) so arrowheads
+      // land on the pill, not on floating whitespace.
+      hw = Math.min(58, (((Array.isArray(spec.label) ? spec.label.join(' ') : (spec.label ?? '')).length * 11 * 0.62 + 14) / 2 + 2));
+      hh = 12;
       break;
     case 'timeline':
       hw = Math.max(60, ((spec.items?.length ?? 4) - 1) * 46);
@@ -269,8 +271,8 @@ export function anchorOf(spec: Entity): AnchorBox {
       hh = Math.max(40, ((spec.nodes?.length ?? 3) * 46) / 2);
       break;
     case 'stack':
-      hw = 48;
-      hh = 28;
+      hw = 36;
+      hh = 20;
       break;
     default:
       hw = 24;

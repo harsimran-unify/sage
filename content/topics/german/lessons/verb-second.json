@@ -560,7 +560,7 @@
             "to": "slots",
             "heads": "end",
             "label": "topic",
-            "labelAt": 0.7,
+            "labelAt": 0.8,
             "style": "dashed"
           }
         },
@@ -699,6 +699,7 @@
             "to": "sentence",
             "heads": "none",
             "label": "holds",
+            "labelAt": 0.7,
             "style": "dashed"
           }
         },
@@ -836,6 +837,7 @@
             "to": "sentence",
             "heads": "none",
             "label": "holds",
+            "labelAt": 0.7,
             "style": "dashed"
           }
         },
@@ -969,6 +971,7 @@
             "to": "sentence",
             "heads": "none",
             "label": "holds",
+            "labelAt": 0.7,
             "style": "dashed"
           }
         },

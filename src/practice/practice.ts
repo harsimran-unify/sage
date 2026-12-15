@@ -268,27 +268,48 @@ function renderSpot(host: HTMLElement, topicSlug: string, ex: Spot): void {
   const stage = new SceneStage(canvas);
   stage.frame([ex.start]);
   stage.goTo(ex.start);
-  canvas.querySelectorAll<SVGGElement>('.ent').forEach((el) => el.classList.add('is-clickable'));
+
+  // The spot stage is interactive, not an image: expose the targets to
+  // keyboards and assistive tech (finding 39).
+  const svg = canvas.querySelector('svg');
+  if (svg) {
+    svg.setAttribute('role', 'group');
+    svg.setAttribute('aria-label', `${ex.title}. ${ex.ask}`);
+  }
+
   const totalRight = Object.values(ex.targets).filter((t) => t.right).length;
   let found = 0;
   let misses = 0;
   const clicked = new Set<string>();
+  const enhanced: SVGGElement[] = [];
 
   const feedback = host.querySelector<HTMLElement>('.incident-feedback');
   const foundEl = host.querySelector<HTMLElement>('[data-found]');
   const resetBtn = host.querySelector<HTMLElement>('[data-reset]');
 
-  const onClick = (e: Event) => {
-    const target = (e.target as Element | null)?.closest?.('[data-id]');
-    if (!target) return;
-    const id = target.getAttribute('data-id') ?? '';
+  const entityLabel = (id: string): string => {
+    const t = ex.targets[id];
+    if (t?.name) return t.name;
+    if (t?.title) return t.title;
+    const ent = ex.start.entities[id];
+    const l = ent?.label;
+    if (typeof l === 'string' && l) return l;
+    if (Array.isArray(l) && l.length) return l[0];
+    return ent?.title || (ent ? ent.type : '') || id || 'Diagram element';
+  };
+
+  const pick = (el: Element): void => {
+    const id = el.getAttribute('data-id') ?? '';
     const spec = ex.targets[id];
     if (!spec || clicked.has(id)) return;
     clicked.add(id);
-    const el = target as SVGGElement;
-    el.classList.add(spec.right ? 'is-found' : 'is-wrong');
+    const g = el as SVGGElement;
+    g.classList.add(spec.right ? 'is-found' : 'is-wrong');
     if (spec.right) found++;
     else misses++;
+    // Resolved targets leave the tab order and are marked disabled.
+    g.tabIndex = -1;
+    g.setAttribute('aria-disabled', 'true');
     if (foundEl) foundEl.textContent = String(found);
     if (feedback) {
       feedback.hidden = false;
@@ -301,8 +322,45 @@ function renderSpot(host: HTMLElement, topicSlug: string, ex: Spot): void {
       if (resetBtn) resetBtn.hidden = false;
     }
   };
+
+  const onClick = (e: Event) => {
+    const target = (e.target as Element | null)?.closest?.('[data-id]');
+    if (!target) return;
+    pick(target);
+  };
   canvas.addEventListener('click', onClick);
+
+  const onEntKey = (e: KeyboardEvent) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    e.preventDefault();
+    const el = e.currentTarget as Element | null;
+    if (el) pick(el);
+  };
+
+  canvas.querySelectorAll<SVGGElement>('.ent').forEach((el) => {
+    el.classList.add('is-clickable');
+    el.tabIndex = 0;
+    el.setAttribute('role', 'button');
+    el.setAttribute('aria-label', entityLabel(el.dataset.id ?? ''));
+    el.addEventListener('keydown', onEntKey);
+    enhanced.push(el);
+  });
+
+  /** Strip the added a11y attributes/listeners when the exercise is torn down. */
+  const teardownTargets = () => {
+    for (const el of enhanced) {
+      el.removeEventListener('keydown', onEntKey);
+      el.removeAttribute('tabindex');
+      el.removeAttribute('role');
+      el.removeAttribute('aria-label');
+      el.removeAttribute('aria-disabled');
+      el.classList.remove('is-clickable');
+    }
+    enhanced.length = 0;
+  };
+
   resetBtn?.addEventListener('click', () => {
+    teardownTargets();
     destroyAllStages();
     renderSpot(host, topicSlug, ex);
   });

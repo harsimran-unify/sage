@@ -465,7 +465,7 @@
             "to": "question",
             "heads": "end",
             "label": "unpack",
-            "labelAt": 0.2,
+            "labelAt": 0.5,
             "style": "dashed"
           },
           "build": {
@@ -586,7 +586,7 @@
             "to": "question",
             "heads": "end",
             "label": "unpack",
-            "labelAt": 0.2,
+            "labelAt": 0.5,
             "style": "dashed"
           },
           "build": {
@@ -600,6 +600,7 @@
             "to": "limit",
             "heads": "end",
             "label": "not measured",
+            "labelAt": 0.75,
             "style": "dashed"
           }
         },
@@ -722,7 +723,7 @@
             "to": "question",
             "heads": "end",
             "label": "unpack",
-            "labelAt": 0.2,
+            "labelAt": 0.5,
             "style": "dashed"
           },
           "build": {
@@ -736,6 +737,7 @@
             "to": "limit",
             "heads": "end",
             "label": "not measured",
+            "labelAt": 0.75,
             "style": "dashed"
           },
           "again": {
@@ -875,7 +877,7 @@
             "to": "question",
             "heads": "end",
             "label": "unpack",
-            "labelAt": 0.2,
+            "labelAt": 0.5,
             "style": "dashed"
           },
           "build": {
@@ -889,6 +891,7 @@
             "to": "limit",
             "heads": "end",
             "label": "not measured",
+            "labelAt": 0.75,
             "style": "dashed"
           },
           "again": {
