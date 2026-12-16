@@ -418,8 +418,9 @@ html[data-page="atlas"] .page { background:
 .atlas-map { display: block; width: 100%; height: auto; max-height: 58vh; }
 .atlas-discipline { pointer-events: none; }
 .atlas-discipline.is-empty { opacity: .15; }
-.discipline-blob, .discipline-texture, .atlas-cell, .discipline-label, .topic-halo { pointer-events: none; }
+.territory-blob, .territory-glow, .territory-outline, .area-blob, .area-tag, .discipline-label { pointer-events: none; }
 .discipline-label rect { filter: drop-shadow(1.5px 2.5px 0 rgba(0,0,0,.28)); }
+.area-tag rect { filter: drop-shadow(1px 1.8px 0 rgba(0,0,0,.28)); }
 .atlas-region { cursor: pointer; outline: none; pointer-events: auto; }
 .atlas-region .topic-blob {
   transition: transform .3s var(--sage-ease-spring), filter .3s;
@@ -427,13 +428,12 @@ html[data-page="atlas"] .page { background:
   transform-origin: center;
 }
 .atlas-region:hover .topic-blob, .atlas-region:focus-visible .topic-blob { transform: scale(1.035); filter: brightness(1.07); }
+.atlas-region:hover .atlas-label rect, .atlas-region:focus-visible .atlas-label rect { stroke-width: 2.6; }
 .atlas-region:focus-visible .atlas-label rect { stroke: #fbf7f1; stroke-width: 3; }
 .atlas-region.is-dim { opacity: .12; pointer-events: none; }
 .atlas-region.is-complete .atlas-label rect { stroke-width: 2.6; }
 .atlas-label { pointer-events: none; }
 .atlas-label rect { filter: drop-shadow(1.5px 2.5px 0 rgba(0,0,0,.4)); }
-.atlas-area, .area-ring, .area-label { pointer-events: none; }
-.area-label rect { filter: drop-shadow(1px 1.8px 0 rgba(0,0,0,.3)); }
 .atlas-hint {
   position: absolute;
   left: 14px;

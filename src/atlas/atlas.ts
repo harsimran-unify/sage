@@ -1,6 +1,6 @@
 import { topics, topicProgress } from '../content/registry';
 import { getAtlasLast } from '../state/progress';
-import { blobPath, layoutTerritories, wrapTitle, type AtlasArea, type AtlasTerritory, type AtlasTopic } from './layout';
+import { blobPath, blobTop, layoutTerritories, wrapTitle, type AtlasArea, type AtlasTerritory, type AtlasTopic } from './layout';
 import { areaFor, territoryFor } from './taxonomy';
 import { escapeHtml, plural } from '../ui/dom';
 import { navigate } from '../router';
@@ -19,40 +19,52 @@ export function renderAtlas(host: HTMLElement): void {
     return `${entry.topic.title} ${entry.topic.subtitle} ${territory.title} ${area?.title ?? ''}`.toLowerCase();
   };
 
-  const topicBlob = (t: AtlasTopic): string => {
+  const topicLabel = (t: AtlasTopic): string => {
     const { topic } = t.entry;
     const progress = topicProgress(t.entry.slug);
     const lines = wrapTitle(topic.title, 13);
     const labelW = Math.max(...lines.map((l) => l.length)) * 8.2 + 26;
     const labelH = 26 + lines.length * 15;
     return `
-      <g class="atlas-region" data-topic="${t.entry.slug}" data-search="${escapeHtml(searchTerms(t.entry.slug))}" tabindex="0" role="link"
-         aria-label="Open ${escapeHtml(topic.title)} — ${plural(t.entry.lessons.length, 'lesson')}">
-        <path class="topic-halo" d="${blobPath(t.cx, t.cy, t.r + 7, t.seed, 0.14)}" fill="#fbf7f1" opacity=".32"/><path class="topic-blob" d="${blobPath(t.cx, t.cy, t.r, t.seed, 0.14)}" fill="${t.color}" stroke="${t.dark}" stroke-width="2.2"/>
-        <path class="topic-texture" d="${blobPath(t.cx, t.cy, t.r, t.seed, 0.14)}" fill="url(#atlas-dots)" opacity=".2"/>
-        <g class="atlas-label" transform="translate(${t.cx} ${t.cy})">
-          <rect x="${-labelW / 2}" y="${-labelH / 2}" width="${labelW}" height="${labelH}" rx="8" fill="#fbf7f1" stroke="#1d1b18" stroke-width="1.6"/>
-          ${lines
-            .map(
-              (line, i) =>
-                `<text x="0" y="${-labelH / 2 + 16 + i * 16}" text-anchor="middle" font-family="inherit" font-size="13.5" font-weight="800" fill="#1d1b18">${escapeHtml(line)}</text>`,
-            )
-            .join('')}
-          <text x="0" y="${labelH / 2 - 5}" text-anchor="middle" font-family="inherit" font-size="8" font-weight="800" letter-spacing=".7" fill="#6f6961">${progress.done} / ${progress.total} LESSONS</text>
-        </g>
+      <g class="atlas-label" transform="translate(${t.cx} ${t.cy})">
+        <rect x="${-labelW / 2}" y="${-labelH / 2}" width="${labelW}" height="${labelH}" rx="8" fill="#fbf7f1" stroke="#1d1b18" stroke-width="1.6"/>
+        ${lines
+          .map(
+            (line, i) =>
+              `<text x="0" y="${-labelH / 2 + 16 + i * 16}" text-anchor="middle" font-family="inherit" font-size="13.5" font-weight="800" fill="#1d1b18">${escapeHtml(line)}</text>`,
+          )
+          .join('')}
+        <text x="0" y="${labelH / 2 - 5}" text-anchor="middle" font-family="inherit" font-size="8" font-weight="800" letter-spacing=".7" fill="#6f6961">${progress.done} / ${progress.total} LESSONS</text>
       </g>`;
   };
 
-  const areaRing = (a: AtlasArea, t: AtlasTerritory): string => {
-    const title = a.area.title.toUpperCase();
-    const w = title.length * 7.6 + 22;
+  /** A topic inside an area region: the region is the shape, the topic is its
+   *  pinned label. Still a clickable .atlas-region. */
+  const topicPin = (t: AtlasTopic): string => `
+    <g class="atlas-region" data-topic="${t.entry.slug}" data-search="${escapeHtml(searchTerms(t.entry.slug))}" tabindex="0" role="link"
+       aria-label="Open ${escapeHtml(t.entry.topic.title)} — ${plural(t.entry.lessons.length, 'lesson')}">
+      ${topicLabel(t)}
+    </g>`;
+
+  const topicBlob = (t: AtlasTopic): string => `
+    <g class="atlas-region" data-topic="${t.entry.slug}" data-search="${escapeHtml(searchTerms(t.entry.slug))}" tabindex="0" role="link"
+       aria-label="Open ${escapeHtml(t.entry.topic.title)} — ${plural(t.entry.lessons.length, 'lesson')}">
+      <path class="topic-blob" d="${blobPath(t.cx, t.cy, t.r, t.seed, 0.14)}" fill="${t.color}" stroke="${t.dark}" stroke-width="2.2"/>
+      ${topicLabel(t)}
+    </g>`;
+
+  const areaRegion = (a: AtlasArea, t: AtlasTerritory): string => {
+    const tag = a.area.title.toUpperCase();
+    const tagW = tag.length * 7.8 + 24;
+    const top = blobTop(a.cx, a.cy, a.r, a.seed, 0.12);
     return `
       <g class="atlas-area">
-        <path class="area-ring" d="${blobPath(a.cx, a.cy, a.r, a.seed, 0.24)}" fill="${t.color}" fill-opacity=".25" stroke="${t.dark}" stroke-width="1.5" stroke-dasharray="7 6"/>
-        <g class="area-label" transform="translate(${a.cx} ${a.cy - a.r + 1})">
-          <rect x="${-w / 2}" y="-10.5" width="${w}" height="21" rx="7" fill="#fbf7f1" stroke="${t.dark}" stroke-width="1.1"/>
-          <text x="0" y="3.5" text-anchor="middle" font-family="inherit" font-size="9.5" font-weight="800" letter-spacing="1.1" fill="#1d1b18">${escapeHtml(title)}</text>
+        <path class="area-blob" d="${blobPath(a.cx, a.cy, a.r, a.seed, 0.12)}" fill="${t.color}" fill-opacity=".58" stroke="${t.dark}" stroke-width="2.4"/>
+        <g class="area-tag" transform="translate(${top.x.toFixed(1)} ${(top.y + 1).toFixed(1)})">
+          <rect x="${-tagW / 2}" y="-11" width="${tagW}" height="22" rx="8" fill="#fbf7f1" stroke="#1d1b18" stroke-width="1.4"/>
+          <text x="0" y="3.5" text-anchor="middle" font-family="inherit" font-size="9.5" font-weight="800" letter-spacing="1.3" fill="#1d1b18">${escapeHtml(tag)}</text>
         </g>
+        ${a.topics.map(topicPin).join('')}
       </g>`;
   };
 
@@ -61,22 +73,18 @@ export function renderAtlas(host: HTMLElement): void {
     const labelW = title.length * 14 + 36;
     const labelH = 46;
     const labelY = d.cy - d.r * 0.6;
+    const outline = blobPath(d.cx, d.cy, d.r, d.seed, 0.12);
     return `
       <g class="atlas-discipline" data-discipline="${d.key}">
-        <path class="discipline-blob" d="${blobPath(d.cx, d.cy, d.r, d.seed, 0.12)}" fill="${d.color}" fill-opacity=".62" stroke="${d.dark}" stroke-width="2.6"/>
-        <path class="discipline-texture" d="${blobPath(d.cx, d.cy, d.r, d.seed, 0.12)}" fill="url(#atlas-dots)" opacity=".14"/>
-        ${d.cells
-          .map(
-            (c) =>
-              `<path class="atlas-cell" d="${blobPath(c.x, c.y, c.r, c.seed, 0.3)}" fill="${d.color}" fill-opacity=".45" stroke="none"/>`,
-          )
-          .join('')}
+        <path class="territory-blob" d="${outline}" fill="${d.color}" fill-opacity=".16"/>
+        <path class="territory-glow" d="${outline}" fill="none" stroke="${d.color}" stroke-width="9" stroke-opacity=".22"/>
+        <path class="territory-outline" d="${outline}" fill="none" stroke="${d.dark}" stroke-width="2.2" stroke-dasharray="16 12" stroke-linecap="round" opacity=".8"/>
         <g class="discipline-label" transform="translate(${d.cx} ${labelY})">
           <rect x="${-labelW / 2}" y="${-labelH / 2}" width="${labelW}" height="${labelH}" rx="9" fill="${d.color}" stroke="#1d1b18" stroke-width="2"/>
           <text x="0" y="8" text-anchor="middle" font-family="inherit" font-size="24" font-weight="800" letter-spacing="-.6" fill="#14161b">${escapeHtml(title)}</text>
         </g>
-        ${d.areas.map((a) => areaRing(a, d)).join('')}
-        ${d.topics.map(topicBlob).join('')}
+        ${d.areas.map((a) => areaRegion(a, d)).join('')}
+        ${d.bare.map(topicBlob).join('')}
       </g>`;
   };
 

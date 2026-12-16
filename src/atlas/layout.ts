@@ -37,7 +37,6 @@ export interface AtlasTerritory {
   /** Topics with no `area` — they sit near the territory label with no ring. */
   bare: AtlasTopic[];
   areas: AtlasArea[];
-  cells: { x: number; y: number; r: number; seed: number }[];
 }
 
 const ATLAS_COLORS: Record<string, string> = {
@@ -160,14 +159,24 @@ function catmullRomClosed(points: { x: number; y: number }[]): string {
 }
 
 export function blobPath(cx: number, cy: number, r: number, seed: number, grain = 0.16): string {
+  return catmullRomClosed(blobPoints(cx, cy, r, seed, grain));
+}
+
+/** The actual topmost point of a wobbled blob — labels pinned to an edge use
+ *  this so they sit on the drawn line, not on the ideal circle. */
+export function blobTop(cx: number, cy: number, r: number, seed: number, grain = 0.16): { x: number; y: number } {
+  const points = blobPoints(cx, cy, r, seed, grain);
+  return points.reduce((top, p) => (p.y < top.y ? p : top), points[0]);
+}
+
+function blobPoints(cx: number, cy: number, r: number, seed: number, grain: number): { x: number; y: number }[] {
   const rand = mulberry32(seed);
   const count = 18;
-  const points = Array.from({ length: count }, (_, i) => {
+  return Array.from({ length: count }, (_, i) => {
     const a = (i / count) * Math.PI * 2;
     const wobble = 1 + (rand() - 0.5) * grain * 2;
     return { x: cx + Math.cos(a) * r * wobble, y: cy + Math.sin(a) * r * wobble };
   });
-  return catmullRomClosed(points);
 }
 
 export function wrapTitle(title: string, max = 16): string[] {
@@ -188,21 +197,21 @@ export function wrapTitle(title: string, max = 16): string[] {
 }
 
 /** Where topics sit inside one cluster (a territory when ungrouped, an area
- *  ring otherwise). Grouped clusters are tighter so rings stay small. */
+ *  plate otherwise). Grouped clusters are tighter so plates stay small. */
 function clusterOffsets(count: number, index: number, grouped: boolean): { ox: number; oy: number; tr: number } {
   if (grouped) {
-    if (count === 1) return { ox: 0, oy: 6, tr: 82 };
-    if (count === 2) return index === 0 ? { ox: -46, oy: 12, tr: 64 } : { ox: 46, oy: 12, tr: 64 };
+    if (count === 1) return { ox: 0, oy: 6, tr: 96 };
+    if (count === 2) return index === 0 ? { ox: -54, oy: 12, tr: 74 } : { ox: 54, oy: 12, tr: 74 };
     if (count === 3) {
       const [ox, oy] = [
         [0, -14],
-        [-52, 52],
-        [52, 52],
+        [-58, 54],
+        [58, 54],
       ][index];
-      return { ox, oy, tr: 56 };
+      return { ox, oy, tr: 62 };
     }
     const angle = (index / count) * Math.PI * 2 - Math.PI / 2;
-    return { ox: Math.cos(angle) * 62, oy: 8 + Math.sin(angle) * 52, tr: 52 };
+    return { ox: Math.cos(angle) * 64, oy: 8 + Math.sin(angle) * 54, tr: 56 };
   }
   let ox = 0;
   let oy = 34;
@@ -308,7 +317,6 @@ export function layoutTerritories(entries: TopicEntry[], width = 1600, height = 
     const color = atlasColor(group.territory.color);
     const dark = COLORS[group.territory.color]?.dark ?? color;
     const seed = 5000 + gi * 7919;
-    const rand = mulberry32(seed);
     const slot = slots[gi] ?? { x: width / 2, y: height / 2 };
 
     // Partition the territory's topics: bare first, then areas in taxonomy order.
@@ -332,17 +340,7 @@ export function layoutTerritories(entries: TopicEntry[], width = 1600, height = 
     ].filter((g) => g.entries.length > 0);
 
     const grouped = orderedGroups.length > 1;
-    const r = 200 + Math.min(75, (group.entries.length - 1) * 32) + (grouped ? 46 : 0);
-    const cells = Array.from({ length: 16 + group.entries.length * 2 }, (_, ci) => {
-      const angle = rand() * Math.PI * 2;
-      const distance = (0.2 + rand() * 0.62) * r;
-      return {
-        x: slot.x + Math.cos(angle) * distance,
-        y: slot.y + Math.sin(angle) * distance * 0.78,
-        r: 18 + rand() * 26,
-        seed: seed + ci * 31,
-      };
-    });
+    const r = (grouped ? 190 : 200) + Math.min(75, (group.entries.length - 1) * 32) + (grouped ? 42 : 0);
 
     const slotsIn = groupSlots(orderedGroups.length);
     const bubbles: { cx: number; cy: number; r: number; area?: Area; topics: AtlasTopic[]; ringed: boolean }[] =
@@ -350,11 +348,13 @@ export function layoutTerritories(entries: TopicEntry[], width = 1600, height = 
         const gc = slotsIn[si] ?? { x: 0, y: 34 };
         const cluster: AtlasTopic[] = sub.entries.map((entry, ti) => {
           const { ox, oy, tr } = clusterOffsets(sub.entries.length, ti, grouped);
+          // Size follows content: a 1-lesson topic sits smaller than a 6-lesson one.
+          const scale = 0.72 + 0.28 * Math.min(1, entry.lessons.length / 6);
           return {
             entry,
             cx: slot.x + gc.x + ox,
             cy: slot.y + gc.y + oy,
-            r: tr,
+            r: Math.round(tr * scale),
             seed: seed + 101 + (si * 17 + ti) * 53,
             color: atlasColor(entry.topic.accent),
             dark: COLORS[entry.topic.accent]?.dark ?? atlasColor(entry.topic.accent),
@@ -364,7 +364,7 @@ export function layoutTerritories(entries: TopicEntry[], width = 1600, height = 
         return {
           cx: slot.x + gc.x,
           cy: slot.y + gc.y,
-          r: extent + (sub.key ? 24 : 14),
+          r: extent + (sub.key ? 30 : 14),
           area: sub.key ? areaInTerritory(group.territory, sub.key) : undefined,
           topics: cluster,
           ringed: Boolean(sub.key) && grouped,
@@ -441,7 +441,6 @@ export function layoutTerritories(entries: TopicEntry[], width = 1600, height = 
       topics,
       bare,
       areas,
-      cells,
     };
   });
   return out;
