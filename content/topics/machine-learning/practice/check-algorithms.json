@@ -1,0 +1,70 @@
+{
+  "id": "check-algorithms",
+  "kind": "quiz",
+  "title": "Quick check: core algorithms",
+  "blurb": "Five questions covering the main ideas in this module.",
+  "module": "algorithms",
+  "minutes": 4,
+  "questions": [
+    {
+      "q": "A model predicts the selling price of a house. What task is this?",
+      "options": [
+        "Classification",
+        "Regression",
+        "Clustering",
+        "Ranking only"
+      ],
+      "answer": 1,
+      "why": "House price is a numerical target, so the task is regression.",
+      "see": "regression-and-classification/2"
+    },
+    {
+      "q": "A spam detector predicts spam or not spam. What task is this?",
+      "options": [
+        "Regression",
+        "Classification",
+        "Dimensionality reduction",
+        "Reinforcement learning"
+      ],
+      "answer": 1,
+      "why": "Spam and not spam are discrete categories.",
+      "see": "regression-and-classification/5"
+    },
+    {
+      "q": "What does a decision-tree internal node usually represent?",
+      "options": [
+        "A feature test or split",
+        "A final model score only",
+        "A bootstrap sample",
+        "A reward signal"
+      ],
+      "answer": 0,
+      "why": "Internal nodes test features; branches represent outcomes and leaves produce predictions.",
+      "see": "decision-trees-and-ensembles/2"
+    },
+    {
+      "q": "What is a common purpose of bagging?",
+      "options": [
+        "Train one deeper tree",
+        "Aggregate models trained on resampled data",
+        "Remove the target variable",
+        "Convert regression into classification"
+      ],
+      "answer": 1,
+      "why": "Bagging combines models trained on bootstrap samples and can reduce variance.",
+      "see": "decision-trees-and-ensembles/6"
+    },
+    {
+      "q": "How does boosting commonly build an ensemble?",
+      "options": [
+        "All models are trained in one fixed rule-free step",
+        "Sequential learners improve the current ensemble",
+        "It uses no training data",
+        "It averages labels before training"
+      ],
+      "answer": 1,
+      "why": "Boosting adds learners in stages, with later learners guided by what remains difficult.",
+      "see": "decision-trees-and-ensembles/7"
+    }
+  ]
+}

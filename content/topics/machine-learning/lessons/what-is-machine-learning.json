@@ -1,0 +1,629 @@
+{
+  "id": "what-is-machine-learning",
+  "title": "What Is Machine Learning?",
+  "summary": "See how examples become a model that can make predictions on new data.",
+  "minutes": 10,
+  "level": "beginner",
+  "metrics": [
+    {
+      "key": "examples",
+      "label": "Examples",
+      "fmt": "count"
+    },
+    {
+      "key": "features",
+      "label": "Features",
+      "fmt": "count"
+    },
+    {
+      "key": "confidence",
+      "label": "Confidence",
+      "fmt": "pct"
+    }
+  ],
+  "goals": [
+    {
+      "text": "Distinguish traditional programming from machine learning",
+      "step": 1
+    },
+    {
+      "text": "Identify features and targets",
+      "step": 3
+    },
+    {
+      "text": "Explain training and inference",
+      "step": 5
+    },
+    {
+      "text": "Describe generalization",
+      "step": 7
+    }
+  ],
+  "steps": [
+    {
+      "short": "The task",
+      "chapter": "setup",
+      "title": "A program must estimate a house price",
+      "body": [
+        "Imagine a property website that must estimate a house price from its size, location and number of bedrooms. A developer could write rules by hand, but real prices depend on many interacting factors.",
+        "The task is to build a system that uses available information to produce a useful estimate, even when the exact house has never been seen before."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "A prediction problem starts with an input and a desired output."
+      },
+      "changes": [
+        "+ House-price prediction"
+      ],
+      "metrics": {
+        "examples": 0,
+        "features": 0,
+        "confidence": "—"
+      },
+      "scene": {
+        "entities": {
+          "problem": {
+            "type": "block",
+            "x": 0.5,
+            "y": 1.5,
+            "label": "House price",
+            "sub": "Unknown value",
+            "color": "blue",
+            "glyph": "search"
+          },
+          "developer": {
+            "type": "people",
+            "x": -6.5,
+            "y": -2,
+            "label": "Developer",
+            "color": "sand",
+            "count": 1
+          }
+        },
+        "links": {
+          "link1": {
+            "from": "developer",
+            "to": "problem",
+            "label": "define task"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Handwritten rules",
+      "chapter": "problem",
+      "title": "Traditional programs follow rules written by people",
+      "body": [
+        "In traditional programming, a developer writes explicit instructions and combines them with input data. A simple pricing program might multiply floor area by a fixed rate and add manually chosen adjustments.",
+        "This works when the rules are known and stable. It becomes difficult when the relationships are numerous, subtle or change across different situations."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "Traditional programming applies rules; it does not discover them automatically."
+      },
+      "changes": [
+        "+ Explicit rules"
+      ],
+      "metrics": {
+        "examples": 0,
+        "features": 2,
+        "confidence": "—"
+      },
+      "scene": {
+        "entities": {
+          "developer": {
+            "type": "people",
+            "x": -6.5,
+            "y": -1,
+            "label": "Developer",
+            "color": "sand",
+            "count": 1
+          },
+          "rules": {
+            "type": "block",
+            "x": -1,
+            "y": 2.5,
+            "label": "Rules",
+            "sub": "Handwritten logic",
+            "color": "orange",
+            "glyph": "gear"
+          },
+          "output": {
+            "type": "block",
+            "x": 10.5,
+            "y": -1.5,
+            "label": "Estimate",
+            "sub": "Program output",
+            "color": "blue",
+            "glyph": "check"
+          }
+        },
+        "links": {
+          "link1": {
+            "from": "developer",
+            "to": "rules",
+            "label": "writes"
+          },
+          "link2": {
+            "from": "rules",
+            "to": "output",
+            "label": "computes"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Learn from examples",
+      "chapter": "insight",
+      "title": "The computer can discover useful relationships from examples",
+      "body": [
+        "Instead of writing every pricing rule, provide historical houses together with their actual sale prices. A learning algorithm searches for relationships between the property information and the prices.",
+        "The result is a model: a learned representation of patterns that can be applied to new inputs. People still choose the data, objective and learning method."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "Machine learning learns patterns from examples rather than relying only on hand-coded rules."
+      },
+      "changes": [
+        "+ Training examples",
+        "+ Learning algorithm"
+      ],
+      "metrics": {
+        "examples": 1000,
+        "features": 3,
+        "confidence": "—"
+      },
+      "scene": {
+        "entities": {
+          "data": {
+            "type": "db",
+            "x": -6,
+            "y": -2.5,
+            "label": "Examples",
+            "color": "green"
+          },
+          "algorithm": {
+            "type": "block",
+            "x": -1.5,
+            "y": 1,
+            "label": "Algorithm",
+            "sub": "Learning procedure",
+            "color": "orange",
+            "glyph": "gear"
+          },
+          "model": {
+            "type": "block",
+            "x": 10,
+            "y": -2.5,
+            "label": "Model",
+            "sub": "Learned patterns",
+            "color": "violet",
+            "glyph": "brain"
+          }
+        },
+        "links": {
+          "link1": {
+            "from": "data",
+            "to": "algorithm",
+            "label": "input"
+          },
+          "link2": {
+            "from": "algorithm",
+            "to": "model",
+            "label": "produces"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Inputs and target",
+      "chapter": "technique",
+      "title": "Features describe an example; the target is what we want to predict",
+      "body": [
+        "For each house, floor area, bedroom count and neighborhood are features. The actual sale price is the target. A row in the dataset contains one example, with its feature values and—when available—the target value.",
+        "The model uses features to estimate the target. Keeping these roles separate prevents a common mistake: accidentally using the answer itself as an input."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "Features are inputs; the target is the answer the model is trained to estimate."
+      },
+      "changes": [
+        "+ Separate features from target"
+      ],
+      "metrics": {
+        "examples": 1000,
+        "features": 3,
+        "confidence": "—"
+      },
+      "scene": {
+        "entities": {
+          "features": {
+            "type": "block",
+            "x": -5.5,
+            "y": -3,
+            "label": "Features",
+            "sub": "Area, rooms, location",
+            "color": "blue",
+            "glyph": "search"
+          },
+          "model": {
+            "type": "block",
+            "x": -0.5,
+            "y": -0.5,
+            "label": "Model",
+            "color": "violet",
+            "glyph": "brain"
+          },
+          "target": {
+            "type": "block",
+            "x": 8.5,
+            "y": -0.5,
+            "label": "Target",
+            "sub": "Sale price",
+            "color": "green",
+            "glyph": "check"
+          }
+        },
+        "links": {
+          "link1": {
+            "from": "features",
+            "to": "model",
+            "label": "input"
+          },
+          "link2": {
+            "from": "model",
+            "to": "target",
+            "label": "estimates"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Training",
+      "chapter": "solution",
+      "title": "Training adjusts a model to fit patterns in the data",
+      "body": [
+        "During training, the learning procedure compares model outputs with the known targets and adjusts the model's parameters according to a learning objective. The exact adjustment depends on the algorithm.",
+        "Training does not mean the computer becomes intelligent in a human sense. It means the model's parameters are selected to perform a defined task on the available data."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "An algorithm is the procedure; the trained model is the result."
+      },
+      "changes": [
+        "+ Model parameters are learned"
+      ],
+      "metrics": {
+        "examples": 1000,
+        "features": 3,
+        "confidence": "—"
+      },
+      "scene": {
+        "entities": {
+          "data": {
+            "type": "db",
+            "x": -10,
+            "y": 1,
+            "label": "Training data",
+            "color": "green"
+          },
+          "trainer": {
+            "type": "block",
+            "x": 2.5,
+            "y": -3,
+            "label": "Training",
+            "sub": "Adjust parameters",
+            "color": "orange",
+            "glyph": "gear"
+          },
+          "model": {
+            "type": "block",
+            "x": 7,
+            "y": 0.5,
+            "label": "Model",
+            "sub": "Trained",
+            "color": "violet",
+            "glyph": "brain",
+            "tags": [
+              {
+                "text": "TRAINED",
+                "tone": "green"
+              }
+            ]
+          }
+        },
+        "links": {
+          "link1": {
+            "from": "data",
+            "to": "trainer",
+            "label": "examples"
+          },
+          "link2": {
+            "from": "trainer",
+            "to": "model",
+            "label": "updates"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "link1",
+              "link2"
+            ],
+            "rate": 0.8,
+            "kind": "write"
+          }
+        ]
+      }
+    },
+    {
+      "short": "Inference",
+      "chapter": "solution",
+      "title": "Inference uses the trained model on a new example",
+      "body": [
+        "After training, a new house arrives with its features but without a known sale price. The trained model processes those inputs and returns an estimated price.",
+        "Using a trained model to produce an output is called inference. Training and inference are different stages: one learns parameters, while the other applies the learned model."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "Training creates the model; inference uses it."
+      },
+      "changes": [
+        "+ New example",
+        "+ Predicted price"
+      ],
+      "metrics": {
+        "examples": 1000,
+        "features": 3,
+        "confidence": "—"
+      },
+      "scene": {
+        "entities": {
+          "newHouse": {
+            "type": "block",
+            "x": -6,
+            "y": -3,
+            "label": "New house",
+            "color": "blue",
+            "glyph": "search"
+          },
+          "model": {
+            "type": "block",
+            "x": -0.5,
+            "y": 0.5,
+            "label": "Trained model",
+            "color": "violet",
+            "glyph": "brain"
+          },
+          "prediction": {
+            "type": "block",
+            "x": 9.5,
+            "y": -0.5,
+            "label": "Estimate",
+            "sub": "Predicted price",
+            "color": "green",
+            "glyph": "check"
+          }
+        },
+        "links": {
+          "link1": {
+            "from": "newHouse",
+            "to": "model",
+            "label": "features"
+          },
+          "link2": {
+            "from": "model",
+            "to": "prediction",
+            "label": "predicts"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "link1",
+              "link2"
+            ],
+            "rate": 0.9,
+            "kind": "req"
+          }
+        ]
+      }
+    },
+    {
+      "short": "Generalization",
+      "chapter": "insight",
+      "title": "A useful model works beyond the examples it memorized",
+      "body": [
+        "A model can perform very well on houses it has already seen and still make poor predictions for new properties. The real test is whether learned relationships transfer to examples outside the training set.",
+        "This ability is called generalization. It is why evaluation must use data that was not used to fit the model."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "The goal is useful performance on unseen examples, not memorization."
+      },
+      "changes": [
+        "~ Evaluate on unseen examples"
+      ],
+      "metrics": {
+        "examples": 1000,
+        "features": 3,
+        "confidence": 85
+      },
+      "scene": {
+        "entities": {
+          "training": {
+            "type": "db",
+            "x": -6,
+            "y": -3,
+            "label": "Training data",
+            "color": "blue"
+          },
+          "model": {
+            "type": "block",
+            "x": 0,
+            "y": 0.5,
+            "label": "Model",
+            "color": "violet",
+            "glyph": "brain"
+          },
+          "unseen": {
+            "type": "block",
+            "x": 9,
+            "y": -0.5,
+            "label": "New data",
+            "sub": "Not seen before",
+            "color": "green",
+            "glyph": "search"
+          }
+        },
+        "links": {
+          "link1": {
+            "from": "training",
+            "to": "model",
+            "label": "learns"
+          },
+          "link2": {
+            "from": "model",
+            "to": "unseen",
+            "label": "generalizes"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Data matters",
+      "chapter": "tradeoff",
+      "title": "Poor or unrepresentative data can teach misleading patterns",
+      "body": [
+        "Suppose nearly every expensive house in the training data comes from one neighborhood. A model may rely too heavily on that neighborhood and fail when it sees properties from other areas.",
+        "More rows do not automatically solve this problem. Data should be relevant, sufficiently varied and collected in a way that reflects the situations where the model will be used."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "A model can faithfully learn a pattern that does not hold in the real world."
+      },
+      "changes": [
+        "+ Unrepresentative data",
+        "~ Predictions become less reliable"
+      ],
+      "metrics": {
+        "examples": 1000,
+        "features": 3,
+        "confidence": 55
+      },
+      "scene": {
+        "entities": {
+          "data": {
+            "type": "db",
+            "x": -11,
+            "y": 3,
+            "label": "Narrow data",
+            "sub": "One area dominates",
+            "color": "red",
+            "tags": [
+              {
+                "text": "BIASED",
+                "tone": "red"
+              }
+            ]
+          },
+          "model": {
+            "type": "block",
+            "x": 0.5,
+            "y": -0.5,
+            "label": "Model",
+            "sub": "Learns shortcut",
+            "color": "orange",
+            "glyph": "brain"
+          },
+          "result": {
+            "type": "block",
+            "x": 8,
+            "y": 0.5,
+            "label": "Prediction",
+            "sub": "Poor elsewhere",
+            "color": "red",
+            "glyph": "bolt"
+          }
+        },
+        "links": {
+          "link1": {
+            "from": "data",
+            "to": "model",
+            "label": "trains"
+          },
+          "link2": {
+            "from": "model",
+            "to": "result",
+            "label": "predicts"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "The learning loop",
+      "chapter": "recap",
+      "title": "Examples become a model that can make new predictions",
+      "body": [
+        "A machine-learning workflow defines a task, gathers examples, identifies features and targets, trains a model, and then uses that model for inference. The model's value depends on how well it generalizes.",
+        "The next step is to understand different learning setups. The type of feedback available during training determines which family of methods is appropriate."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "Data supplies examples; training learns a model; inference applies it."
+      },
+      "changes": [],
+      "metrics": {
+        "examples": 1000,
+        "features": 3,
+        "confidence": 85
+      },
+      "scene": {
+        "entities": {
+          "data": {
+            "type": "db",
+            "x": -7,
+            "y": 0,
+            "label": "Examples",
+            "color": "green"
+          },
+          "model": {
+            "type": "block",
+            "x": 0.5,
+            "y": 0,
+            "label": "Model",
+            "color": "violet",
+            "glyph": "brain"
+          },
+          "output": {
+            "type": "block",
+            "x": 8.5,
+            "y": 0,
+            "label": "Prediction",
+            "color": "blue",
+            "glyph": "check"
+          }
+        },
+        "links": {
+          "link1": {
+            "from": "data",
+            "to": "model",
+            "label": "training"
+          },
+          "link2": {
+            "from": "model",
+            "to": "output",
+            "label": "inference"
+          }
+        },
+        "flows": []
+      }
+    }
+  ]
+}

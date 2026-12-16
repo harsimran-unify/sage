@@ -1,0 +1,70 @@
+{
+  "id": "check-foundations",
+  "kind": "quiz",
+  "title": "Quick check: foundations",
+  "blurb": "Five questions covering the main ideas in this module.",
+  "module": "foundations",
+  "minutes": 4,
+  "questions": [
+    {
+      "q": "What distinguishes machine learning from a fully hand-written rule system?",
+      "options": [
+        "It always uses neural networks",
+        "It learns patterns from data during training",
+        "It never needs input data",
+        "It produces only categories"
+      ],
+      "answer": 1,
+      "why": "The learning procedure fits a model from examples; the developer still defines the task and data.",
+      "see": "what-is-machine-learning/3"
+    },
+    {
+      "q": "In a supervised dataset, what is the target?",
+      "options": [
+        "A feature used as input",
+        "The answer the model is trained to predict",
+        "The algorithm itself",
+        "The number of rows"
+      ],
+      "answer": 1,
+      "why": "The target is the known output paired with training inputs.",
+      "see": "what-is-machine-learning/4"
+    },
+    {
+      "q": "Which statement describes inference?",
+      "options": [
+        "Adjusting model parameters during training",
+        "Collecting labels",
+        "Using a trained model to produce an output",
+        "Removing all features"
+      ],
+      "answer": 2,
+      "why": "Inference applies an already trained model to new input.",
+      "see": "what-is-machine-learning/6"
+    },
+    {
+      "q": "Which setup uses labelled input-output examples?",
+      "options": [
+        "Supervised learning",
+        "Unsupervised learning",
+        "Reinforcement learning only",
+        "Clustering without labels"
+      ],
+      "answer": 0,
+      "why": "Supervised learning learns from examples paired with target answers.",
+      "see": "types-of-machine-learning/2"
+    },
+    {
+      "q": "An agent acts and receives rewards from an environment. Which family fits?",
+      "options": [
+        "Regression",
+        "Unsupervised learning",
+        "Reinforcement learning",
+        "Ordinary classification"
+      ],
+      "answer": 2,
+      "why": "Reinforcement learning uses interaction, actions and reward feedback.",
+      "see": "types-of-machine-learning/7"
+    }
+  ]
+}

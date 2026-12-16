@@ -1,19 +1,35 @@
 {
   "id": "machine-learning",
   "title": "Machine Learning",
-  "subtitle": "A short, step-through course about machine learning.",
+  "subtitle": "How machines learn patterns from data and use them to make decisions and predictions.",
   "domain": "system-design",
-  "territory": "technology",
-  "area": "ai",
   "accent": "teal",
-  "icon": "spark",
+  "icon": "brain",
   "modules": [
     {
-      "id": "start",
-      "title": "Getting started",
+      "id": "foundations",
+      "title": "Foundations",
       "lessons": [
-        "first-lesson"
+        "what-is-machine-learning",
+        "types-of-machine-learning"
+      ]
+    },
+    {
+      "id": "algorithms",
+      "title": "Core Algorithms",
+      "lessons": [
+        "regression-and-classification",
+        "decision-trees-and-ensembles"
+      ]
+    },
+    {
+      "id": "evaluation",
+      "title": "Evaluation and Generalization",
+      "lessons": [
+        "training-evaluation-and-overfitting"
       ]
     }
-  ]
+  ],
+  "territory": "technology",
+  "area": "ai"
 }

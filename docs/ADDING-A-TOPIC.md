@@ -13,7 +13,7 @@ This is the playbook for **another Claude chat** (or a human) adding a new topic
 3. `docs/ANIMATION.md` — the motion grammar and per-topic animation rules.
 4. `src/content/schema.ts` — the machine-readable contract. When in doubt, this wins.
 5. `content/topics/example/` — the minimal valid, hidden template topic.
-6. One real seed topic in the same territory: `content/topics/system-design/`, `philosophy/` or `german/`.
+6. One real seed topic in the same territory: `content/topics/system-design/`, `philosophy/`, `german/` or `machine-learning/`.
 7. Only if the user wants an external AI to draft the content: `docs/AI-CONTENT-PROMPT.md` — the self-contained prompt + topic-brief template + follow-up prompts for another AI. Claude still validates, fixes and runs visual QA on whatever comes back.
 
 ### What Sage is

@@ -1,0 +1,254 @@
+{
+  "id": "overfit-model-review",
+  "kind": "incident",
+  "title": "The model that only knows the training set",
+  "blurb": "Choose a first response when training performance is strong but validation performance is weak.",
+  "lesson": "training-evaluation-and-overfitting",
+  "minutes": 4,
+  "gauges": [
+    {
+      "key": "train",
+      "label": "Training score",
+      "fmt": "pct"
+    },
+    {
+      "key": "validation",
+      "label": "Validation score",
+      "fmt": "pct"
+    }
+  ],
+  "brief": [
+    "A team trains a complex model and reports excellent performance on its training examples. The validation score is much lower, suggesting that the model may have learned details that do not transfer.",
+    "The team wants to improve the model before a final test-set evaluation. Choose the action that best addresses the evidence without contaminating the test set."
+  ],
+  "ask": "What should the team do first?",
+  "start": {
+    "scene": {
+      "entities": {
+        "train": {
+          "type": "block",
+          "x": -7,
+          "y": 0,
+          "label": "Training",
+          "sub": "98%",
+          "color": "green"
+        },
+        "model": {
+          "type": "block",
+          "x": 0,
+          "y": 0,
+          "label": "Complex model",
+          "glyph": "brain",
+          "color": "red"
+        },
+        "validation": {
+          "type": "block",
+          "x": 7,
+          "y": 0,
+          "label": "Validation",
+          "sub": "68%",
+          "color": "orange"
+        }
+      },
+      "links": {
+        "a": {
+          "from": "train",
+          "to": "model"
+        },
+        "b": {
+          "from": "model",
+          "to": "validation"
+        }
+      },
+      "flows": []
+    },
+    "values": {
+      "train": 98,
+      "validation": 68
+    }
+  },
+  "options": [
+    {
+      "text": "Reduce complexity or add regularization, then compare on validation data",
+      "verdict": "best",
+      "title": "Address the generalization gap",
+      "why": [
+        "The strong training score and weak validation score are consistent with overfitting. Controlling complexity is a sensible response.",
+        "Use validation data for the next model choice and keep the final test set untouched."
+      ],
+      "scene": {
+        "entities": {
+          "model": {
+            "type": "block",
+            "x": 0,
+            "y": 0,
+            "label": "Simpler model",
+            "color": "green"
+          },
+          "validation": {
+            "type": "block",
+            "x": 7,
+            "y": 0,
+            "label": "Validation",
+            "sub": "Re-evaluate",
+            "color": "blue"
+          }
+        },
+        "links": {
+          "a": {
+            "from": "model",
+            "to": "validation"
+          }
+        },
+        "flows": []
+      },
+      "values": {
+        "train": 90,
+        "validation": 84
+      },
+      "see": "training-evaluation-and-overfitting/6"
+    },
+    {
+      "text": "Keep increasing model complexity until training score reaches 100%",
+      "verdict": "bad",
+      "title": "This may worsen overfitting",
+      "why": [
+        "The training score is already much stronger than validation. Increasing complexity to improve training fit may widen the gap.",
+        "The objective is generalization, not perfect memorization of the training set."
+      ],
+      "scene": {
+        "entities": {
+          "model": {
+            "type": "block",
+            "x": 0,
+            "y": 0,
+            "label": "More complex",
+            "color": "red"
+          },
+          "validation": {
+            "type": "block",
+            "x": 7,
+            "y": 0,
+            "label": "Validation",
+            "sub": "May decline",
+            "color": "orange"
+          }
+        },
+        "links": {
+          "a": {
+            "from": "model",
+            "to": "validation"
+          }
+        },
+        "flows": []
+      },
+      "values": {
+        "train": 100,
+        "validation": 60
+      },
+      "see": "training-evaluation-and-overfitting/5"
+    },
+    {
+      "text": "Tune repeatedly against the final test set",
+      "verdict": "bad",
+      "title": "The test set becomes part of development",
+      "why": [
+        "Repeated test-set decisions leak information from the test set into model selection.",
+        "Use validation data for tuning and reserve the test set for the final estimate."
+      ],
+      "scene": {
+        "entities": {
+          "validation": {
+            "type": "db",
+            "x": -7,
+            "y": 0,
+            "label": "Test set",
+            "color": "red"
+          },
+          "model": {
+            "type": "block",
+            "x": 0,
+            "y": 0,
+            "label": "Repeated tuning",
+            "color": "orange"
+          },
+          "report": {
+            "type": "block",
+            "x": 7,
+            "y": 0,
+            "label": "Biased estimate",
+            "color": "red"
+          }
+        },
+        "links": {
+          "a": {
+            "from": "validation",
+            "to": "model"
+          },
+          "b": {
+            "from": "model",
+            "to": "report"
+          }
+        },
+        "flows": []
+      },
+      "values": {
+        "train": 98,
+        "validation": 95
+      },
+      "see": "training-evaluation-and-overfitting/7"
+    },
+    {
+      "text": "Ignore validation performance because training performance is high",
+      "verdict": "bad",
+      "title": "The evidence is being ignored",
+      "why": [
+        "A large training-validation gap is important evidence that the model may not generalize.",
+        "The team should diagnose the gap before relying on the model."
+      ],
+      "scene": {
+        "entities": {
+          "train": {
+            "type": "block",
+            "x": -7,
+            "y": 0,
+            "label": "Training",
+            "sub": "98%",
+            "color": "green"
+          },
+          "model": {
+            "type": "block",
+            "x": 0,
+            "y": 0,
+            "label": "Ignore gap",
+            "color": "red"
+          },
+          "validation": {
+            "type": "block",
+            "x": 7,
+            "y": 0,
+            "label": "Validation",
+            "sub": "68%",
+            "color": "red"
+          }
+        },
+        "links": {
+          "a": {
+            "from": "train",
+            "to": "model"
+          },
+          "b": {
+            "from": "model",
+            "to": "validation"
+          }
+        },
+        "flows": []
+      },
+      "values": {
+        "train": 98,
+        "validation": 68
+      },
+      "see": "training-evaluation-and-overfitting/5"
+    }
+  ]
+}

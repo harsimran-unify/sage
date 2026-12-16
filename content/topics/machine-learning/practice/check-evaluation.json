@@ -1,0 +1,70 @@
+{
+  "id": "check-evaluation",
+  "kind": "quiz",
+  "title": "Quick check: evaluation and generalization",
+  "blurb": "Five questions covering the main ideas in this module.",
+  "module": "evaluation",
+  "minutes": 4,
+  "questions": [
+    {
+      "q": "What is the role of a loss function?",
+      "options": [
+        "Store all training examples",
+        "Measure prediction error as an optimization objective",
+        "Choose the test-set rows after evaluation",
+        "Guarantee fairness"
+      ],
+      "answer": 1,
+      "why": "A loss converts errors into a numerical objective the learning procedure can seek to reduce.",
+      "see": "training-evaluation-and-overfitting/1"
+    },
+    {
+      "q": "Which dataset should guide hyperparameter choices?",
+      "options": [
+        "Training set only",
+        "Validation set",
+        "Final test set repeatedly",
+        "A future production feed"
+      ],
+      "answer": 1,
+      "why": "Validation data supports model selection; repeatedly using the test set leaks information into development.",
+      "see": "training-evaluation-and-overfitting/7"
+    },
+    {
+      "q": "What is overfitting?",
+      "options": [
+        "A model is too simple to fit even training data",
+        "A model fits training details that do not transfer well",
+        "A model has no parameters",
+        "A model predicts only numbers"
+      ],
+      "answer": 1,
+      "why": "Overfitting occurs when a model captures training-specific details and performs worse on new examples.",
+      "see": "training-evaluation-and-overfitting/5"
+    },
+    {
+      "q": "What does regularization do?",
+      "options": [
+        "Encourages unlimited complexity",
+        "Adds a penalty or constraint to discourage unnecessary complexity",
+        "Removes the need for evaluation",
+        "Makes all models identical"
+      ],
+      "answer": 1,
+      "why": "Regularization discourages excessive complexity and can improve generalization.",
+      "see": "training-evaluation-and-overfitting/6"
+    },
+    {
+      "q": "Why hold back a test set until the end?",
+      "options": [
+        "To train the model faster",
+        "To estimate final performance on data not used for model selection",
+        "To replace validation",
+        "To guarantee future performance"
+      ],
+      "answer": 1,
+      "why": "A held-out test set provides a less biased final estimate when it has not guided repeated choices.",
+      "see": "training-evaluation-and-overfitting/8"
+    }
+  ]
+}

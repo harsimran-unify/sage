@@ -1,0 +1,570 @@
+{
+  "id": "types-of-machine-learning",
+  "title": "Types of Machine Learning",
+  "summary": "Compare supervised, unsupervised and reinforcement learning by the feedback each receives.",
+  "minutes": 12,
+  "level": "beginner",
+  "metrics": [
+    {
+      "key": "examples",
+      "label": "Examples",
+      "fmt": "count"
+    },
+    {
+      "key": "feedback",
+      "label": "Feedback",
+      "fmt": "text"
+    },
+    {
+      "key": "reward",
+      "label": "Reward",
+      "fmt": "count"
+    }
+  ],
+  "goals": [
+    {
+      "text": "Explain supervised learning",
+      "step": 1
+    },
+    {
+      "text": "Distinguish classification from regression",
+      "step": 3
+    },
+    {
+      "text": "Explain unsupervised learning",
+      "step": 5
+    },
+    {
+      "text": "Describe reinforcement learning",
+      "step": 7
+    }
+  ],
+  "steps": [
+    {
+      "short": "Three setups",
+      "chapter": "setup",
+      "title": "Learning methods differ by the feedback available",
+      "body": [
+        "A model might learn from examples with known answers, explore data without answer labels, or take actions and receive rewards. These situations provide different kinds of feedback.",
+        "The three broad families are supervised learning, unsupervised learning and reinforcement learning. The distinction is about the learning signal, not simply the algorithm's name."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "Ask what feedback the learner receives."
+      },
+      "changes": [
+        "+ Three learning setups"
+      ],
+      "metrics": {
+        "examples": 0,
+        "feedback": "Different",
+        "reward": 0
+      },
+      "scene": {
+        "entities": {
+          "supervised": {
+            "type": "block",
+            "x": -10,
+            "y": 1,
+            "label": "Supervised",
+            "sub": "Known answers",
+            "color": "blue"
+          },
+          "unsupervised": {
+            "type": "block",
+            "x": 1,
+            "y": -1,
+            "label": "Unsupervised",
+            "sub": "No labels",
+            "color": "violet"
+          },
+          "reinforcement": {
+            "type": "block",
+            "x": 8,
+            "y": 1.5,
+            "label": "Reinforcement",
+            "sub": "Rewards",
+            "color": "orange"
+          }
+        },
+        "links": {},
+        "flows": []
+      }
+    },
+    {
+      "short": "Known answers",
+      "chapter": "problem",
+      "title": "Supervised learning trains with input-output examples",
+      "body": [
+        "In supervised learning, each training example contains inputs and a target answer. For example, an email can be represented by features and labelled as spam or not spam.",
+        "The model learns a mapping from inputs to targets. Once trained, it can predict targets for new examples where the answer is not yet known."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "Supervised learning has labelled examples."
+      },
+      "changes": [
+        "+ Labelled examples"
+      ],
+      "metrics": {
+        "examples": 5000,
+        "feedback": "Labels",
+        "reward": 0
+      },
+      "scene": {
+        "entities": {
+          "examples": {
+            "type": "db",
+            "x": -5.5,
+            "y": -2.5,
+            "label": "Emails",
+            "color": "green"
+          },
+          "labels": {
+            "type": "block",
+            "x": -1.5,
+            "y": 1,
+            "label": "Labels",
+            "sub": "Spam / not spam",
+            "color": "orange"
+          },
+          "model": {
+            "type": "block",
+            "x": 10,
+            "y": -2.5,
+            "label": "Classifier",
+            "color": "violet",
+            "glyph": "brain"
+          }
+        },
+        "links": {
+          "link1": {
+            "from": "examples",
+            "to": "labels",
+            "label": "paired with"
+          },
+          "link2": {
+            "from": "labels",
+            "to": "model",
+            "label": "supervision"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Two target forms",
+      "chapter": "technique",
+      "title": "Supervised tasks often predict categories or numbers",
+      "body": [
+        "Classification predicts a discrete category, such as spam versus not spam. Regression predicts a numerical value, such as a house price or tomorrow's temperature.",
+        "The difference is the target type. A classification model may output class probabilities, while a regression model estimates a number."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "Categories suggest classification; numerical quantities suggest regression."
+      },
+      "changes": [
+        "+ Classification",
+        "+ Regression"
+      ],
+      "metrics": {
+        "examples": 5000,
+        "feedback": "Labels",
+        "reward": 0
+      },
+      "scene": {
+        "entities": {
+          "inputs": {
+            "type": "db",
+            "x": -9.5,
+            "y": 2,
+            "label": "Inputs",
+            "color": "green"
+          },
+          "classification": {
+            "type": "block",
+            "x": 2,
+            "y": -5.5,
+            "label": "Class",
+            "sub": "Spam / safe",
+            "color": "blue"
+          },
+          "regression": {
+            "type": "block",
+            "x": -1.5,
+            "y": 6,
+            "label": "Number",
+            "sub": "Price estimate",
+            "color": "orange"
+          }
+        },
+        "links": {
+          "link1": {
+            "from": "inputs",
+            "to": "classification",
+            "label": "predicts"
+          },
+          "link2": {
+            "from": "inputs",
+            "to": "regression",
+            "label": "predicts"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "A labelled example",
+      "chapter": "solution",
+      "title": "The model learns from a known correct answer",
+      "body": [
+        "Consider a training row containing the words and sender information of an email, together with the label spam. The model makes a prediction and the training procedure uses the known label to measure and reduce error.",
+        "The label provides a learning signal. Without it, this particular supervised training example would not tell the model which category is correct."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "The target label tells supervised learning what answer to learn."
+      },
+      "changes": [
+        "~ Prediction compared with label"
+      ],
+      "metrics": {
+        "examples": 5000,
+        "feedback": "Labels",
+        "reward": 0
+      },
+      "scene": {
+        "entities": {
+          "email": {
+            "type": "block",
+            "x": -9.5,
+            "y": 1,
+            "label": "Email",
+            "sub": "Input features",
+            "color": "blue"
+          },
+          "model": {
+            "type": "block",
+            "x": 2,
+            "y": -2,
+            "label": "Model",
+            "color": "violet",
+            "glyph": "brain"
+          },
+          "label": {
+            "type": "block",
+            "x": 7.5,
+            "y": 1,
+            "label": "Correct label",
+            "sub": "Spam",
+            "color": "green",
+            "glyph": "check"
+          }
+        },
+        "links": {
+          "link1": {
+            "from": "email",
+            "to": "model",
+            "label": "input"
+          },
+          "link2": {
+            "from": "model",
+            "to": "label",
+            "label": "compare"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Find structure",
+      "chapter": "problem",
+      "title": "Unsupervised learning looks for structure without target labels",
+      "body": [
+        "Now imagine a store has customer purchase histories but no labels describing customer types. An unsupervised method can group customers with similar behaviour or discover compact representations of the data.",
+        "There is no supplied correct category for each row. The method looks for structure in the inputs, and a person must interpret whether that structure is useful."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "Unsupervised learning explores data without supplied target labels."
+      },
+      "changes": [
+        "+ Unlabelled customer data"
+      ],
+      "metrics": {
+        "examples": 2000,
+        "feedback": "No labels",
+        "reward": 0
+      },
+      "scene": {
+        "entities": {
+          "data": {
+            "type": "db",
+            "x": -6,
+            "y": -2.5,
+            "label": "Purchases",
+            "color": "green"
+          },
+          "algorithm": {
+            "type": "block",
+            "x": -1,
+            "y": 1,
+            "label": "Clustering",
+            "color": "violet",
+            "glyph": "gear"
+          },
+          "groups": {
+            "type": "people",
+            "x": 9.5,
+            "y": -2.5,
+            "label": "Customer groups",
+            "color": "blue",
+            "count": 3
+          }
+        },
+        "links": {
+          "link1": {
+            "from": "data",
+            "to": "algorithm",
+            "label": "patterns"
+          },
+          "link2": {
+            "from": "algorithm",
+            "to": "groups",
+            "label": "groups"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Clusters",
+      "chapter": "technique",
+      "title": "Clustering groups examples by similarity",
+      "body": [
+        "A clustering algorithm assigns similar examples to the same group according to a chosen measure of similarity. In a customer dataset, groups might differ in purchase frequency or typical basket size.",
+        "A cluster is not automatically a meaningful business category. The grouping depends on the features, scaling and method, so its usefulness needs interpretation and validation."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "Clusters are discovered groupings, not pre-given correct answers."
+      },
+      "changes": [
+        "+ Similarity-based groups"
+      ],
+      "metrics": {
+        "examples": 2000,
+        "feedback": "No labels",
+        "reward": 0
+      },
+      "scene": {
+        "entities": {
+          "customers": {
+            "type": "people",
+            "x": -5.5,
+            "y": -2.5,
+            "label": "Customers",
+            "color": "blue",
+            "count": 5
+          },
+          "clusters": {
+            "type": "ring",
+            "x": 3,
+            "y": 0.5,
+            "label": "Clusters",
+            "color": "violet",
+            "r": 4,
+            "nodes": [
+              "A",
+              "B",
+              "C"
+            ]
+          }
+        },
+        "links": {
+          "link1": {
+            "from": "customers",
+            "to": "clusters",
+            "label": "similarity"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Actions and rewards",
+      "chapter": "problem",
+      "title": "Reinforcement learning learns through interaction and reward",
+      "body": [
+        "In reinforcement learning, an agent observes a situation, chooses an action and receives feedback from an environment. A reward signal indicates how desirable the outcome was according to the task's objective.",
+        "The agent aims to learn a policy: a strategy for choosing actions. It may need to balance immediate rewards against future consequences."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "Reinforcement learning uses actions, environment feedback and rewards."
+      },
+      "changes": [
+        "+ Agent interacts with environment"
+      ],
+      "metrics": {
+        "examples": 0,
+        "feedback": "Rewards",
+        "reward": 1
+      },
+      "scene": {
+        "entities": {
+          "agent": {
+            "type": "block",
+            "x": -7,
+            "y": 0,
+            "label": "Agent",
+            "color": "violet",
+            "glyph": "brain"
+          },
+          "environment": {
+            "type": "block",
+            "x": 7,
+            "y": 0,
+            "label": "Environment",
+            "color": "blue",
+            "glyph": "globe"
+          }
+        },
+        "links": {
+          "link1": {
+            "from": "agent",
+            "to": "environment",
+            "label": "action"
+          },
+          "link2": {
+            "from": "environment",
+            "to": "agent",
+            "label": "reward"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "link1",
+              "link2"
+            ],
+            "rate": 0.6,
+            "kind": "msg",
+            "bounce": true
+          }
+        ]
+      }
+    },
+    {
+      "short": "Choose a strategy",
+      "chapter": "solution",
+      "title": "A policy maps situations to actions",
+      "body": [
+        "A game-playing agent might choose a move, observe the resulting board and receive a reward after the game. Repeated interaction can improve its action strategy.",
+        "Unlike supervised learning, the agent is not necessarily given the correct action for every situation. It discovers useful behaviour through trial, feedback and the consequences of its choices."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "A policy is the agent's learned strategy for acting."
+      },
+      "changes": [
+        "+ Policy improves through experience"
+      ],
+      "metrics": {
+        "examples": 0,
+        "feedback": "Rewards",
+        "reward": 10
+      },
+      "scene": {
+        "entities": {
+          "state": {
+            "type": "block",
+            "x": -8,
+            "y": 0,
+            "label": "State",
+            "sub": "Current situation",
+            "color": "blue"
+          },
+          "policy": {
+            "type": "block",
+            "x": 0,
+            "y": 0,
+            "label": "Policy",
+            "sub": "Choose action",
+            "color": "violet",
+            "glyph": "brain"
+          },
+          "action": {
+            "type": "block",
+            "x": 8,
+            "y": 0,
+            "label": "Action",
+            "sub": "Move",
+            "color": "orange",
+            "glyph": "arrow"
+          }
+        },
+        "links": {
+          "link1": {
+            "from": "state",
+            "to": "policy",
+            "label": "observes"
+          },
+          "link2": {
+            "from": "policy",
+            "to": "action",
+            "label": "selects"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Match the feedback",
+      "chapter": "recap",
+      "title": "Choose the learning family from the feedback available",
+      "body": [
+        "Use supervised learning when examples include target answers. Use unsupervised learning when you want to explore structure without supplied targets. Use reinforcement learning when an agent learns by acting and receiving rewards.",
+        "Real systems can combine these ideas, but identifying the main learning signal is a useful first step when selecting an approach."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "Labels, structure and rewards point to three different learning setups."
+      },
+      "changes": [],
+      "metrics": {
+        "examples": 5000,
+        "feedback": "Labels / structure / rewards",
+        "reward": 10
+      },
+      "scene": {
+        "entities": {
+          "labels": {
+            "type": "block",
+            "x": -8,
+            "y": 0,
+            "label": "Labels",
+            "color": "blue"
+          },
+          "structure": {
+            "type": "block",
+            "x": 0,
+            "y": 0,
+            "label": "Structure",
+            "color": "violet"
+          },
+          "rewards": {
+            "type": "block",
+            "x": 8,
+            "y": 0,
+            "label": "Rewards",
+            "color": "orange"
+          }
+        },
+        "links": {},
+        "flows": []
+      }
+    }
+  ]
+}

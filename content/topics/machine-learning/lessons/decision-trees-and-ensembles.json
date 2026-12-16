@@ -1,0 +1,545 @@
+{
+  "id": "decision-trees-and-ensembles",
+  "title": "Decision Trees and Ensembles",
+  "summary": "Learn how trees split data and why combining models can improve stability and predictive power.",
+  "minutes": 13,
+  "level": "intermediate",
+  "metrics": [
+    {
+      "key": "depth",
+      "label": "Tree Depth",
+      "fmt": "count"
+    },
+    {
+      "key": "models",
+      "label": "Models",
+      "fmt": "count"
+    },
+    {
+      "key": "variance",
+      "label": "Variance",
+      "fmt": "text"
+    }
+  ],
+  "goals": [
+    {
+      "text": "Explain a decision-tree split",
+      "step": 1
+    },
+    {
+      "text": "Trace a prediction through branches",
+      "step": 3
+    },
+    {
+      "text": "Describe overfitting in deep trees",
+      "step": 5
+    },
+    {
+      "text": "Compare bagging and boosting",
+      "step": 7
+    }
+  ],
+  "steps": [
+    {
+      "short": "A sequence of questions",
+      "chapter": "setup",
+      "title": "A decision tree makes predictions through a sequence of tests",
+      "body": [
+        "Imagine deciding whether to approve a small loan. You might first check income, then existing debt, then repayment history. Each answer determines which question comes next.",
+        "A decision tree represents this process as branches. Internal nodes test a feature, branches represent outcomes, and leaves provide predictions."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "A tree turns feature tests into a path toward an output."
+      },
+      "changes": [
+        "+ Loan decision task"
+      ],
+      "metrics": {
+        "depth": 1,
+        "models": 1,
+        "variance": "Medium"
+      },
+      "scene": {
+        "entities": {
+          "applicant": {
+            "type": "block",
+            "x": -10.5,
+            "y": 2.5,
+            "label": "Applicant",
+            "color": "blue",
+            "glyph": "people"
+          },
+          "tree": {
+            "type": "tree",
+            "x": 2.5,
+            "y": -0.5,
+            "label": "Decision tree",
+            "color": "violet",
+            "nodes": [
+              "Income?",
+              "Debt?",
+              "Approve / review"
+            ]
+          }
+        },
+        "links": {
+          "link1": {
+            "from": "applicant",
+            "to": "tree",
+            "label": "features"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Choose a split",
+      "chapter": "problem",
+      "title": "A node divides examples using a feature test",
+      "body": [
+        "A tree learner searches for a feature and threshold that separate the training examples usefully. For example, it might split applicants by whether income is above a chosen amount.",
+        "The quality of a split is measured by an impurity or loss criterion. The selected split aims to create child groups that are more useful for predicting the target."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "A split partitions the data into smaller groups."
+      },
+      "changes": [
+        "+ Root split"
+      ],
+      "metrics": {
+        "depth": 1,
+        "models": 1,
+        "variance": "Medium"
+      },
+      "scene": {
+        "entities": {
+          "data": {
+            "type": "db",
+            "x": -7,
+            "y": -2.5,
+            "label": "Applicants",
+            "color": "green"
+          },
+          "split": {
+            "type": "block",
+            "x": -1.5,
+            "y": 1,
+            "label": "Income test",
+            "sub": "Above threshold?",
+            "color": "orange",
+            "glyph": "search"
+          },
+          "groups": {
+            "type": "block",
+            "x": 10.5,
+            "y": -2.5,
+            "label": "Two groups",
+            "sub": "Yes / no",
+            "color": "blue"
+          }
+        },
+        "links": {
+          "link1": {
+            "from": "data",
+            "to": "split",
+            "label": "evaluate"
+          },
+          "link2": {
+            "from": "split",
+            "to": "groups",
+            "label": "partitions"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Follow a branch",
+      "chapter": "technique",
+      "title": "Each answer sends an example down one branch",
+      "body": [
+        "For one applicant, the income test may be true, so the example follows the yes branch. A later test can examine debt or repayment history before reaching a leaf.",
+        "Prediction is therefore a path through the learned tree. The path is often easier to inspect than the internal calculations of many other model families."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "A prediction follows one route from root to leaf."
+      },
+      "changes": [
+        "+ Branch-specific path"
+      ],
+      "metrics": {
+        "depth": 2,
+        "models": 1,
+        "variance": "Medium"
+      },
+      "scene": {
+        "entities": {
+          "root": {
+            "type": "node",
+            "x": 5,
+            "y": -0.5,
+            "label": "Income?",
+            "color": "orange"
+          },
+          "yes": {
+            "type": "node",
+            "x": -4.5,
+            "y": 6,
+            "label": "Yes",
+            "color": "green"
+          },
+          "leaf": {
+            "type": "block",
+            "x": -4,
+            "y": 12.5,
+            "label": "Review",
+            "color": "blue"
+          }
+        },
+        "links": {
+          "link1": {
+            "from": "root",
+            "to": "yes",
+            "label": "true"
+          },
+          "link3": {
+            "from": "yes",
+            "to": "leaf",
+            "label": "next test"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Readable decisions",
+      "chapter": "insight",
+      "title": "A small tree can make its reasoning easy to inspect",
+      "body": [
+        "A shallow tree can communicate a decision as a short series of feature tests. This makes it useful for explanation and for checking whether the learned rules are sensible.",
+        "Interpretability is not guaranteed by the word tree. Large trees can become complicated, and a readable path does not prove that the data or decision is fair."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "A model being explainable does not automatically make it correct or fair."
+      },
+      "changes": [
+        "+ Human-readable path"
+      ],
+      "metrics": {
+        "depth": 3,
+        "models": 1,
+        "variance": "Medium"
+      },
+      "scene": {
+        "entities": {
+          "tree": {
+            "type": "tree",
+            "x": -1.5,
+            "y": 2.5,
+            "label": "Small tree",
+            "color": "green",
+            "nodes": [
+              "Income?",
+              "Debt?",
+              "Decision"
+            ]
+          },
+          "reviewer": {
+            "type": "people",
+            "x": -7.5,
+            "y": -0.5,
+            "label": "Reviewer",
+            "color": "sand",
+            "count": 1
+          }
+        },
+        "links": {
+          "link1": {
+            "from": "tree",
+            "to": "reviewer",
+            "label": "inspect"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Too much depth",
+      "chapter": "problem",
+      "title": "A deep tree can memorize quirks in its training data",
+      "body": [
+        "If a tree keeps splitting until leaves contain very few examples, it can fit unusual details and noise in the training set. Its training performance may look excellent while performance on new data gets worse.",
+        "This is overfitting. Limiting depth, requiring more examples per leaf or pruning branches can reduce complexity and improve generalization."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "A deeper tree is not automatically a better tree."
+      },
+      "changes": [
+        "+ Deep tree",
+        "~ Risk of overfitting"
+      ],
+      "metrics": {
+        "depth": 8,
+        "models": 1,
+        "variance": "High"
+      },
+      "scene": {
+        "entities": {
+          "tree": {
+            "type": "tree",
+            "x": 0,
+            "y": 0,
+            "label": "Deep tree",
+            "color": "red",
+            "nodes": [
+              "Test 1",
+              "Test 2",
+              "Test 3",
+              "Test 4",
+              "Tiny leaf"
+            ]
+          },
+          "test": {
+            "type": "block",
+            "x": 8,
+            "y": 0,
+            "label": "New data",
+            "sub": "Performance drops",
+            "color": "orange"
+          }
+        },
+        "links": {
+          "link1": {
+            "from": "tree",
+            "to": "test",
+            "label": "generalizes poorly"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Bagging",
+      "chapter": "solution",
+      "title": "Bagging trains multiple models on resampled datasets",
+      "body": [
+        "Bagging trains separate models using different bootstrap samples of the training data, then combines their predictions. Random forests extend this idea with decision trees and additional feature randomness.",
+        "Because the models see different samples, their errors may not line up perfectly. Averaging or voting can reduce variance compared with relying on one unstable tree."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "Bagging combines diverse models to make predictions more stable."
+      },
+      "changes": [
+        "+ Multiple trees"
+      ],
+      "metrics": {
+        "depth": 5,
+        "models": 4,
+        "variance": "Lower"
+      },
+      "scene": {
+        "entities": {
+          "samples": {
+            "type": "db",
+            "x": -12,
+            "y": 2,
+            "label": "Resampled data",
+            "color": "green"
+          },
+          "forest": {
+            "type": "ring",
+            "x": 3,
+            "y": -2.5,
+            "label": "Trees",
+            "color": "violet",
+            "r": 4,
+            "nodes": [
+              "T1",
+              "T2",
+              "T3",
+              "T4"
+            ]
+          },
+          "vote": {
+            "type": "block",
+            "x": 8.5,
+            "y": 3,
+            "label": "Combined output",
+            "color": "blue",
+            "glyph": "check"
+          }
+        },
+        "links": {
+          "link1": {
+            "from": "samples",
+            "to": "forest",
+            "label": "train models"
+          },
+          "link2": {
+            "from": "forest",
+            "to": "vote",
+            "label": "aggregate"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "link1",
+              "link2"
+            ],
+            "rate": 0.6,
+            "kind": "req"
+          }
+        ]
+      }
+    },
+    {
+      "short": "Boosting",
+      "chapter": "technique",
+      "title": "Boosting adds models that focus on remaining errors",
+      "body": [
+        "Boosting builds a sequence of weak or modest learners, where later learners are trained to improve the combined system. In gradient boosting, each stage is guided by the current model's errors under a chosen loss.",
+        "The final prediction combines contributions from the sequence. Boosting can be powerful, but it needs careful tuning and can still overfit or be sensitive to noisy data."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "Boosting builds a model in stages, improving the current ensemble."
+      },
+      "changes": [
+        "+ Sequential learners"
+      ],
+      "metrics": {
+        "depth": 5,
+        "models": 2,
+        "variance": "Controlled"
+      },
+      "scene": {
+        "entities": {
+          "first": {
+            "type": "block",
+            "x": -9,
+            "y": 1.5,
+            "label": "Model 1",
+            "color": "blue"
+          },
+          "next": {
+            "type": "block",
+            "x": 2.5,
+            "y": -2.5,
+            "label": "Model 2",
+            "sub": "Correct residuals",
+            "color": "orange"
+          },
+          "ensemble": {
+            "type": "block",
+            "x": 7.5,
+            "y": 1,
+            "label": "Ensemble",
+            "sub": "Combined prediction",
+            "color": "violet"
+          }
+        },
+        "links": {
+          "link1": {
+            "from": "first",
+            "to": "next",
+            "label": "improves"
+          },
+          "link2": {
+            "from": "next",
+            "to": "ensemble",
+            "label": "adds contribution"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Compare ensembles",
+      "chapter": "insight",
+      "title": "Bagging and boosting combine models in different ways",
+      "body": [
+        "Bagging commonly trains models independently on resampled data and aggregates their outputs. Boosting builds learners sequentially so later stages focus on what the current ensemble has not handled well.",
+        "Both combine multiple learners, but their training strategies and failure modes differ. The right choice depends on the data, objective, computational budget and validation results."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "Bagging emphasizes parallel diversity; boosting emphasizes sequential correction."
+      },
+      "changes": [],
+      "metrics": {
+        "depth": 5,
+        "models": 10,
+        "variance": "Depends on data"
+      },
+      "scene": {
+        "entities": {
+          "bagging": {
+            "type": "block",
+            "x": -7,
+            "y": 0,
+            "label": "Bagging",
+            "sub": "Independent models",
+            "color": "blue"
+          },
+          "boosting": {
+            "type": "block",
+            "x": 7,
+            "y": 0,
+            "label": "Boosting",
+            "sub": "Sequential models",
+            "color": "orange"
+          }
+        },
+        "links": {},
+        "flows": []
+      }
+    },
+    {
+      "short": "Combine wisely",
+      "chapter": "recap",
+      "title": "Ensembles trade simplicity for combined predictive strength",
+      "body": [
+        "Decision trees make predictions through feature tests and branches. Small trees can be interpretable, while unconstrained trees can overfit their training examples.",
+        "Ensembles combine learners. Bagging often reduces variance through aggregation, while boosting adds learners sequentially. Evaluate both on held-out data rather than assuming one method always wins."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "Model complexity should be controlled and judged on unseen data."
+      },
+      "changes": [],
+      "metrics": {
+        "depth": 5,
+        "models": 10,
+        "variance": "Evaluate"
+      },
+      "scene": {
+        "entities": {
+          "tree": {
+            "type": "block",
+            "x": -7,
+            "y": 0,
+            "label": "Decision tree",
+            "color": "blue"
+          },
+          "ensemble": {
+            "type": "block",
+            "x": 7,
+            "y": 0,
+            "label": "Ensemble",
+            "sub": "Many learners",
+            "color": "violet"
+          }
+        },
+        "links": {},
+        "flows": []
+      }
+    }
+  ]
+}

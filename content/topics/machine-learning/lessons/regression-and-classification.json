@@ -1,0 +1,529 @@
+{
+  "id": "regression-and-classification",
+  "title": "Regression and Classification",
+  "summary": "Understand two central supervised-learning tasks and the outputs they produce.",
+  "minutes": 12,
+  "level": "beginner",
+  "metrics": [
+    {
+      "key": "features",
+      "label": "Features",
+      "fmt": "count"
+    },
+    {
+      "key": "target",
+      "label": "Target",
+      "fmt": "text"
+    },
+    {
+      "key": "error",
+      "label": "Example Error",
+      "fmt": "count"
+    }
+  ],
+  "goals": [
+    {
+      "text": "Identify a regression target",
+      "step": 1
+    },
+    {
+      "text": "Interpret a linear prediction",
+      "step": 3
+    },
+    {
+      "text": "Identify a classification target",
+      "step": 5
+    },
+    {
+      "text": "Distinguish scores from decisions",
+      "step": 7
+    }
+  ],
+  "steps": [
+    {
+      "short": "Choose output",
+      "chapter": "setup",
+      "title": "The target determines the kind of prediction",
+      "body": [
+        "A delivery company may want to estimate how many minutes a delivery will take or decide whether a parcel is likely to arrive late. Both tasks use input information, but their target outputs differ.",
+        "Predicting a numerical quantity is regression. Predicting a category is classification. This distinction shapes the model, loss function and evaluation metric."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "Start by defining exactly what the model must predict."
+      },
+      "changes": [
+        "+ Delivery prediction task"
+      ],
+      "metrics": {
+        "features": 4,
+        "target": "Not chosen",
+        "error": 0
+      },
+      "scene": {
+        "entities": {
+          "features": {
+            "type": "db",
+            "x": 1,
+            "y": -2,
+            "label": "Route data",
+            "color": "green"
+          },
+          "task": {
+            "type": "block",
+            "x": 2,
+            "y": 5.5,
+            "label": "Prediction",
+            "color": "violet",
+            "glyph": "brain"
+          },
+          "outputs": {
+            "type": "block",
+            "x": 10.5,
+            "y": -3,
+            "label": "Output type",
+            "sub": "Number or category",
+            "color": "blue"
+          }
+        },
+        "links": {
+          "link1": {
+            "from": "features",
+            "to": "task",
+            "label": "input"
+          },
+          "link2": {
+            "from": "task",
+            "to": "outputs",
+            "label": "produces"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Regression",
+      "chapter": "problem",
+      "title": "Regression predicts a numerical value",
+      "body": [
+        "Suppose a model estimates delivery duration from distance, traffic and time of day. The target is a number of minutes, such as 42. The prediction can be above or below the actual duration.",
+        "Regression is useful for quantities where numerical differences matter. The size and direction of prediction errors can both be important."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "Regression predicts a number, not a class label."
+      },
+      "changes": [
+        "+ Numerical target"
+      ],
+      "metrics": {
+        "features": 4,
+        "target": "Minutes",
+        "error": 0
+      },
+      "scene": {
+        "entities": {
+          "inputs": {
+            "type": "db",
+            "x": -7,
+            "y": -2.5,
+            "label": "Route features",
+            "color": "green"
+          },
+          "model": {
+            "type": "block",
+            "x": -1,
+            "y": 1,
+            "label": "Regressor",
+            "color": "violet",
+            "glyph": "brain"
+          },
+          "number": {
+            "type": "block",
+            "x": 10.5,
+            "y": -2.5,
+            "label": "42 minutes",
+            "color": "blue",
+            "glyph": "check"
+          }
+        },
+        "links": {
+          "link1": {
+            "from": "inputs",
+            "to": "model",
+            "label": "input"
+          },
+          "link2": {
+            "from": "model",
+            "to": "number",
+            "label": "estimates"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "link1",
+              "link2"
+            ],
+            "rate": 0.9,
+            "kind": "req"
+          }
+        ]
+      }
+    },
+    {
+      "short": "Fit a line",
+      "chapter": "technique",
+      "title": "A linear model combines features using learned weights",
+      "body": [
+        "A simple linear regression model predicts a value using a weighted sum of its inputs plus an intercept. For one feature, the prediction can be written as y-hat = wx + b.",
+        "Training chooses the weight and intercept to reduce a loss on the training examples. The line is a compact model of the relationship, not proof that the real world is perfectly linear."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "Weights control how strongly inputs influence a linear prediction."
+      },
+      "changes": [
+        "+ Learned weights"
+      ],
+      "metrics": {
+        "features": 1,
+        "target": "Minutes",
+        "error": 4
+      },
+      "scene": {
+        "entities": {
+          "points": {
+            "type": "block",
+            "x": -8.5,
+            "y": 0,
+            "label": "Distance",
+            "sub": "Input x",
+            "color": "blue"
+          },
+          "model": {
+            "type": "block",
+            "x": 0,
+            "y": 0,
+            "label": "Linear model",
+            "sub": "wx + b",
+            "color": "violet",
+            "glyph": "gear"
+          },
+          "estimate": {
+            "type": "block",
+            "x": 8.5,
+            "y": 0,
+            "label": "Duration",
+            "sub": "Predicted y",
+            "color": "green"
+          }
+        },
+        "links": {
+          "link1": {
+            "from": "points",
+            "to": "model",
+            "label": "input"
+          },
+          "link2": {
+            "from": "model",
+            "to": "estimate",
+            "label": "weighted sum"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Measure numeric error",
+      "chapter": "solution",
+      "title": "A regression loss measures the gap between prediction and target",
+      "body": [
+        "If the actual delivery takes 50 minutes and the model predicts 42, the residual is actual minus predicted: 8 minutes. A loss function converts errors into a quantity that training can seek to minimize.",
+        "Mean squared error averages squared residuals, giving larger errors greater influence. Other losses may be more appropriate when outliers or asymmetric costs matter."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "A loss function turns prediction mistakes into an optimization signal."
+      },
+      "changes": [
+        "+ Residual = 8 minutes"
+      ],
+      "metrics": {
+        "features": 1,
+        "target": "Minutes",
+        "error": 8
+      },
+      "scene": {
+        "entities": {
+          "actual": {
+            "type": "block",
+            "x": -8,
+            "y": 0,
+            "label": "Actual",
+            "sub": "50 min",
+            "color": "green"
+          },
+          "prediction": {
+            "type": "block",
+            "x": 0,
+            "y": 0,
+            "label": "Predicted",
+            "sub": "42 min",
+            "color": "blue"
+          },
+          "loss": {
+            "type": "block",
+            "x": 8,
+            "y": 0,
+            "label": "Residual",
+            "sub": "8 min",
+            "color": "orange"
+          }
+        },
+        "links": {
+          "link1": {
+            "from": "actual",
+            "to": "loss",
+            "label": "compare",
+            "labelAt": 0.85
+          },
+          "link2": {
+            "from": "prediction",
+            "to": "loss",
+            "label": "compare",
+            "labelAt": 0.85
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Classification",
+      "chapter": "problem",
+      "title": "Classification predicts a category",
+      "body": [
+        "A different delivery task is to predict whether a parcel will be late. The target is a category such as late or on time, rather than a number of minutes.",
+        "Classification models learn boundaries or decision rules that separate categories using input features. Some tasks have two classes; others have many."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "Classification predicts a discrete class."
+      },
+      "changes": [
+        "+ Category target"
+      ],
+      "metrics": {
+        "features": 4,
+        "target": "Category",
+        "error": 0
+      },
+      "scene": {
+        "entities": {
+          "inputs": {
+            "type": "db",
+            "x": -10,
+            "y": 1.5,
+            "label": "Route data",
+            "color": "green"
+          },
+          "model": {
+            "type": "block",
+            "x": 2,
+            "y": -2,
+            "label": "Classifier",
+            "color": "violet",
+            "glyph": "brain"
+          },
+          "class": {
+            "type": "block",
+            "x": 8,
+            "y": 1.5,
+            "label": "Late / on time",
+            "color": "blue"
+          }
+        },
+        "links": {
+          "link1": {
+            "from": "inputs",
+            "to": "model",
+            "label": "input"
+          },
+          "link2": {
+            "from": "model",
+            "to": "class",
+            "label": "classifies"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Scores and probabilities",
+      "chapter": "technique",
+      "title": "A classifier may produce a score or class probabilities",
+      "body": [
+        "A binary classifier might estimate a 0.8 probability of a parcel arriving late. A threshold can convert that score into a decision, such as predict late when the probability is at least 0.5.",
+        "The threshold is a choice, not a law of nature. Raising it may reduce false alarms but miss more late parcels. The right threshold depends on the costs of different mistakes."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "A probability score and the final class decision are not the same thing."
+      },
+      "changes": [
+        "+ Score converted to decision"
+      ],
+      "metrics": {
+        "features": 4,
+        "target": "Category",
+        "error": 0
+      },
+      "scene": {
+        "entities": {
+          "model": {
+            "type": "block",
+            "x": -0.5,
+            "y": 0.5,
+            "label": "Classifier",
+            "color": "violet",
+            "glyph": "brain"
+          },
+          "score": {
+            "type": "block",
+            "x": 6.5,
+            "y": -9,
+            "label": "0.80",
+            "sub": "Late probability",
+            "color": "blue"
+          },
+          "decision": {
+            "type": "block",
+            "x": 6.5,
+            "y": 3,
+            "label": "Late",
+            "sub": "Threshold decision",
+            "color": "orange"
+          }
+        },
+        "links": {
+          "link1": {
+            "from": "model",
+            "to": "score",
+            "label": "outputs"
+          },
+          "link2": {
+            "from": "score",
+            "to": "decision",
+            "label": "threshold"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Mistakes differ",
+      "chapter": "insight",
+      "title": "False positives and false negatives have different consequences",
+      "body": [
+        "A false positive predicts late when the parcel is on time. A false negative predicts on time when the parcel is actually late. These errors may have different operational costs.",
+        "For example, a false negative might prevent a customer from receiving an early warning. A false positive may create unnecessary alerts. Evaluation should reflect the real cost of each error."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "Choose evaluation measures around the consequences of mistakes."
+      },
+      "changes": [
+        "+ Two error types"
+      ],
+      "metrics": {
+        "features": 4,
+        "target": "Category",
+        "error": 2
+      },
+      "scene": {
+        "entities": {
+          "actual": {
+            "type": "block",
+            "x": -5.5,
+            "y": -3,
+            "label": "Actual class",
+            "color": "green"
+          },
+          "prediction": {
+            "type": "block",
+            "x": 1,
+            "y": 0.5,
+            "label": "Prediction",
+            "color": "blue"
+          },
+          "errors": {
+            "type": "panel",
+            "x": 13.5,
+            "y": 14.5,
+            "lift": 0,
+            "title": "Possible errors",
+            "lines": [
+              "False positive",
+              "False negative"
+            ],
+            "color": "orange"
+          }
+        },
+        "links": {
+          "link1": {
+            "from": "actual",
+            "to": "prediction",
+            "label": "compare"
+          },
+          "link2": {
+            "from": "prediction",
+            "to": "errors",
+            "label": "inspect"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Pick the task",
+      "chapter": "recap",
+      "title": "The output tells you whether the task is regression or classification",
+      "body": [
+        "Use regression when the target is a numerical quantity such as price, time or demand. Use classification when the target is a category such as fraud or not fraud.",
+        "Then choose a suitable loss and evaluation measure. A model is only useful when its output matches the decision the real task requires."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "Regression estimates quantities; classification assigns categories."
+      },
+      "changes": [],
+      "metrics": {
+        "features": 4,
+        "target": "Number or category",
+        "error": 0
+      },
+      "scene": {
+        "entities": {
+          "regression": {
+            "type": "block",
+            "x": -7,
+            "y": 0,
+            "label": "Regression",
+            "sub": "Predict a number",
+            "color": "blue"
+          },
+          "classification": {
+            "type": "block",
+            "x": 7,
+            "y": 0,
+            "label": "Classification",
+            "sub": "Predict a class",
+            "color": "violet"
+          }
+        },
+        "links": {},
+        "flows": []
+      }
+    }
+  ]
+}

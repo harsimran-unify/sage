@@ -1,0 +1,576 @@
+{
+  "id": "training-evaluation-and-overfitting",
+  "title": "Training, Evaluation and Overfitting",
+  "summary": "Understand loss, data splits, metrics and the balance between fitting and generalizing.",
+  "minutes": 15,
+  "level": "intermediate",
+  "metrics": [
+    {
+      "key": "trainScore",
+      "label": "Training Score",
+      "fmt": "pct"
+    },
+    {
+      "key": "testScore",
+      "label": "Test Score",
+      "fmt": "pct"
+    },
+    {
+      "key": "complexity",
+      "label": "Complexity",
+      "fmt": "text"
+    }
+  ],
+  "goals": [
+    {
+      "text": "Explain a loss function",
+      "step": 1
+    },
+    {
+      "text": "Distinguish training, validation and test data",
+      "step": 3
+    },
+    {
+      "text": "Recognize overfitting and underfitting",
+      "step": 5
+    },
+    {
+      "text": "Explain regularization and model selection",
+      "step": 7
+    }
+  ],
+  "steps": [
+    {
+      "short": "A model makes errors",
+      "chapter": "setup",
+      "title": "Training needs a way to measure how wrong predictions are",
+      "body": [
+        "A model produces predictions, but training needs a signal that says how well those predictions match the targets. A loss function converts prediction errors into a numerical objective.",
+        "The learning procedure adjusts model parameters to reduce this objective. Different tasks use different losses because a wrong price estimate and a wrong class prediction are not measured in the same way."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "Loss gives training a measurable objective."
+      },
+      "changes": [
+        "+ Prediction errors"
+      ],
+      "metrics": {
+        "trainScore": 0,
+        "testScore": 0,
+        "complexity": "Unknown"
+      },
+      "scene": {
+        "entities": {
+          "data": {
+            "type": "db",
+            "x": 1,
+            "y": -2,
+            "label": "Examples",
+            "color": "green"
+          },
+          "model": {
+            "type": "block",
+            "x": 2,
+            "y": 5,
+            "label": "Model",
+            "color": "violet",
+            "glyph": "brain"
+          },
+          "loss": {
+            "type": "block",
+            "x": 10.5,
+            "y": -3.5,
+            "label": "Loss",
+            "sub": "Error measure",
+            "color": "orange"
+          }
+        },
+        "links": {
+          "link1": {
+            "from": "data",
+            "to": "model",
+            "label": "input"
+          },
+          "link2": {
+            "from": "model",
+            "to": "loss",
+            "label": "evaluate"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Minimize loss",
+      "chapter": "problem",
+      "title": "Optimization searches for parameters with lower loss",
+      "body": [
+        "For a model with adjustable parameters, optimization repeatedly evaluates the objective and changes those parameters. Gradient-based methods use derivatives of the loss to choose update directions when those derivatives are available.",
+        "A lower training loss means the model fits the training objective better. It does not guarantee better performance on data from the real world."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "Optimization reduces the chosen training objective, not every possible kind of error."
+      },
+      "changes": [
+        "+ Parameter updates"
+      ],
+      "metrics": {
+        "trainScore": 70,
+        "testScore": 0,
+        "complexity": "Growing"
+      },
+      "scene": {
+        "entities": {
+          "loss": {
+            "type": "block",
+            "x": -7.5,
+            "y": 0,
+            "label": "Loss",
+            "color": "orange"
+          },
+          "optimizer": {
+            "type": "block",
+            "x": 0.5,
+            "y": 0,
+            "label": "Optimizer",
+            "color": "violet",
+            "glyph": "gear"
+          },
+          "params": {
+            "type": "block",
+            "x": 9,
+            "y": 0,
+            "label": "Parameters",
+            "color": "blue"
+          }
+        },
+        "links": {
+          "link1": {
+            "from": "loss",
+            "to": "optimizer",
+            "label": "gradient"
+          },
+          "link2": {
+            "from": "optimizer",
+            "to": "params",
+            "label": "update"
+          }
+        },
+        "flows": [
+          {
+            "route": [
+              "link1",
+              "link2"
+            ],
+            "rate": 0.5,
+            "kind": "msg"
+          }
+        ]
+      }
+    },
+    {
+      "short": "Split the data",
+      "chapter": "technique",
+      "title": "Separate data so evaluation is not contaminated by training",
+      "body": [
+        "A common workflow divides available data into training, validation and test sets. Training data fits model parameters. Validation data supports model and hyperparameter choices. Test data is held back for a final evaluation.",
+        "The split must reflect the problem. Time-dependent data often needs chronological splitting, while related records may need grouping to prevent near-duplicates leaking across sets."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "The test set should not guide repeated model tuning."
+      },
+      "changes": [
+        "+ Training / validation / test sets"
+      ],
+      "metrics": {
+        "trainScore": 90,
+        "testScore": 0,
+        "complexity": "Selected"
+      },
+      "scene": {
+        "entities": {
+          "training": {
+            "type": "db",
+            "x": -8,
+            "y": 0,
+            "label": "Training",
+            "color": "green"
+          },
+          "validation": {
+            "type": "db",
+            "x": 0.5,
+            "y": 0,
+            "label": "Validation",
+            "color": "blue"
+          },
+          "test": {
+            "type": "db",
+            "x": 8,
+            "y": 0,
+            "label": "Test",
+            "color": "orange"
+          }
+        },
+        "links": {},
+        "flows": []
+      }
+    },
+    {
+      "short": "Choose a metric",
+      "chapter": "solution",
+      "title": "Evaluation metrics describe different kinds of model performance",
+      "body": [
+        "For regression, mean absolute error reports the average absolute prediction gap in the target's units. For classification, precision measures how many predicted positives are truly positive, while recall measures how many actual positives are found.",
+        "Accuracy can be misleading when classes are imbalanced. Select metrics based on the task and the consequences of false positives, false negatives or large numerical errors."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "A metric is useful only when it reflects what matters in the application."
+      },
+      "changes": [
+        "+ Task-specific metrics"
+      ],
+      "metrics": {
+        "trainScore": 90,
+        "testScore": 84,
+        "complexity": "Measured"
+      },
+      "scene": {
+        "entities": {
+          "predictions": {
+            "type": "block",
+            "x": -9.5,
+            "y": 1.5,
+            "label": "Predictions",
+            "color": "blue"
+          },
+          "metrics": {
+            "type": "block",
+            "x": 2.5,
+            "y": -2,
+            "label": "Metrics",
+            "sub": "MAE / precision / recall",
+            "color": "violet"
+          },
+          "decision": {
+            "type": "block",
+            "x": 7.5,
+            "y": 1.5,
+            "label": "Assessment",
+            "color": "green"
+          }
+        },
+        "links": {
+          "link1": {
+            "from": "predictions",
+            "to": "metrics",
+            "label": "measure"
+          },
+          "link2": {
+            "from": "metrics",
+            "to": "decision",
+            "label": "inform"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Underfit or overfit",
+      "chapter": "problem",
+      "title": "Training and test performance reveal different failure patterns",
+      "body": [
+        "Underfitting occurs when a model is too simple or poorly trained to capture useful structure, so it performs poorly even on training data. Overfitting occurs when it fits training details that do not transfer to new examples.",
+        "A large gap between strong training performance and weaker validation performance is a warning sign of overfitting. Both patterns require diagnosis rather than blindly increasing model complexity."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "Compare training and validation results to diagnose fit."
+      },
+      "changes": [
+        "+ Underfitting and overfitting"
+      ],
+      "metrics": {
+        "trainScore": 99,
+        "testScore": 68,
+        "complexity": "Too high"
+      },
+      "scene": {
+        "entities": {
+          "underfit": {
+            "type": "block",
+            "x": -8,
+            "y": 0,
+            "label": "Underfit",
+            "sub": "Poor train / test",
+            "color": "orange"
+          },
+          "good": {
+            "type": "block",
+            "x": 0,
+            "y": 0,
+            "label": "Balanced",
+            "sub": "Similar strong scores",
+            "color": "green"
+          },
+          "overfit": {
+            "type": "block",
+            "x": 8,
+            "y": 0,
+            "label": "Overfit",
+            "sub": "Train >> test",
+            "color": "red"
+          }
+        },
+        "links": {},
+        "flows": []
+      }
+    },
+    {
+      "short": "Regularization",
+      "chapter": "technique",
+      "title": "Regularization discourages unnecessarily complex models",
+      "body": [
+        "Regularization adds a penalty to the training objective or otherwise constrains model complexity. For example, L1 and L2 penalties discourage large coefficients in linear models, though they do so in different ways.",
+        "The aim is not to make a model as simple as possible. It is to find a level of complexity that captures useful structure without fitting noise."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "Regularization trades some training fit for potentially better generalization."
+      },
+      "changes": [
+        "+ Complexity penalty"
+      ],
+      "metrics": {
+        "trainScore": 92,
+        "testScore": 86,
+        "complexity": "Controlled"
+      },
+      "scene": {
+        "entities": {
+          "fit": {
+            "type": "block",
+            "x": -10.5,
+            "y": 4,
+            "label": "Data fit",
+            "color": "blue"
+          },
+          "penalty": {
+            "type": "block",
+            "x": 1.5,
+            "y": -2.5,
+            "label": "Penalty",
+            "sub": "Limit complexity",
+            "color": "orange"
+          },
+          "objective": {
+            "type": "block",
+            "x": 6.5,
+            "y": 1,
+            "label": "Objective",
+            "sub": "Fit + penalty",
+            "color": "violet"
+          }
+        },
+        "links": {
+          "link1": {
+            "from": "fit",
+            "to": "objective",
+            "label": "combine"
+          },
+          "link2": {
+            "from": "penalty",
+            "to": "objective",
+            "label": "combine"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Tune carefully",
+      "chapter": "insight",
+      "title": "Use validation data to choose settings without repeatedly using the test set",
+      "body": [
+        "Hyperparameters control aspects of learning, such as tree depth, regularization strength or learning rate. Try candidate settings and compare their validation performance using a consistent procedure.",
+        "Repeatedly choosing settings based on the test set leaks information from that set into model development. Keep the test set for a final estimate after decisions are complete."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "Validation guides choices; the test set checks the final choice."
+      },
+      "changes": [
+        "+ Hyperparameter selection"
+      ],
+      "metrics": {
+        "trainScore": 92,
+        "testScore": 86,
+        "complexity": "Selected"
+      },
+      "scene": {
+        "entities": {
+          "candidates": {
+            "type": "block",
+            "x": -10,
+            "y": 1.5,
+            "label": "Candidates",
+            "sub": "Different settings",
+            "color": "blue"
+          },
+          "validation": {
+            "type": "db",
+            "x": 1.5,
+            "y": -1.5,
+            "label": "Validation",
+            "color": "green"
+          },
+          "choice": {
+            "type": "block",
+            "x": 8,
+            "y": 1.5,
+            "label": "Selected model",
+            "color": "violet"
+          }
+        },
+        "links": {
+          "link1": {
+            "from": "candidates",
+            "to": "validation",
+            "label": "compare"
+          },
+          "link2": {
+            "from": "validation",
+            "to": "choice",
+            "label": "select"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Final test",
+      "chapter": "solution",
+      "title": "A held-out test set estimates performance on unseen data",
+      "body": [
+        "After selecting the model and settings, evaluate once on the held-out test set. This gives an estimate of performance on data not used for fitting or model selection, assuming the test data represents the intended use conditions.",
+        "A test score is not a guarantee. Real-world data can shift, and production systems need monitoring for changes in inputs, outcomes and performance."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "A clean test set provides evidence, not a promise about the future."
+      },
+      "changes": [
+        "+ Final held-out evaluation"
+      ],
+      "metrics": {
+        "trainScore": 92,
+        "testScore": 86,
+        "complexity": "Generalizes"
+      },
+      "scene": {
+        "entities": {
+          "model": {
+            "type": "block",
+            "x": -5.5,
+            "y": -3,
+            "label": "Final model",
+            "color": "violet"
+          },
+          "test": {
+            "type": "db",
+            "x": 1,
+            "y": 0.5,
+            "label": "Held-out test",
+            "color": "orange"
+          },
+          "report": {
+            "type": "panel",
+            "x": 11.5,
+            "y": 12.5,
+            "lift": 0,
+            "title": "Evaluation",
+            "lines": [
+              "Unseen examples",
+              "Estimated performance"
+            ],
+            "color": "green"
+          }
+        },
+        "links": {
+          "link1": {
+            "from": "model",
+            "to": "test",
+            "label": "evaluate"
+          },
+          "link2": {
+            "from": "test",
+            "to": "report",
+            "label": "summarize"
+          }
+        },
+        "flows": []
+      }
+    },
+    {
+      "short": "Generalization first",
+      "chapter": "recap",
+      "title": "A good model balances fit with performance on unseen data",
+      "body": [
+        "Training minimizes a chosen loss, validation supports model selection, and a held-out test set estimates final performance. Metrics should match the task and the cost of mistakes.",
+        "Underfitting and overfitting are different failures. Regularization, sensible model complexity and careful data splitting help build models that generalize beyond the training examples."
+      ],
+      "callout": {
+        "kind": "insight",
+        "text": "The real objective is reliable performance on future data."
+      },
+      "changes": [],
+      "metrics": {
+        "trainScore": 92,
+        "testScore": 86,
+        "complexity": "Balanced"
+      },
+      "scene": {
+        "entities": {
+          "training": {
+            "type": "db",
+            "x": -5,
+            "y": -3,
+            "label": "Training",
+            "color": "blue"
+          },
+          "model": {
+            "type": "block",
+            "x": -0.5,
+            "y": 0,
+            "label": "Model",
+            "color": "violet",
+            "glyph": "brain"
+          },
+          "future": {
+            "type": "block",
+            "x": 8.5,
+            "y": -0.5,
+            "label": "Future data",
+            "color": "green"
+          }
+        },
+        "links": {
+          "link1": {
+            "from": "training",
+            "to": "model",
+            "label": "fit"
+          },
+          "link2": {
+            "from": "model",
+            "to": "future",
+            "label": "generalize"
+          }
+        },
+        "flows": []
+      }
+    }
+  ]
+}
