@@ -5,7 +5,7 @@ test.describe('Sage', () => {
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(e.message));
     await page.goto('/');
-    await expect(page.locator('.atlas-map')).toBeVisible();
+    await expect(page.locator('.bento')).toBeVisible();
     const cards = page.locator('.topic-card');
     expect(await cards.count()).toBeGreaterThan(0);
     await cards.first().click();
@@ -59,7 +59,7 @@ test.describe('Sage', () => {
   test('mobile atlas does not overflow', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/');
-    await expect(page.locator('.atlas-tile').first()).toBeVisible();
+    await expect(page.locator('.bento-panel').first()).toBeVisible();
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(overflow).toBeLessThanOrEqual(2);
   });

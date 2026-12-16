@@ -63,9 +63,9 @@ content/topics/<slug>/
 
 Classification is open vocabulary, defined in **`content/taxonomy.json`** — adding a territory or area never touches `src/`:
 
-- `territory` (required, kebab-case): which big map blob the topic joins. Current ids: `technology`, `linguistics`, `humanities`, `general`.
-- `area` (optional, kebab-case): a labeled sub-region inside the territory. When a territory's topics declare two or more distinct areas, each area draws a dashed ring with a title pill on the Atlas map, and the topic list groups cards under the area name. Example: `"territory": "technology", "area": "ai"` puts Machine Learning inside a dashed **AI** ring in Technology.
-- Topics **without** an `area` sit unlabeled near the territory's label — a territory needs no areas at all.
+- `territory` (required, kebab-case): which bento panel the topic joins. Current ids: `technology`, `linguistics`, `humanities`, `general`.
+- `area` (optional, kebab-case): a labeled group inside the territory's panel. Cards of the same `area` render under an **area sub-header** (e.g. `"territory": "technology", "area": "ai"` groups Machine Learning under **AI** inside Technology).
+- Topics **without** an `area` sit directly under the panel heading — a territory needs no areas at all.
 - An unknown `territory`/`area` id still renders (title-cased, auto-colored) and `npm run validate` warns, so a typo can never block content. Add the id to `content/taxonomy.json` to control its title, color and blurb; territory array order is the map's display order.
 - `domain` is **not** classification: it picks the motion temperament and stage skin (`system-design`, `philosophy`, `language`, `general` — see `docs/ANIMATION.md`). Use `general` unless the lesson scenes are genuinely system-shaped, philosophy-quiet, or language-quiet.
 

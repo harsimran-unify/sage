@@ -85,7 +85,7 @@ Rules:
 - `id` = lowercase-kebab-case slug, same as the folder and the `<slug>` placeholder.
 - `title`, `subtitle` required. `subtitle` is one sentence.
 - `territory` (required, kebab-case) is the Atlas classification: which big map territory the topic joins. Use an id the user's brief names (today: `technology`, `linguistics`, `humanities`, `general`) or a new kebab-case id if the brief asks for a new territory — unknown ids render title-cased and the user adds them to `content/taxonomy.json` afterwards.
-- `area` (optional, kebab-case) is a sub-region inside the territory (e.g. `ai` under `technology`); the Atlas draws a labeled ring around same-area topics when a territory has several.
+- `area` (optional, kebab-case) is a labeled group inside the territory (e.g. `ai` under `technology`); the Atlas groups same-area topics under a shared sub-header inside the territory's panel.
 - `domain` MUST still be one of: `system-design`, `language`, `philosophy`, `general` — but it is **not** classification; it picks the animation temperament. Default to `general` unless the brief says the scenes are system-shaped (use `system-design`) or quiet like philosophy/language.
 - `accent`: one of `sand | green | violet | orange | blue | teal | rose | olive | slate | red | amber | gray` or a hex string.
 - `icon`: one of `server, database, globe, bolt, lock, book, quote, idea, people, arrow, check, clock, search, chat, scale, leaf, gear, spark, waves, inbox, route, heart, brain`.

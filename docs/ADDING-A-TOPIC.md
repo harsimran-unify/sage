@@ -124,7 +124,7 @@ If you need a slower step-by-step review, capture transition frames at ~120, 260
 Classification is **open vocabulary** defined in `content/taxonomy.json` — never in code. A topic.json sets:
 
 - `"territory"` (required, kebab-case): the big Atlas blob it joins. Current ids: `technology`, `linguistics`, `humanities`, `general`. The territory array's order in the file is the map's display order.
-- `"area"` (optional, kebab-case): a labeled sub-region inside the territory. When a territory holds two or more areas, each draws a **dashed ring with a title pill** on the map and an **area sub-header** in the list below (e.g. Machine Learning → `technology` + `area: ai`). Topics without an `area` sit unlabeled near the territory's label.
+- `"area"` (optional, kebab-case): a labeled group inside the territory. Each area renders an **area sub-header** inside the territory's bento panel, grouping its topic cards (e.g. Machine Learning → `technology` + `area: ai`). Topics without an `area` sit directly under the panel heading.
 - `"domain"` (required) is **not** classification — it picks the motion temperament (`system-design | philosophy | language | general`, see `docs/ANIMATION.md`). Default to `general` for a new topic unless its scenes are genuinely system-shaped or philosophy/language-quiet.
 
 Unknown `territory`/`area` ids still render (title-cased, auto color) and `npm run validate` warns — a typo or a brand-new territory never blocks content. To define one properly, add a block to `content/taxonomy.json`:
@@ -382,7 +382,7 @@ Run the dev server at 4173 and `npm run screenshots`, then inspect `screenshots/
 
 Per topic:
 
-- [ ] Atlas shows a new topic blob inside the right territory (inside its area ring if it has one); label and progress render; mobile tile groups under the right area head.
+- [ ] Atlas shows the new topic card inside the right territory panel (under its area sub-header if it has one); progress renders; mobile stacks the panel with the card inside.
 - [ ] Topic page lists modules in order, correct lesson counts/minutes; Continue/Start works.
 - [ ] First lesson: stage fits, entities are large enough to read, no labels outside the stage, HUD chips fit in the header, dock card (if any) sits bottom-right and does not cover content.
 - [ ] Walk several transitions: the stage fills with the current step's content (no blank future slots); when content grows, the camera makes room smoothly before the new node/link is prominent; small value changes do not move the camera; links are straight or clearly 90° routed, with arrowheads; focus glow lands on the changed thing; no labels over card text.
