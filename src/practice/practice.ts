@@ -153,7 +153,6 @@ function renderQuiz(host: HTMLElement, topicSlug: string, quiz: Quiz): void {
   });
 
   result?.querySelector('[data-retry]')?.addEventListener('click', () => renderQuiz(host, topicSlug, quiz));
-  if (!quiz.questions.length) return;
 }
 
 function gaugeRow(
@@ -191,7 +190,7 @@ function renderIncident(host: HTMLElement, topicSlug: string, ex: Incident): voi
           <div class="incident-options">${ex.options
             .map((o, i) => `<button class="incident-opt" type="button" data-opt="${i}"><b>${String.fromCharCode(65 + i)}</b> ${escapeHtml(o.text)}</button>`)
             .join('')}</div>
-          <div class="incident-feedback" hidden></div>
+          <div class="incident-feedback" role="status" aria-live="polite" hidden></div>
           <div class="incident-actions"><button class="btn btn--ghost" type="button" data-reset hidden>Try another</button></div>
         </aside>
       </div>
@@ -200,6 +199,7 @@ function renderIncident(host: HTMLElement, topicSlug: string, ex: Incident): voi
   const canvas = host.querySelector<HTMLElement>('#practice-stage');
   if (!canvas) return;
   const stage = new SceneStage(canvas);
+  stage.setMotionProfile(getTopic(topicSlug)?.topic.domain ?? 'system-design');
   stage.frame([ex.start.scene, ...ex.options.map((o) => o.scene)]);
   stage.goTo(ex.start.scene);
   let firstPick = true;
@@ -257,7 +257,7 @@ function renderSpot(host: HTMLElement, topicSlug: string, ex: Spot): void {
           ${ex.brief.map((p) => `<p>${escapeHtml(p)}</p>`).join('')}
           <h3>${escapeHtml(ex.ask)}</h3>
           <div class="spot-status"><span data-found>0</span> / ${Object.values(ex.targets).filter((t) => t.right).length} found</div>
-          <div class="incident-feedback" hidden></div>
+          <div class="incident-feedback" role="status" aria-live="polite" hidden></div>
           <div class="incident-actions"><button class="btn btn--ghost" type="button" data-reset hidden>Try again</button></div>
         </aside>
       </div>
@@ -266,6 +266,7 @@ function renderSpot(host: HTMLElement, topicSlug: string, ex: Spot): void {
   const canvas = host.querySelector<HTMLElement>('#practice-stage');
   if (!canvas) return;
   const stage = new SceneStage(canvas);
+  stage.setMotionProfile(getTopic(topicSlug)?.topic.domain ?? 'system-design');
   stage.frame([ex.start]);
   stage.goTo(ex.start);
 

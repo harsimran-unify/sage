@@ -29,7 +29,7 @@ If the user wants **another AI** to draft a topic's content, hand them **`docs/A
 - Keep each lesson compact (roughly `-12..12` grid units): the camera frames the current step and smoothly refits when content grows; wide maps shrink text.
 - Connectors draw straight when the direct line is clear; only a blocked line or explicit `via` waypoints gets a 90° route on the isometric grid. Put linked nodes on a shared x or y when you want a straight iso-axis link; there is no auto-bow.
 - Animation follows `docs/ANIMATION.md`: traffic only on system-design `problem`/`solution`/`technique`; philosophy/language are quiet; recaps are settled and quieter than the peak. When a step adds content outside the current frame, the camera makes room first and new nodes/links arrive after it.
-- `"motion": {focus, quiet, traffic, camera}` on a **step** is the only motion override surface; `"dock": "br"` on a standalone card pins it bottom-right (the camera reserves that strip only on steps that have the card).
+- `"motion": {focus, quiet, traffic}` on a **step** is the only motion override surface; `"dock": "br"` on a standalone card pins it bottom-right (the camera reserves that strip only on steps that have the card). Motion temperament is per-domain (profiles in `docs/ANIMATION.md`); semantic verbs are entity `teleport: true` and flow `burst: true`.
 - The Atlas is two-level: `topic.domain` maps to a discipline (language → Linguistics, system-design → Technology, philosophy → Humanities); a custom `discipline` object creates a new territory.
 - Every link/flow/see link resolves.
 - Original prose only. Edit only your new topic folder; don't modify `src/`, `scripts/`, or other topics to make one topic work.

@@ -831,7 +831,8 @@
               "cd"
             ],
             "rate": 0.8,
-            "kind": "heavy"
+            "kind": "heavy",
+            "burst": true
           }
         ]
       }

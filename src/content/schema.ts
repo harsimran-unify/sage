@@ -85,6 +85,10 @@ export const EntitySchema = z
     shape: z.enum(['round', 'paper', 'tape', 'plain']).optional(),
     /** Pin a card/panel to a fixed corner of the stage instead of the world. */
     dock: z.enum(['tr', 'br', 'tl', 'bl']).optional(),
+    /** Semantic verb: instead of sliding to a new position, this entity fades
+     * out where it stood and re-appears at its new coordinates — for thought
+     * experiments where "the same thing, elsewhere" is the point. */
+    teleport: z.boolean().optional(),
   })
   .passthrough();
 
@@ -112,6 +116,9 @@ export const FlowSchema = z
     pick: z.enum(['rr', 'weights']).optional(),
     weights: z.array(z.number()).optional(),
     hold: z.number().optional(),
+    /** Semantic verb: a request flood — packets arrive back-to-back as the
+     * spawn gate opens (stampede, cache expiry), then settle to `rate`. */
+    burst: z.boolean().optional(),
   })
   .passthrough();
 
@@ -136,8 +143,6 @@ export const MotionSchema = z
     quiet: z.boolean().optional(),
     /** Force packet traffic on for this step (e.g. a language dialogue). */
     traffic: z.boolean().optional(),
-    /** Accepted for compatibility; every step already refits to its own content. */
-    camera: z.enum(['lesson', 'fit']).optional(),
   })
   .optional();
 

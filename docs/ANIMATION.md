@@ -19,6 +19,31 @@ The animation is not decoration; it is how a step teaches. Every step should hav
 
 Entities keep their coordinates between steps by default — a step that only changes values or labels is position-frozen. When a step adds or removes an entity, `npm run layout:lesson` reflows the few neighbours that must shift **in that step**, so the new node arrives into a gap the diagram visibly makes for it, not into a slot you pre-reserved. Reflow moves are bounded (existing entities ≤3.5 grid units, new arrivals ≤6) and animate as part of the step's motion. The camera only reserves space for the current step — never for future nodes — and refits as content grows, preferring to keep the previous centre. Docked cards reserve a bottom strip only on steps that contain them, so they never cover the diagram.
 
+## Motion profiles
+
+One vocabulary, per-domain temperament. The table above is the **technology** profile (the baseline). The engine picks a profile from the topic's domain and multiplies chapter pacing on top. For *why* each domain's motion is shaped this way — and the playbook for new domains — see `docs/MOTION-DOMAINS.md`.
+
+| Profile | Domain | Temperament |
+|---|---|---|
+| technology | `system-design` | baseline — snappy exits (200 ms ease-in), back-overshoot entrances, 45 ms stagger, distance-scaled camera |
+| humanities | `philosophy` | contemplative — 560 ms entrances with no overshoot, 95 ms stagger, unhurried camera, gentle ease-in-out exits; **authored** `focus` dims the rest of the scene to 45% (spotlight reading) |
+| linguistics | `language` | quick and soft — 320 ms entrances, 60 ms stagger, small precise camera hops, and the focused entity's halo breathes while it holds focus (pure CSS, no rAF cost) |
+
+Chapter pacing multiplies the profile: `problem` runs ~15% quicker and tighter, `insight` breathes (2.2× stagger, 15% slower camera, a ~140 ms beat before new content enters), `tradeoff` weighs slightly. Custom domains fall back to the technology profile.
+
+Arrival is also per **type**: people walk in along the ground axis, stacks build upward, cards/panels unfold in place, terms pop, db lands with a write-pulse (one halo breathe), everything else drops in from above. Exits stay uniform — leaving is leaving.
+
+## Semantic verbs
+
+Two verbs let content state intent the engine cannot infer from geometry:
+
+- **`teleport`** (entity flag): instead of sliding to a new position, the entity fades out where it stood and re-enters at its new coordinates. For moments where "the same thing, elsewhere" is the point — role promotions, copied persons. Staging a true teleport in the *Teleporter* lesson would look like: same `people` id in both steps, its step-5 coordinates beyond the machine, `"teleport": true` on the step-5 spec — the vanish/reappear *is* the philosophical question.
+- **`burst`** (flow flag): the spawn gate opens onto a flood — two packets immediately, the third right behind, all 35% faster, then `rate` takes over. Live example: the stampede in *caching* step 8 ("One key expires at noon"), where the heavy `app→cache→db` miss route bursts.
+
+```json
+"flows": [{ "route": ["ac", "cd"], "rate": 0.8, "kind": "heavy", "burst": true }]
+```
+
 ## Chapter default choreography
 
 | Chapter | What should animate |
@@ -41,15 +66,13 @@ A step can override the defaults without adding prose:
 "motion": {
   "focus": ["cache", "db"],
   "quiet": true,
-  "traffic": false,
-  "camera": "fit"
+  "traffic": false
 }
 ```
 
 - `focus`: entity ids to spotlight. If omitted, newly added/changed entities glow automatically.
 - `quiet`: suppress packets for this step.
 - `traffic`: force traffic on for one step (e.g. a dialogue exchange).
-- `camera: "fit"`: accepted for compatibility; every step already frames its own content and refits smoothly when that content grows.
 
 Docked cards: put `"dock": "br"` on a standalone `card`/`panel` (no links) to pin it to the stage’s bottom-right corner. It stays fixed while the world animates behind it.
 
@@ -63,6 +86,8 @@ Layout is a tool pass, not hand placement:
 - `npm run validate` warns on overlaps, crowds (<10px), sparse layouts (<25% fill with 3+ bodies) and strays (>300px from the nearest diagram body; cards excluded) — clear those warnings before you finish a lesson.
 
 ## Per-topic direction
+
+The motion profiles (above) are the engine side of these rules; this section is the authoring intent they encode.
 
 **System Design** — the diagram is an instrument panel. New servers, caches, queues and replicas enter; changed CPU/tags glow; requests move along links only where the current claim is about traffic. Never animate five new things at once. Failure steps should make one node/tag change, not rearrange the system.
 

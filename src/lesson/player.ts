@@ -43,12 +43,11 @@ export class LessonPlayer {
   private keyHandler: (e: KeyboardEvent) => void;
   private hudValues = new Map<string, string | number | null>();
   private hudRafs = new Map<string, number>();
-  private hudFrame = 0;
   private destroyed = false;
   private stageHost: HTMLElement | null = null;
   private onReduced: (() => void) | null = null;
-  private onSettle: (() => void) | null = null;
   private chromeTimers = new Map<HTMLElement, number>();
+  private showRafs = new Map<HTMLElement, number>();
   private swapTimer: number | null = null;
   private trafficOn = false;
 
@@ -81,8 +80,12 @@ export class LessonPlayer {
         e.preventDefault();
         this.togglePause();
       } else if (e.key === 'r' || e.key === 'R') {
+        // Leave browser shortcuts (Ctrl/Cmd+R reload) alone.
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
         this.stage?.replay();
       } else if (e.key === '0') {
+        // Ctrl/Cmd+0 is the browser's zoom reset — not ours.
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
         this.stage?.fit();
       }
     };
@@ -92,24 +95,27 @@ export class LessonPlayer {
   setStep(step: number): void {
     if (this.destroyed) return;
     const next = Math.max(0, Math.min(step - 1, this.lesson.steps.length - 1));
-    const changed = next !== this.step;
+    // Same step (e.g. clicking the current timeline dot): nothing to do —
+    // re-running update would re-announce, re-flash the HUD and replay
+    // focus glows for identical content.
+    if (next === this.step) return;
     this.step = next;
     this.update(false);
-    if (changed) history.replaceState(null, '', lessonHash(this.topic.id, this.lesson.id, next + 1));
+    history.replaceState(null, '', lessonHash(this.topic.id, this.lesson.id, next + 1));
   }
 
   destroy(): void {
     this.destroyed = true;
     window.removeEventListener('keydown', this.keyHandler);
-    if (this.onSettle) this.host.removeEventListener('sagestage:settle', this.onSettle);
     if (this.onReduced && this.stageHost) this.stageHost.removeEventListener('sagestage:reduced', this.onReduced);
     this.stage?.destroy();
     this.stage = null;
-    if (this.hudFrame) cancelAnimationFrame(this.hudFrame);
     for (const id of this.hudRafs.values()) cancelAnimationFrame(id);
     this.hudRafs.clear();
     for (const t of this.chromeTimers.values()) clearTimeout(t);
     this.chromeTimers.clear();
+    for (const id of this.showRafs.values()) cancelAnimationFrame(id);
+    this.showRafs.clear();
     if (this.swapTimer !== null) clearTimeout(this.swapTimer);
     this.swapTimer = null;
   }
@@ -215,15 +221,17 @@ export class LessonPlayer {
     const stageHost = this.host.querySelector<HTMLElement>('#stage');
     if (!stageHost) throw new Error('Missing stage');
     this.stage = new SceneStage(stageHost);
+    // Per-domain motion profile + discipline skin (halo color, grid weight).
+    this.stage.setMotionProfile(this.topic.domain);
     this.stage.frame(this.lesson.steps.map((s) => s.scene));
     this.stageHost = stageHost;
-    this.onSettle = () => {
-      this.host.querySelector('.stage-card')?.classList.remove('is-settling');
-    };
-    this.host.addEventListener('sagestage:settle', this.onSettle);
     // The stage announces reduced-motion flips; re-sync so the pause/legend
-    // controls follow the live media query.
-    this.onReduced = () => this.syncTrafficControls(this.trafficOn);
+    // controls follow the live media query (the pause label too — the engine
+    // force-pauses on reduce-ON and restores on reduce-OFF).
+    this.onReduced = () => {
+      this.syncTrafficControls(this.trafficOn);
+      this.syncPauseButton();
+    };
     stageHost.addEventListener('sagestage:reduced', this.onReduced);
 
     this.host.querySelector('[data-tool="replay"]')?.addEventListener('click', () => this.stage?.replay());
@@ -252,9 +260,8 @@ export class LessonPlayer {
     const trafficOn = !!traffic && !step.motion?.quiet;
     this.stage?.setTraffic(trafficOn);
     this.syncTrafficControls(trafficOn);
-    this.stage?.goTo(step.scene, { instant: initial, focus: step.motion?.focus, camera: step.motion?.camera, stepIndex: this.step });
+    this.stage?.goTo(step.scene, { instant: initial, focus: step.motion?.focus, chapter: step.chapter, stepIndex: this.step });
     this.host.querySelector('.scene-svg')?.setAttribute('aria-label', `Diagram: ${step.title}`);
-    this.host.querySelector('.stage-card')?.classList.add('is-settling');
     hostTitle(`${this.lesson.title} · ${this.topic.title} · Sage`);
 
     if (initial) {
@@ -329,7 +336,7 @@ export class LessonPlayer {
           ? `<div class="changes"><div class="changes__head">What changed</div><ul>${step.changes
               .map((c) => {
                 const sign = c.trim()[0];
-                const cls = sign === '+' ? 'add' : sign === '~' || sign === '-' ? 'mod' : 'mod';
+                const cls = sign === '+' ? 'add' : 'mod';
                 return `<li class="chg chg--${cls}"><b>${escapeHtml(sign)}</b><span>${escapeHtml(c.trim().slice(1).trim())}</span></li>`;
               })
               .join('')}</ul></div>`
@@ -574,9 +581,15 @@ export class LessonPlayer {
     }
     if (!el.hidden && el.classList.contains('is-shown')) return;
     el.hidden = false;
-    requestAnimationFrame(() => {
-      if (!this.destroyed) el.classList.add('is-shown');
-    });
+    const prev = this.showRafs.get(el);
+    if (prev !== undefined) cancelAnimationFrame(prev);
+    this.showRafs.set(
+      el,
+      requestAnimationFrame(() => {
+        this.showRafs.delete(el);
+        if (!this.destroyed) el.classList.add('is-shown');
+      }),
+    );
   }
 
   /** hide: drop .is-shown, then hidden after ~180ms (CSS transition contract). */
@@ -585,6 +598,13 @@ export class LessonPlayer {
     if (t !== undefined) {
       clearTimeout(t);
       this.chromeTimers.delete(el);
+    }
+    // Cancel a pending show-rAF so a same-frame show→hide cannot re-add
+    // .is-shown after the hide started.
+    const s = this.showRafs.get(el);
+    if (s !== undefined) {
+      cancelAnimationFrame(s);
+      this.showRafs.delete(el);
     }
     if (el.hidden) return;
     el.classList.remove('is-shown');

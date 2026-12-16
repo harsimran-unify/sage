@@ -260,7 +260,7 @@ Full schemas: `src/content/schema.ts`. The important constraints:
 - `body`: 1–2 paragraphs, 40–90 words total. Inline HTML allowed: `<b>`, `<em>`, `<code>`, `<span class="term">`. Nothing else.
 - `callout`: `{kind: tip|insight|warn|next, text}` — most steps, one sentence or two.
 - `changes`: optional 0–4 strings starting `+`, `~`, or `−`/`-`. This is the on-screen diff of the diagram.
-- `motion`: optional `{focus, quiet, traffic, camera}` — see §6.
+- `motion`: optional `{focus, quiet, traffic}` — see §6. Motion temperament comes from the topic's domain profile (`docs/ANIMATION.md` § Motion profiles; the research rationale lives in `docs/MOTION-DOMAINS.md`); entities can also declare `teleport: true` and flows `burst: true` (semantic verbs).
 - `metrics`: values for every key; numbers or authored strings (`"—"`, `"yes"`, `"3 / 3"`).
 - `scene`: `{entities, links, flows}` — see §5.
 

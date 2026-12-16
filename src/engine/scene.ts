@@ -34,6 +34,59 @@ const EASE = {
   outQuart: (t: number) => 1 - Math.pow(1 - t, 4),
 };
 
+/** Per-domain motion profiles: one vocabulary, different temperaments. The
+ * numbers are the technology baseline; philosophy slows everything down and
+ * settles without overshoot; language is quick and soft. A step's chapter
+ * multiplies pacing on top (PACING), and motion.focus can dim the rest of the
+ * scene (dimOthers) instead of only glowing the spotlight. */
+interface MotionProfile {
+  exit: number;
+  exitEase: (t: number) => number;
+  enter: number;
+  enterTransform: number;
+  enterEase: (t: number) => number;
+  enterSettleEase: (t: number) => number;
+  stagger: number;
+  draw: number;
+  move: number;
+  cameraFloor: number;
+  cameraSpan: number;
+  cameraLeadK: number;
+  /** Opacity for non-focused entities when a step authors motion.focus. */
+  dimOthers: number;
+}
+
+const PROFILES: Record<string, MotionProfile> = {
+  'system-design': {
+    exit: 200, exitEase: EASE.in, enter: 380, enterTransform: 420,
+    enterEase: EASE.out, enterSettleEase: EASE.back, stagger: 45, draw: 380, move: 520,
+    cameraFloor: 280, cameraSpan: 240, cameraLeadK: 0.58, dimOthers: 1,
+  },
+  philosophy: {
+    exit: 420, exitEase: EASE.inOut, enter: 560, enterTransform: 560,
+    enterEase: EASE.out, enterSettleEase: EASE.out, stagger: 95, draw: 520, move: 760,
+    cameraFloor: 380, cameraSpan: 300, cameraLeadK: 0.6, dimOthers: 0.45,
+  },
+  language: {
+    exit: 240, exitEase: EASE.in, enter: 320, enterTransform: 380,
+    enterEase: EASE.out, enterSettleEase: EASE.out, stagger: 60, draw: 340, move: 420,
+    cameraFloor: 240, cameraSpan: 180, cameraLeadK: 0.55, dimOthers: 1,
+  },
+};
+
+/** Chapter pacing multiplies the profile: problem steps are tense and quick,
+ * insight steps breathe (wide stagger, unhurried camera, a beat before the
+ * new content enters), tradeoffs weigh. Unlisted chapters are neutral. */
+const PACING: Record<string, { stagger: number; cam: number; enter: number; leadPad: number }> = {
+  setup: { stagger: 1, cam: 1, enter: 1, leadPad: 0 },
+  problem: { stagger: 0.7, cam: 0.85, enter: 0.9, leadPad: 0 },
+  solution: { stagger: 1, cam: 1, enter: 1, leadPad: 0 },
+  technique: { stagger: 1, cam: 1, enter: 1, leadPad: 0 },
+  insight: { stagger: 2.2, cam: 1.15, enter: 1.2, leadPad: 140 },
+  tradeoff: { stagger: 1.5, cam: 1.05, enter: 1, leadPad: 60 },
+  recap: { stagger: 1, cam: 1, enter: 1, leadPad: 0 },
+};
+
 interface Tween {
   start: number;
   delay: number;
@@ -57,6 +110,14 @@ interface EntRuntime {
   lift: number;
   opacity: number;
   scale: number;
+  /** Extra screen-space offset + non-uniform scale driven by per-type
+   * entrance choreography (walk-in / rise / unfold / pop); all rest at 0/1. */
+  offX: number;
+  offY: number;
+  scaleY: number;
+  /** Spotlight dimming: authored motion.focus + a dimming profile pulls the
+   * rest of the scene to profile.dimOthers. Multiplies opacity in applyEnt. */
+  dim: number;
   dying: boolean;
 }
 
@@ -108,6 +169,8 @@ interface FlowRuntime {
   n: number;
   paths: PathRoute[];
   rr: number;
+  /** Semantic verb (burst): flood packets back-to-back when the gate opens. */
+  burst: boolean;
   /** ms after goTo before this flow may spawn; gated on its own links' draw. */
   spawnDelay: number;
   spawnAt: number;
@@ -288,6 +351,11 @@ export class SceneStage {
   private reduced: boolean;
   private last = performance.now();
   private running = true;
+  /** Set by destroy(): permanently disables wake()/goTo so no zombie rAF loop survives. */
+  private destroyed = false;
+  private rafId = 0;
+  /** Per-domain motion temperament; technology is the baseline. */
+  private profile: MotionProfile = PROFILES['system-design'];
   private cachedRect: DOMRect | null = null;
   private resizeObs: ResizeObserver;
   private drag: { x: number; y: number } | null = null;
@@ -301,7 +369,6 @@ export class SceneStage {
   private onResize: () => void;
   private onScroll: () => void;
   private onVis: () => void;
-  private settleTimer: number | null = null;
   private rectRaf = 0;
 
   constructor(host: HTMLElement) {
@@ -318,9 +385,9 @@ export class SceneStage {
     this.svg.innerHTML = `
       <defs>
         <radialGradient id="ent-halo-grad">
-          <stop offset="0" stop-color="#e2b264" stop-opacity=".55"/>
-          <stop offset=".7" stop-color="#e2b264" stop-opacity=".22"/>
-          <stop offset="1" stop-color="#e2b264" stop-opacity="0"/>
+          <stop offset="0" style="stop-color: var(--halo-color, #e2b264)" stop-opacity=".55"/>
+          <stop offset=".7" style="stop-color: var(--halo-color, #e2b264)" stop-opacity=".22"/>
+          <stop offset="1" style="stop-color: var(--halo-color, #e2b264)" stop-opacity="0"/>
         </radialGradient>
       </defs>
       <g class="layer-floor"></g>
@@ -410,12 +477,19 @@ export class SceneStage {
     this.onMql = () => {
       this.reduced = this.motionMql.matches;
       if (this.reduced) {
+        // Land any in-flight camera/zoom tween at its target instead of
+        // abandoning it mid-move (which would freeze the frame halfway).
+        if (this.viewTween) this.view = { ...this.viewTween.to };
         this.finishTweens();
         this.viewTween = null;
+        this.applyView();
         this.paused = true;
         this.trafficSuppressed = true;
       } else {
         this.trafficSuppressed = false;
+        // Reduce-ON force-paused traffic; restoring play matches the media
+        // query going back to "animations allowed".
+        this.paused = false;
       }
       this.wake();
       this.host.dispatchEvent(new CustomEvent('sagestage:reduced', { bubbles: true }));
@@ -506,10 +580,10 @@ export class SceneStage {
 
   /** Restart the rAF loop after an idle sleep. */
   private wake(): void {
-    if (this.running) return;
+    if (this.destroyed || this.running) return;
     this.running = true;
     this.last = performance.now();
-    requestAnimationFrame((t) => this.tick(t));
+    this.rafId = requestAnimationFrame((t) => this.tick(t));
   }
 
   /** Camera tween duration collapses to a frame under reduced motion. */
@@ -702,7 +776,16 @@ export class SceneStage {
     return reserved ? out : v;
   }
 
-  goTo(scene: Scene, opts: { instant?: boolean; focus?: string[]; camera?: 'lesson' | 'fit'; stepIndex?: number; keepView?: boolean } = {}): void {
+  /** Select the per-domain motion profile and mark the host so CSS can skin
+   * the stage per discipline (halo color, grid weight, ambient focus breath). */
+  setMotionProfile(domain: string): void {
+    this.profile = PROFILES[domain] ?? PROFILES['system-design'];
+    this.host.dataset.domain = domain;
+  }
+
+  goTo(scene: Scene, opts: { instant?: boolean; focus?: string[]; chapter?: string; stepIndex?: number; keepView?: boolean } = {}): void {
+    if (this.destroyed) return;
+    const pacing = PACING[opts.chapter ?? ''] ?? PACING.setup;
     this.wake();
     const instant = opts.instant || this.reduced;
     this.previousScene = this.current;
@@ -743,7 +826,7 @@ export class SceneStage {
         // the drop stopped.
         const fromOp = rt.opacity;
         const fromLift = rt.lift;
-        this.addTween(MOTION.exit, 0, 0, 1, EASE.in, (t) => {
+        this.addTween(this.profile.exit, 0, 0, 1, this.profile.exitEase, (t) => {
           rt.opacity = fromOp * (1 - t);
           rt.lift = fromLift + 14 * t;
           this.applyEnt(rt);
@@ -790,14 +873,45 @@ export class SceneStage {
           Math.abs(existing.lift - (spec.lift ?? 0)) > 0.05 ||
           Math.abs(existing.opacity - 1) > 0.01 ||
           Math.abs(existing.scale - 1) > 0.01;
-        if (moved) {
+        if (moved && spec.teleport) {
+          // Semantic verb (teleport): this entity did not travel — it ceased
+          // where it stood and appeared at its new coordinates. Fade down in
+          // place, then re-enter at the destination.
+          const tp = existing;
+          const op0 = existing.opacity;
+          const delay = removedCount ? MOTION.exitDelay : 0;
+          this.addTween(Math.min(240, this.profile.exit), delay, 0, 1, EASE.in, (t) => {
+            tp.opacity = op0 * (1 - t);
+            tp.scale = 1 - 0.08 * t;
+            this.applyEnt(tp);
+          }, () => {
+            tp.sx = p.x;
+            tp.sy = p.y;
+            tp.offX = 0;
+            tp.offY = 0;
+            tp.dim = 1;
+            this.addTween(this.profile.enter * 0.8 * pacing.enter, 0, 0, 1, this.profile.enterEase, (u) => {
+              tp.opacity = u;
+              tp.lift = (spec.lift ?? 0) + 8 * (1 - u);
+              tp.scale = 0.92 + 0.08 * u;
+              tp.scaleY = 0.96 + 0.04 * u;
+              this.applyEnt(tp);
+            }, () => {
+              tp.opacity = 1;
+              tp.lift = spec.lift ?? 0;
+              tp.scale = 1;
+              tp.scaleY = 1;
+              this.applyEnt(tp);
+            }, `ent:${id}`);
+          }, `ent:${id}`);
+        } else if (moved) {
           const sx0 = existing.sx;
           const sy0 = existing.sy;
           const lift0 = existing.lift;
           const op0 = existing.opacity;
           const scale0 = existing.scale;
           const delay = removedCount ? MOTION.exitDelay : 0;
-          this.addTween(MOTION.move, delay, 0, 1, EASE.inOut, (t) => {
+          this.addTween(this.profile.move, delay, 0, 1, EASE.inOut, (t) => {
             existing.sx = sx0 + (p.x - sx0) * t;
             existing.sy = sy0 + (p.y - sy0) * t;
             existing.lift = lift0 + ((spec.lift ?? 0) - lift0) * t;
@@ -811,6 +925,9 @@ export class SceneStage {
           existing.lift = spec.lift ?? 0;
           existing.opacity = 1;
           existing.scale = 1;
+          existing.scaleY = 1;
+          existing.offX = 0;
+          existing.offY = 0;
           this.applyEnt(existing);
         }
       } else {
@@ -819,15 +936,20 @@ export class SceneStage {
         el.classList.add('ent', `ent--${spec.type}`);
         el.dataset.id = id;
         el.innerHTML = renderEntity(spec);
+        const pose = this.enterPose(spec);
         const rt: EntRuntime = {
           id,
           spec,
           el,
           sx: p.x,
           sy: p.y,
-          lift: (spec.lift ?? 0) + 14,
+          lift: (spec.lift ?? 0) + pose.lift,
           opacity: 0,
-          scale: 0.982,
+          scale: pose.scale,
+          offX: pose.offX,
+          offY: pose.offY,
+          scaleY: pose.scaleY,
+          dim: 1,
           dying: false,
         };
         this.applyEnt(rt);
@@ -847,8 +969,9 @@ export class SceneStage {
         // Value-only step: the content box matches the previous step's, so the
         // frame the reader already has — including a pan or zoom they made —
         // still frames it exactly. The camera does not animate and their view
-        // survives untouched; a structural change is what refits.
-        this.viewTween = null;
+        // survives untouched; a structural change is what refits. An in-flight
+        // camera/zoom tween is left alone to land at its target — killing it
+        // here would freeze the frame at an interpolated midpoint.
       } else {
         const anchor = this.previousScene ? { ...this.view } : null;
         const floored = this.applyFloor(this.presentView(this.fitTarget(cb, anchor), cb), cb);
@@ -873,7 +996,7 @@ export class SceneStage {
             Math.abs(dcy) / from.h,
             Math.abs(presented.w - from.w) / from.w,
           );
-          cameraDur = this.cameraDur(280 + 240 * Math.min(1, dist * 3));
+          cameraDur = this.cameraDur((this.profile.cameraFloor + this.profile.cameraSpan * Math.min(1, dist * 3)) * pacing.cam);
           this.viewTween = { from: { ...from }, to: presented, start: performance.now(), dur: cameraDur, kind: 'camera' };
           cameraMoved = true;
         }
@@ -885,35 +1008,71 @@ export class SceneStage {
 
     // When the frame itself has to grow, let it make room first, then bring the
     // new node/link in. A node never pops into the old, too-small frame.
-    const contentLead = instant ? 0 : cameraMoved ? Math.round(cameraDur * 0.58) : 80;
+    const contentLead = instant ? 0 : cameraMoved ? Math.round(cameraDur * this.profile.cameraLeadK) : 80;
     // Dock cards read this to delay their entrance until the camera has made
     // room (CSS contract: animation-delay: var(--sage-lead, 240ms)).
     this.host.style.setProperty('--sage-lead', instant ? '0ms' : `${contentLead}ms`);
     for (const plan of entrancePlans) {
-      const delay = instant ? 0 : contentLead + plan.order * MOTION.stagger;
+      // Per-type choreography: the type decides how it arrives (people walk
+      // in, stacks build up, cards unfold, terms pop, servers drop in).
+      const pose = this.enterPose(plan.spec);
       const rest = plan.spec.lift ?? 0;
+      const delay = instant ? 0 : contentLead + pacing.leadPad + plan.order * this.profile.stagger * pacing.stagger;
       // Fade channel.
-      this.addTween(instant ? 1 : MOTION.enter, delay, 0, 1, EASE.out, (t) => {
+      this.addTween(instant ? 1 : this.profile.enter * pacing.enter, delay, 0, 1, this.profile.enterEase, (t) => {
         plan.rt.opacity = t;
         this.applyEnt(plan.rt);
       }, () => {
         plan.rt.opacity = 1;
         this.applyEnt(plan.rt);
       }, `ent:${plan.rt.id}`);
-      // Lift + scale channel, settling with a gentle back-overshoot.
-      this.addTween(instant ? 1 : MOTION.enterTransform, delay, 0, 1, EASE.back, (t) => {
-        plan.rt.lift = rest + 14 * (1 - t);
-        plan.rt.scale = 0.982 + 0.018 * t;
+      // Transform channel, shaped by the type's pose and settling with the
+      // profile's ease (back-overshoot for technology, plain settle elsewhere).
+      this.addTween(instant ? 1 : this.profile.enterTransform * pacing.enter, delay, 0, 1, pose.ease, (t) => {
+        plan.rt.lift = rest + pose.lift * (1 - t);
+        plan.rt.scale = pose.scale + (1 - pose.scale) * t;
+        plan.rt.scaleY = pose.scaleY + (1 - pose.scaleY) * t;
+        plan.rt.offX = pose.offX * (1 - t);
+        plan.rt.offY = pose.offY * (1 - t);
         this.applyEnt(plan.rt);
       }, () => {
         plan.rt.lift = rest;
         plan.rt.scale = 1;
+        plan.rt.scaleY = 1;
+        plan.rt.offX = 0;
+        plan.rt.offY = 0;
         plan.rt.opacity = 1;
         this.applyEnt(plan.rt);
+        pose.after?.();
       }, `ent:${plan.rt.id}`);
     }
 
     this.pulseFocus(focus);
+    // Spotlight dimming: only AUTHORED focus dims the rest of the scene (auto
+    // "something changed" focus never does — every step changes something).
+    if (!instant && opts.focus && this.profile.dimOthers < 1) {
+      for (const rt of this.ents.values()) {
+        if (rt.dying) continue;
+        const target = focus.has(rt.id) ? 1 : this.profile.dimOthers;
+        if (Math.abs(rt.dim - target) < 0.01) continue;
+        const from = rt.dim;
+        this.addTween(this.profile.enter * 0.8, contentLead, from, target, this.profile.enterEase, (v) => {
+          rt.dim = v;
+          this.applyEnt(rt);
+        }, undefined, `ent:${rt.id}`);
+      }
+    } else if (!opts.focus) {
+      // Returning to a non-spotlit step: restore anything a previous
+      // authored-focus step dimmed.
+      for (const rt of this.ents.values()) {
+        if (rt.dying || Math.abs(rt.dim - 1) < 0.01) continue;
+        const from = rt.dim;
+        this.addTween(this.profile.enter * 0.6, 0, from, 1, this.profile.enterEase, (v) => {
+          rt.dim = v;
+          this.applyEnt(rt);
+        }, undefined, `ent:${rt.id}`);
+      }
+    }
     this.rebuildLinks(scene, instant, contentLead);
     if (this.trafficEnabled) {
       this.rebuildFlows(scene, instant, contentLead);
@@ -922,7 +1081,6 @@ export class SceneStage {
       this.clearPackets(true);
     }
     this.sortDepth();
-    this.scheduleSettle();
   }
 
   private pulseFocus(ids: Set<string>): void {
@@ -931,6 +1089,62 @@ export class SceneStage {
     for (const rt of this.ents.values()) rt.el.classList.remove('is-focus');
     if (!ids.size) return;
     for (const rt of this.ents.values()) rt.el.classList.toggle('is-focus', ids.has(rt.id));
+  }
+
+  /** Per-entity-type entrance choreography. The pose is where the transform
+   * channel starts; the tween carries it to rest, so each type arrives the
+   * way it is: people walk along the ground axis, stacks build upward, cards
+   * unfold, terms pop, db lands with a write-pulse, everything else drops in. */
+  private enterPose(spec: Entity): {
+    offX: number;
+    offY: number;
+    lift: number;
+    scale: number;
+    scaleY: number;
+    ease: (t: number) => number;
+    after?: () => void;
+  } {
+    switch (spec.type) {
+      case 'people':
+        // Walk in along the +x world axis (screen down-right), no drop.
+        return { offX: 3.2 * 14, offY: 3.2 * 7, lift: 0, scale: 1, scaleY: 1, ease: EASE.out };
+      case 'stack':
+        // Build upward: rises from a squashed silhouette with a slight overshoot.
+        return { offX: 0, offY: 0, lift: 0, scale: 1, scaleY: 0.35, ease: EASE.back };
+      case 'card':
+      case 'panel':
+      case 'quote':
+        // Unfold in place: opens downward from a folded sliver, no drop.
+        return { offX: 0, offY: 0, lift: 0, scale: 1, scaleY: 0.85, ease: EASE.out };
+      case 'term':
+        // Pop: scales up from slightly small, quick decel.
+        return { offX: 0, offY: 0, lift: 0, scale: 0.88, scaleY: 1, ease: EASE.outQuart };
+      case 'db':
+        // Drop in, then a write-pulse on landing.
+        return { offX: 0, offY: 0, lift: 14, scale: 0.982, scaleY: 1, ease: EASE.back, after: () => this.landPulse(spec) };
+      default:
+        // Drop in from above with the profile's settle ease.
+        return { offX: 0, offY: 0, lift: 14, scale: 0.982, scaleY: 1, ease: EASE.back };
+    }
+  }
+
+  /** One halo breathe on a just-landed entity (db write-pulse). */
+  private landPulse(spec: Entity): void {
+    const rt = [...this.ents.values()].find((r) => r.spec === spec);
+    if (!rt || rt.dying) return;
+    rt.el.classList.remove('is-refreshed');
+    const el = rt.el;
+    const ep = this.epoch;
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        if (ep !== this.epoch) return;
+        el.classList.add('is-refreshed');
+      });
+    });
+    window.setTimeout(() => {
+      if (ep !== this.epoch) return;
+      el.classList.remove('is-refreshed');
+    }, 420);
   }
 
   private syncDock(entries: [string, Entity][], instant: boolean): void {
@@ -1033,8 +1247,15 @@ export class SceneStage {
   }
 
   destroy(): void {
+    this.destroyed = true;
     this.epoch++;
     this.running = false;
+    if (this.rafId) cancelAnimationFrame(this.rafId);
+    this.viewTween = null;
+    this.tweens = [];
+    this.flows = [];
+    for (const p of this.packets) p.el.remove();
+    this.packets = [];
     liveStages.delete(this);
     this.resizeObs.disconnect();
     this.dockLayer?.remove();
@@ -1051,13 +1272,13 @@ export class SceneStage {
     document.removeEventListener('visibilitychange', this.onVis);
     if (typeof this.motionMql.removeEventListener === 'function') this.motionMql.removeEventListener('change', this.onMql);
     else this.motionMql.removeListener(this.onMql);
-    if (this.settleTimer) clearTimeout(this.settleTimer);
     this.svg.remove();
   }
 
   private setFitted(v: boolean): void {
+    // The is-zoomed class is the consumed zoom surface (CSS + pan gating);
+    // the old sagestage:view event had no listeners and is gone.
     this.host.classList.toggle('is-zoomed', !v);
-    this.host.dispatchEvent(new CustomEvent('sagestage:view', { bubbles: true, detail: { zoomed: !v } }));
   }
 
   private applyView(): void {
@@ -1103,8 +1324,11 @@ export class SceneStage {
   }
 
   private applyEnt(rt: EntRuntime): void {
-    rt.el.setAttribute('transform', `translate(${rt.sx.toFixed(2)} ${(rt.sy - rt.lift).toFixed(2)}) scale(${rt.scale.toFixed(3)})`);
-    rt.el.setAttribute('opacity', rt.opacity.toFixed(3));
+    rt.el.setAttribute(
+      'transform',
+      `translate(${(rt.sx + rt.offX).toFixed(2)} ${(rt.sy - rt.lift + rt.offY).toFixed(2)}) scale(${rt.scale.toFixed(3)} ${rt.scaleY.toFixed(3)})`,
+    );
+    rt.el.setAttribute('opacity', (rt.opacity * rt.dim).toFixed(3));
   }
 
   private sortDepth(): void {
@@ -1273,7 +1497,7 @@ export class SceneStage {
           el.style.strokeDasharray = `${len}`;
           el.style.strokeDashoffset = `${len}`;
           const delay = 120 + cameraLead + i * 90;
-          this.addTween(MOTION.draw, delay, len, 0, EASE.out, (v) => {
+          this.addTween(this.profile.draw, delay, len, 0, EASE.out, (v) => {
             el.style.strokeDashoffset = `${v}`;
           }, () => {
             el.style.strokeDasharray = '';
@@ -1282,7 +1506,7 @@ export class SceneStage {
           label?.setAttribute('opacity', '0');
           if (label) {
             const labelRef = label;
-            this.addTween(220, delay + MOTION.draw * 0.7, 0, 1, EASE.out, (v) => {
+            this.addTween(220, delay + this.profile.draw * 0.7, 0, 1, EASE.out, (v) => {
               if (!rtRef.labelHidden) labelRef.setAttribute('opacity', String(v));
             }, () => {
               rtRef.labelRevealing = false;
@@ -1290,7 +1514,7 @@ export class SceneStage {
           }
           for (const arrow of rtRef.arrows) {
             arrow.setAttribute('opacity', '0');
-            this.addTween(180, delay + MOTION.draw * 0.72, 0, 1, EASE.out, (v) => arrow.setAttribute('opacity', String(v)), undefined, `link:${id}`);
+            this.addTween(180, delay + this.profile.draw * 0.72, 0, 1, EASE.out, (v) => arrow.setAttribute('opacity', String(v)), undefined, `link:${id}`);
           }
         }
       } else {
@@ -1462,8 +1686,11 @@ export class SceneStage {
         const rt = this.links.get(linkId);
         if (rt?.isNew && rt.drawIndex !== undefined && rt.drawIndex > maxIdx) maxIdx = rt.drawIndex;
       }
-      const spawnDelay = maxIdx < 0 ? 360 : Math.max(360, 120 + cameraLead + maxIdx * 90 + MOTION.draw + 80);
-      this.flows.push({ id: flowIndex, flow, acc: 0.6, n: 0, paths, rr: 0, spawnDelay, spawnAt: now + (instant ? 0 : spawnDelay) });
+      const spawnDelay = maxIdx < 0 ? 360 : Math.max(360, 120 + cameraLead + maxIdx * 90 + this.profile.draw + 80);
+      const burst = flow.burst === true;
+      // Burst verb: the gate opens onto a backlog — two packets immediately,
+      // the third right behind, all faster, then `rate` takes over.
+      this.flows.push({ id: flowIndex, flow, acc: burst ? 2.6 : 0.6, n: 0, paths, rr: 0, burst, spawnDelay, spawnAt: now + (instant ? 0 : spawnDelay) });
     }
   }
 
@@ -1491,7 +1718,7 @@ export class SceneStage {
     el.addEventListener('animationend', () => el.classList.remove('pkt--in'), { once: true });
     el.innerHTML = packetShape(kind);
     this.layers.packets.appendChild(el);
-    const speed = 155 * (flowRt.flow.speed ?? 1) * ({ heavy: 0.7, ping: 0.85, slow: 0.32 }[kind] ?? 1);
+    const speed = 155 * (flowRt.flow.speed ?? 1) * (flowRt.burst ? 1.35 : 1) * ({ heavy: 0.7, ping: 0.85, slow: 0.32 }[kind] ?? 1);
     this.packets.push({
       el,
       xs: route.xs,
@@ -1508,6 +1735,9 @@ export class SceneStage {
   }
 
   private tick(now: number): void {
+    // A destroyed stage can still have one queued frame; it must not resurrect
+    // the loop (a traffic step would otherwise spin forever after navigation).
+    if (!this.running) return;
     const dt = Math.min(0.05, (now - this.last) / 1000);
     this.last = now;
 
@@ -1558,9 +1788,10 @@ export class SceneStage {
       const canSpawn = !this.paused && !this.trafficSuppressed;
       for (const flowRt of this.flows) {
         if (!canSpawn) break;
-        const rate = flowRt.flow.rate ?? 1;
-        flowRt.acc += dt * rate;
         if (now >= flowRt.spawnAt) {
+          // Accrue only once the spawn gate is open — accruing during the
+          // delay would burst a packet backlog on the first open frame.
+          flowRt.acc += (flowRt.flow.rate ?? 1) * dt;
           while (flowRt.acc >= 1) {
             flowRt.acc -= 1;
             this.spawn(flowRt);
@@ -1612,12 +1843,12 @@ export class SceneStage {
       this.running = false;
       return;
     }
-    requestAnimationFrame((t) => this.tick(t));
+    this.rafId = requestAnimationFrame((t) => this.tick(t));
   }
 
   private loop(): void {
     this.last = performance.now();
-    requestAnimationFrame((t) => this.tick(t));
+    this.rafId = requestAnimationFrame((t) => this.tick(t));
   }
 
   private addTween(
@@ -1639,15 +1870,6 @@ export class SceneStage {
       tw.done?.();
     }
     this.tweens = [];
-  }
-
-  private scheduleSettle(): void {
-    if (this.settleTimer) clearTimeout(this.settleTimer);
-    const ep = this.epoch;
-    this.settleTimer = window.setTimeout(() => {
-      if (ep !== this.epoch) return;
-      this.host.dispatchEvent(new CustomEvent('sagestage:settle', { bubbles: true }));
-    }, this.reduced ? 20 : 720);
   }
 }
 

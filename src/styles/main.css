@@ -75,7 +75,33 @@
   --sage-ease-inout: cubic-bezier(.645, .045, .355, 1);
   --sage-ease-spring: cubic-bezier(.2, .7, .2, 1);
   --focus-glow: rgba(226, 178, 100, .95);
+  /* Discipline skin (technology baseline). The stage host gets data-domain
+     from the engine's setMotionProfile; each territory tints its halo, grid
+     weight and card shadow. */
+  --halo-color: #e2b264;
   color-scheme: light;
+}
+
+/* Humanities (philosophy): softer grid, gentler card shadow, a quieter halo. */
+[data-domain="philosophy"] {
+  --halo-color: #cbb17a;
+  --grid-stripe: color-mix(in srgb, var(--grid) 30%, transparent);
+}
+[data-domain="philosophy"] .dock-card {
+  box-shadow: 0 1px 0 var(--ink);
+}
+
+/* Linguistics (language): sage-green focus, and the spotlight entity breathes
+   gently while it holds focus (pure CSS — the rAF loop stays asleep). */
+[data-domain="language"] {
+  --halo-color: #a4c39a;
+}
+[data-domain="language"] .ent.is-focus .ent-halo {
+  animation: halo-breathe 3.2s var(--sage-ease-inout) infinite alternate;
+}
+@keyframes halo-breathe {
+  from { opacity: 1; }
+  to { opacity: .5; }
 }
 
 [data-theme="dark"] {
@@ -710,8 +736,23 @@ html[data-page="atlas"] .toast { background: var(--atlas-surface); color: var(--
     repeating-linear-gradient(26.57deg, var(--grid-stripe) 0 1px, transparent 1px 25.04px),
     repeating-linear-gradient(-26.57deg, var(--grid-stripe) 0 1px, transparent 1px 25.04px),
     var(--stage-bg);
+
   touch-action: pan-y;
   cursor: default;
+}
+/* The fit clamped at the 0.75 legibility floor, so edges crop — say so. */
+.stage-canvas[data-cropped="1"]::after {
+  content: "Cropped — drag to pan · 0 fits";
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  font-size: 9px;
+  color: var(--ink-2);
+  background: color-mix(in srgb, var(--card) 92%, transparent);
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  padding: 3px 7px;
+  pointer-events: none;
 }
 .stage-dock { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
 .dock-stack {

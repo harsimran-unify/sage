@@ -181,6 +181,7 @@ Connected nodes that share x or y sit on the same isometric axis and get a strai
 | `ring` | ring topology | `nodes: ["A","B","C"]`, `r` (grid units), `label` |
 | `panel` / `card` | paper card, 250 px wide | `title`, `lines: []`, `glyph`, `color`, `dock: "br"` for a standalone fixed card |
 | `quote` | quotation card | `lines: []`, `sub` (attribution), `color` |
+| any entity | — | `teleport: true` — fade out where it stood, reappear at the new coordinates (role promotions, copied persons; see `docs/ANIMATION.md` § Semantic verbs) |
 | `term` | small pill | `label` |
 | `timeline` | horizontal timeline | `items: ["1900","1950","2000"]`, `label` |
 | `tree` | vertical connected nodes | `nodes: ["root","branch","leaf"]` |
@@ -212,6 +213,7 @@ Common props: `x`, `y`, `lift`, `label` (string or `[line1, line2]`), `sub`, `ta
 - `kind`: `req | res | heavy | write | ping | slow | msg | kill`.
 - `pick: "weights"` + `weights: [0.6,0.3,0.1]` for weighted routing (rare).
 - `bounce`: packet does one round trip, then leaves (max 3 packets per flow at once).
+- `burst`: a request flood — packets arrive back-to-back as the gate opens, 35% faster, then settle to `rate` (stampedes, cache expiry).
 - `rate`: packets per second (0.5–1.5 is readable).
 - Traffic is on by default only in `system-design` topics, and only on `problem`/`solution`/`technique` chapters. Do not author flows for philosophy/language/general topics unless one step explicitly needs `"motion": { "traffic": true }`.
 - No flow needed if the step is about structure, not traffic.
