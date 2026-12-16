@@ -1,22 +1,48 @@
 {
   "width": 1600,
   "height": 900,
-  "disciplines": [
+  "territories": [
     {
       "key": "technology",
       "title": "Technology",
       "x": 0.5,
       "y": 0.28,
-      "r": 200,
+      "r": 278,
       "seed": 5000,
       "color": "#5f9fe0",
+      "areas": [
+        {
+          "id": "ai",
+          "title": "AI",
+          "x": 0.425,
+          "y": 0.32444,
+          "r": 112,
+          "seed": 5313
+        },
+        {
+          "id": "systems",
+          "title": "Systems",
+          "x": 0.575,
+          "y": 0.32444,
+          "r": 112,
+          "seed": 5410
+        }
+      ],
       "topics": [
         {
-          "id": "system-design",
-          "x": 0.5,
-          "y": 0.31778,
-          "r": 105,
+          "id": "machine-learning",
+          "x": 0.425,
+          "y": 0.33111,
+          "r": 82,
           "seed": 5101,
+          "color": "#45b3a1"
+        },
+        {
+          "id": "system-design",
+          "x": 0.575,
+          "y": 0.33111,
+          "r": 82,
+          "seed": 6002,
           "color": "#5f9fe0"
         }
       ]
@@ -29,11 +55,12 @@
       "r": 200,
       "seed": 12919,
       "color": "#58b078",
+      "areas": [],
       "topics": [
         {
           "id": "german",
           "x": 0.3,
-          "y": 0.73778,
+          "y": 0.76333,
           "r": 105,
           "seed": 13020,
           "color": "#58b078"
@@ -48,11 +75,12 @@
       "r": 200,
       "seed": 20838,
       "color": "#8f79d6",
+      "areas": [],
       "topics": [
         {
           "id": "philosophy",
           "x": 0.7,
-          "y": 0.73778,
+          "y": 0.77444,
           "r": 105,
           "seed": 20939,
           "color": "#8f79d6"

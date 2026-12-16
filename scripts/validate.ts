@@ -1,11 +1,12 @@
 import { readFile, readdir, stat } from 'node:fs/promises';
 import path from 'node:path';
-import { LessonSchema, PracticeSchema, TopicSchema, type Lesson, type Practice, type Topic } from '../src/content/schema';
+import { LessonSchema, PracticeSchema, TaxonomySchema, TopicSchema, type Lesson, type Practice, type Topic } from '../src/content/schema';
 import { project } from '../src/engine/iso';
 import { auditScene, rectGap, visualRect, FILL_ERROR_SPARSE } from './layout-core';
 
 const ROOT = process.cwd();
 const CONTENT = path.join(ROOT, 'content', 'topics');
+const TAXONOMY = path.join(ROOT, 'content', 'taxonomy.json');
 const only = process.argv[2] && !process.argv[2].startsWith('-') ? process.argv[2] : null;
 
 type Level = 'error' | 'warn';
@@ -188,6 +189,24 @@ async function main(): Promise<void> {
     console.error('No content/topics folder. Run `npm run new:topic <slug>` first.');
     process.exit(1);
   }
+
+  // The Atlas vocabulary. Unknown territory/area ids still render (they
+  // auto-provision), so a missing definition is a warning, never an error.
+  const taxonomy = new Map<string, { areas: { id: string }[] }>();
+  if (await exists(TAXONOMY)) {
+    try {
+      const parsed = TaxonomySchema.safeParse(await readJson(TAXONOMY));
+      if (!parsed.success) {
+        zodIssues('content/taxonomy.json', parsed);
+      } else {
+        for (const t of parsed.data.territories) taxonomy.set(t.id, { areas: t.areas ?? [] });
+      }
+    } catch (e) {
+      error('content/taxonomy.json', `invalid JSON: ${String(e)}`);
+    }
+  } else {
+    warn('content/taxonomy.json', 'missing — territories auto-provision from topic.json; create the file to control titles, colors and blurbs');
+  }
   const dirs = (await readdir(CONTENT, { withFileTypes: true }))
     .filter((d) => d.isDirectory() && (!only || d.name === only))
     .map((d) => d.name)
@@ -222,6 +241,18 @@ async function main(): Promise<void> {
     if (topic.modules.length < 2) warn(`${slug}/topic.json`, 'only one module; aim for 3–8');
     if (topic.atlas && (topic.atlas.x < 0 || topic.atlas.x > 1 || topic.atlas.y < 0 || topic.atlas.y > 1)) {
       error(`${slug}/topic.json`, 'atlas coordinates are normalized 0–1');
+    }
+    const tDef = taxonomy.get(topic.territory);
+    if (!tDef) {
+      warn(
+        `${slug}/topic.json`,
+        `territory "${topic.territory}" is not in content/taxonomy.json — it auto-provisions (title-cased, auto color); add it there to control the title, color and blurb`,
+      );
+    } else if (topic.area && !tDef.areas.some((a) => a.id === topic.area)) {
+      warn(
+        `${slug}/topic.json`,
+        `area "${topic.area}" is not declared under territory "${topic.territory}" in content/taxonomy.json — it renders title-cased`,
+      );
     }
 
     const lessons = new Map<string, Lesson>();

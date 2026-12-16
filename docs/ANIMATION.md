@@ -21,7 +21,7 @@ Entities keep their coordinates between steps by default — a step that only ch
 
 ## Motion profiles
 
-One vocabulary, per-domain temperament. The table above is the **technology** profile (the baseline). The engine picks a profile from the topic's domain and multiplies chapter pacing on top. For *why* each domain's motion is shaped this way — and the playbook for new domains — see `docs/MOTION-DOMAINS.md`.
+One vocabulary, per-domain temperament. The table above is the **technology** profile (the baseline). The engine picks a profile from the topic's `domain` field (motion temperament only — Atlas classification is `territory`/`area`, see `docs/AUTHORING.md`) and multiplies chapter pacing on top. For *why* each domain's motion is shaped this way — and the playbook for new domains — see `docs/MOTION-DOMAINS.md`.
 
 | Profile | Domain | Temperament |
 |---|---|---|

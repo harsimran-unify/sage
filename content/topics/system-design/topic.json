@@ -3,6 +3,8 @@
   "title": "System Design",
   "subtitle": "How the pieces of a large system talk, scale, and survive failure.",
   "domain": "system-design",
+  "territory": "technology",
+  "area": "systems",
   "accent": "blue",
   "icon": "server",
   "modules": [

@@ -3,6 +3,7 @@
   "title": "Example topic",
   "subtitle": "A short, step-through course about example topic.",
   "domain": "general",
+  "territory": "general",
   "accent": "violet",
   "icon": "spark",
   "modules": [

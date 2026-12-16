@@ -70,14 +70,9 @@ Every response is a single JSON object:
   "title": "Macroeconomics",
   "subtitle": "How economies grow, stumble and decide what to do about it.",
   "domain": "general",
+  "territory": "economics",
   "accent": "sand",
   "icon": "scale",
-  "discipline": {
-    "id": "economics",
-    "title": "Economics",
-    "color": "amber",
-    "blurb": "Markets, money and collective choices."
-  },
   "modules": [
     { "id": "fundamentals", "title": "Fundamentals", "lessons": ["gdp-and-growth", "inflation"] },
     { "id": "policy", "title": "Policy", "lessons": ["interest-rates", "fiscal-policy"] }
@@ -89,8 +84,9 @@ Rules:
 
 - `id` = lowercase-kebab-case slug, same as the folder and the `<slug>` placeholder.
 - `title`, `subtitle` required. `subtitle` is one sentence.
-- `domain` MUST be one of: `system-design`, `language`, `philosophy`, `general`. It picks the Atlas discipline: `system-design → Technology`, `language → Linguistics`, `philosophy → Humanities`, `general → General`.
-- `discipline` is OPTIONAL. Include it to create or join a custom Atlas territory (e.g. `economics`). Fields: `id` (kebab-case), `title`, `color` (palette name or hex), optional `blurb`. Topics with the same `discipline.id` share the territory. Do not duplicate an existing territory under a new id.
+- `territory` (required, kebab-case) is the Atlas classification: which big map territory the topic joins. Use an id the user's brief names (today: `technology`, `linguistics`, `humanities`, `general`) or a new kebab-case id if the brief asks for a new territory — unknown ids render title-cased and the user adds them to `content/taxonomy.json` afterwards.
+- `area` (optional, kebab-case) is a sub-region inside the territory (e.g. `ai` under `technology`); the Atlas draws a labeled ring around same-area topics when a territory has several.
+- `domain` MUST still be one of: `system-design`, `language`, `philosophy`, `general` — but it is **not** classification; it picks the animation temperament. Default to `general` unless the brief says the scenes are system-shaped (use `system-design`) or quiet like philosophy/language.
 - `accent`: one of `sand | green | violet | orange | blue | teal | rose | olive | slate | red | amber | gray` or a hex string.
 - `icon`: one of `server, database, globe, bolt, lock, book, quote, idea, people, arrow, check, clock, search, chat, scale, leaf, gear, spark, waves, inbox, route, heart, brain`.
 - `modules`: **3–8 modules**, each with 2–6 lessons; the first module has at least 2 lessons. Use 3 modules with 4–6 lessons unless the brief says otherwise.
@@ -409,7 +405,7 @@ Every question/option needs an explanation (`why`) and a `see` link to `lesson-i
 ## Self-check before you output
 
 - [ ] JSON is syntactically valid; file paths use the exact slug; no `...`, comments, or trailing commas.
-- [ ] `topic.json`: 3–8 modules; first module ≥2 lessons; every lesson listed exactly once; `domain` valid; optional `discipline` valid.
+- [ ] `topic.json`: 3–8 modules; first module ≥2 lessons; every lesson listed exactly once; `domain` valid; `territory` present (kebab-case), optional `area` kebab-case.
 - [ ] Each lesson: id = filename; `metrics` keys present on every step and no extras; 4–6 goals with `step` in range; 8–14 steps; last step is `recap` with `changes: []`; first two steps establish a situation/problem.
 - [ ] Each step: 40–90 body words, 1–2 paragraphs, only allowed inline HTML; callout on most steps; `changes` 0–4 (recap 0); no “busy” step changing more than 3 entities.
 - [ ] Every entity type is in the allowed list; every entity has a unique id; no unsupported props. `x`/`y` are identical for the same id across all steps.
@@ -433,8 +429,9 @@ TOPIC:
 SLUG:                      (lowercase-kebab-case; must match folder)
 TITLE:
 SUBTITLE:                  (optional; one sentence)
-DOMAIN:                    system-design | language | philosophy | general
-DISCIPLINE:                (optional custom territory: id, title, color, blurb — or "default")
+DOMAIN:                    system-design | language | philosophy | general  (motion temperament, not classification)
+TERRITORY:                 (Atlas territory id, e.g. technology | linguistics | humanities | general — or a new kebab-case id)
+AREA:                      (optional sub-region inside the territory, e.g. ai)
 ACCENT:                    (optional: sand | green | violet | orange | blue | teal | rose | olive | slate | red | amber | gray | #hex)
 ICON:                      (optional: one of the icon names above)
 LEVEL:                     beginner | intermediate | advanced (default: mixed)

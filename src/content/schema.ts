@@ -190,19 +190,18 @@ export const TopicSchema = z.object({
   id: slug,
   title: z.string(),
   subtitle: z.string(),
+  /** Motion temperament, not classification — picks the animation profile
+   *  (docs/ANIMATION.md) and the CSS stage skin. Classification lives in
+   *  `territory`/`area` below. */
   domain: z.enum(['system-design', 'philosophy', 'language', 'general']),
   accent: z.string(),
   icon: z.string(),
   modules: z.array(ModuleSchema).min(1),
   hidden: z.boolean().optional(),
-  discipline: z
-    .object({
-      id: slug,
-      title: z.string(),
-      color: z.string(),
-      blurb: z.string().optional(),
-    })
-    .optional(),
+  /** Atlas classification. Open vocabulary defined in content/taxonomy.json;
+   *  an unknown id auto-provisions (validator warns). */
+  territory: slug,
+  area: slug.optional(),
   atlas: z
     .object({
       x: z.number(),
@@ -210,6 +209,28 @@ export const TopicSchema = z.object({
       weight: z.number().positive().optional(),
     })
     .optional(),
+});
+
+/** content/taxonomy.json — the Atlas vocabulary. Territories are the map's big
+ *  blobs; areas are optional labeled sub-regions inside a territory. The file is
+ *  data, not code: adding a territory or area never touches src/. */
+export const AreaSchema = z.object({
+  id: slug,
+  title: z.string(),
+});
+
+export const TaxonomySchema = z.object({
+  territories: z
+    .array(
+      z.object({
+        id: slug,
+        title: z.string(),
+        color: z.string(),
+        blurb: z.string().optional(),
+        areas: z.array(AreaSchema).optional(),
+      }),
+    )
+    .min(1),
 });
 
 const ValuesSchema = z.record(z.string(), z.union([z.string(), z.number()]));

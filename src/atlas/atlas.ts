@@ -1,15 +1,23 @@
 import { topics, topicProgress } from '../content/registry';
 import { getAtlasLast } from '../state/progress';
-import { blobPath, layoutDisciplines, wrapTitle, type AtlasDiscipline, type AtlasTopic } from './layout';
+import { blobPath, layoutTerritories, wrapTitle, type AtlasArea, type AtlasTerritory, type AtlasTopic } from './layout';
+import { areaFor, territoryFor } from './taxonomy';
 import { escapeHtml, plural } from '../ui/dom';
 import { navigate } from '../router';
 
 export function renderAtlas(host: HTMLElement): void {
-  const disciplines = layoutDisciplines(topics);
+  const territories = layoutTerritories(topics);
   const last = getAtlasLast();
   const lastTopic = last ? topics.find((t) => t.slug === last.topic) : undefined;
   const lastLesson = lastTopic?.lessonById.get(last?.lessonId ?? '');
   const totalLessons = topics.reduce((n, t) => n + t.lessons.length, 0);
+
+  const searchTerms = (slug: string): string => {
+    const entry = topics.find((t) => t.slug === slug)!;
+    const territory = territoryFor(entry.topic);
+    const area = areaFor(entry.topic);
+    return `${entry.topic.title} ${entry.topic.subtitle} ${territory.title} ${area?.title ?? ''}`.toLowerCase();
+  };
 
   const topicBlob = (t: AtlasTopic): string => {
     const { topic } = t.entry;
@@ -17,9 +25,8 @@ export function renderAtlas(host: HTMLElement): void {
     const lines = wrapTitle(topic.title, 13);
     const labelW = Math.max(...lines.map((l) => l.length)) * 8.2 + 26;
     const labelH = 26 + lines.length * 15;
-    const search = `${topic.title} ${topic.subtitle} ${topic.domain}`.toLowerCase();
     return `
-      <g class="atlas-region" data-topic="${t.entry.slug}" data-search="${escapeHtml(search)}" tabindex="0" role="link"
+      <g class="atlas-region" data-topic="${t.entry.slug}" data-search="${escapeHtml(searchTerms(t.entry.slug))}" tabindex="0" role="link"
          aria-label="Open ${escapeHtml(topic.title)} — ${plural(t.entry.lessons.length, 'lesson')}">
         <path class="topic-halo" d="${blobPath(t.cx, t.cy, t.r + 7, t.seed, 0.14)}" fill="#fbf7f1" opacity=".32"/><path class="topic-blob" d="${blobPath(t.cx, t.cy, t.r, t.seed, 0.14)}" fill="${t.color}" stroke="${t.dark}" stroke-width="2.2"/>
         <path class="topic-texture" d="${blobPath(t.cx, t.cy, t.r, t.seed, 0.14)}" fill="url(#atlas-dots)" opacity=".2"/>
@@ -36,8 +43,21 @@ export function renderAtlas(host: HTMLElement): void {
       </g>`;
   };
 
-  const disciplineGroup = (d: AtlasDiscipline): string => {
-    const title = d.discipline.title;
+  const areaRing = (a: AtlasArea, t: AtlasTerritory): string => {
+    const title = a.area.title.toUpperCase();
+    const w = title.length * 7.6 + 22;
+    return `
+      <g class="atlas-area">
+        <path class="area-ring" d="${blobPath(a.cx, a.cy, a.r, a.seed, 0.24)}" fill="${t.color}" fill-opacity=".25" stroke="${t.dark}" stroke-width="1.5" stroke-dasharray="7 6"/>
+        <g class="area-label" transform="translate(${a.cx} ${a.cy - a.r + 1})">
+          <rect x="${-w / 2}" y="-10.5" width="${w}" height="21" rx="7" fill="#fbf7f1" stroke="${t.dark}" stroke-width="1.1"/>
+          <text x="0" y="3.5" text-anchor="middle" font-family="inherit" font-size="9.5" font-weight="800" letter-spacing="1.1" fill="#1d1b18">${escapeHtml(title)}</text>
+        </g>
+      </g>`;
+  };
+
+  const territoryGroup = (d: AtlasTerritory): string => {
+    const title = d.territory.title;
     const labelW = title.length * 14 + 36;
     const labelH = 46;
     const labelY = d.cy - d.r * 0.6;
@@ -55,6 +75,7 @@ export function renderAtlas(host: HTMLElement): void {
           <rect x="${-labelW / 2}" y="${-labelH / 2}" width="${labelW}" height="${labelH}" rx="9" fill="${d.color}" stroke="#1d1b18" stroke-width="2"/>
           <text x="0" y="8" text-anchor="middle" font-family="inherit" font-size="24" font-weight="800" letter-spacing="-.6" fill="#14161b">${escapeHtml(title)}</text>
         </g>
+        ${d.areas.map((a) => areaRing(a, d)).join('')}
         ${d.topics.map(topicBlob).join('')}
       </g>`;
   };
@@ -62,10 +83,13 @@ export function renderAtlas(host: HTMLElement): void {
   const topicCard = (entry: (typeof topics)[number]): string => {
     const p = topicProgress(entry.slug);
     const pct = p.total ? Math.round((p.done / p.total) * 100) : 0;
-    return `<a class="topic-card" href="#/t/${entry.slug}" data-search="${escapeHtml(`${entry.topic.title} ${entry.topic.subtitle} ${entry.topic.domain}`.toLowerCase())}">
+    const territory = territoryFor(entry.topic);
+    const area = areaFor(entry.topic);
+    const chip = (area ?? territory).title;
+    return `<a class="topic-card" href="#/t/${entry.slug}" data-search="${escapeHtml(searchTerms(entry.slug))}" data-area-key="${area?.id ?? ''}">
       <span class="topic-card__swatch" style="--accent:${entry.topic.accent.startsWith('#') ? entry.topic.accent : `var(--tone-${entry.topic.accent})`}"></span>
       <span class="topic-card__body">
-        <span class="topic-card__domain">${escapeHtml(entry.topic.domain.replace('-', ' '))}</span>
+        <span class="topic-card__domain">${escapeHtml(chip)}</span>
         <span class="topic-card__title">${escapeHtml(entry.topic.title)}</span>
         <span class="topic-card__sub">${escapeHtml(entry.topic.subtitle)}</span>
         <span class="topic-card__meta">${plural(entry.lessons.length, 'lesson')} · ${plural(entry.practice.length, 'practice')}</span>
@@ -75,41 +99,53 @@ export function renderAtlas(host: HTMLElement): void {
     </a>`;
   };
 
-  const sections = disciplines
-    .map(
-      (d) => `<section class="discipline-group" data-discipline="${d.key}">
+  const sections = territories
+    .map((d) => {
+      const body = [
+        ...d.bare.map((t) => topicCard(t.entry)),
+        ...d.areas.flatMap((a) => [
+          `<h4 class="area-heading" data-area-key="${a.area.id}"><span>${escapeHtml(a.area.title)}</span></h4>`,
+          ...a.topics.map((t) => topicCard(t.entry)),
+        ]),
+      ].join('');
+      return `<section class="discipline-group" data-discipline="${d.key}">
         <div class="discipline-heading">
-          <span class="discipline-heading__swatch" style="--accent:var(--tone-${d.discipline.color})"></span>
-          <h3>${escapeHtml(d.discipline.title)}</h3>
-          <span class="discipline-heading__blurb">${escapeHtml(d.discipline.blurb)}</span>
+          <span class="discipline-heading__swatch" style="--accent:var(--tone-${d.territory.color})"></span>
+          <h3>${escapeHtml(d.territory.title)}</h3>
+          <span class="discipline-heading__blurb">${escapeHtml(d.territory.blurb)}</span>
           <span class="discipline-heading__count">${plural(d.topics.length, 'topic')}</span>
         </div>
-        <div class="topic-grid${d.topics.length === 1 ? ' is-single' : ''}">
-          ${d.topics.map((t) => topicCard(t.entry)).join('')}
-        </div>
-      </section>`,
-    )
+        <div class="topic-grid${d.topics.length === 1 ? ' is-single' : ''}">${body}</div>
+      </section>`;
+    })
     .join('');
 
-  const mobileGroups = disciplines
-    .map(
-      (d) => `<div class="atlas-mobile-discipline" data-discipline="${d.key}">
+  const mobileTile = (t: AtlasTopic): string => {
+    const p = topicProgress(t.entry.slug);
+    return `<a class="atlas-tile" href="#/t/${t.entry.slug}" data-search="${escapeHtml(searchTerms(t.entry.slug))}" data-area-key="${areaFor(t.entry.topic)?.id ?? ''}" style="--tile:${t.color}">
+      <span class="atlas-tile__title">${escapeHtml(t.entry.topic.title)}</span>
+      <span class="atlas-tile__sub">${escapeHtml(t.entry.topic.subtitle)}</span>
+      <span class="atlas-tile__meta">${plural(t.entry.lessons.length, 'lesson')} · ${p.done} done</span>
+    </a>`;
+  };
+
+  const mobileGroups = territories
+    .map((d) => {
+      const tiles = [
+        ...d.bare.map((t) => mobileTile(t)),
+        ...d.areas.flatMap((a) => [
+          `<div class="area-head" data-area-key="${a.area.id}"><span>${escapeHtml(a.area.title)}</span></div>`,
+          ...a.topics.map((t) => mobileTile(t)),
+        ]),
+      ].join('');
+      return `<div class="atlas-mobile-discipline" data-discipline="${d.key}">
         <div class="mobile-discipline-head">
-          <span class="discipline-heading__swatch" style="--accent:var(--tone-${d.discipline.color})"></span>
-          <h3>${escapeHtml(d.discipline.title)}</h3>
+          <span class="discipline-heading__swatch" style="--accent:var(--tone-${d.territory.color})"></span>
+          <h3>${escapeHtml(d.territory.title)}</h3>
         </div>
-        ${d.topics
-          .map((t) => {
-            const p = topicProgress(t.entry.slug);
-            return `<a class="atlas-tile" href="#/t/${t.entry.slug}" data-search="${escapeHtml(`${t.entry.topic.title} ${t.entry.topic.subtitle} ${t.entry.topic.domain}`.toLowerCase())}" style="--tile:${t.color}">
-              <span class="atlas-tile__title">${escapeHtml(t.entry.topic.title)}</span>
-              <span class="atlas-tile__sub">${escapeHtml(t.entry.topic.subtitle)}</span>
-              <span class="atlas-tile__meta">${plural(t.entry.lessons.length, 'lesson')} · ${p.done} done</span>
-            </a>`;
-          })
-          .join('')}
-      </div>`,
-    )
+        ${tiles}
+      </div>`;
+    })
     .join('');
 
   host.innerHTML = `
@@ -140,19 +176,19 @@ export function renderAtlas(host: HTMLElement): void {
       </header>
 
       <section class="atlas-map-wrap" aria-label="Topic map">
-        <svg class="atlas-map" viewBox="0 0 1600 900" role="group" aria-label="Knowledge map of disciplines and topics">
+        <svg class="atlas-map" viewBox="0 0 1600 900" role="group" aria-label="Knowledge map of territories, areas and topics">
           <defs>
             <pattern id="atlas-dots" width="14" height="14" patternUnits="userSpaceOnUse">
               <circle cx="3" cy="3" r="1.1" fill="#ffffff"/>
               <circle cx="10" cy="9" r=".8" fill="#ffffff"/>
             </pattern>
           </defs>
-          <g class="atlas-disciplines">${disciplines.map(disciplineGroup).join('')}</g>
+          <g class="atlas-disciplines">${territories.map(territoryGroup).join('')}</g>
         </svg>
-        <p class="atlas-hint">Pick a discipline, then a topic inside it</p>
+        <p class="atlas-hint">Pick a territory, then a topic inside it</p>
       </section>
 
-      <div class="atlas-mobile-map" aria-label="Topics by discipline">${mobileGroups}</div>
+      <div class="atlas-mobile-map" aria-label="Topics by territory">${mobileGroups}</div>
 
       <section class="topic-section">
         <div class="section-head">
@@ -174,6 +210,17 @@ export function renderAtlas(host: HTMLElement): void {
       el.classList.toggle('is-dim', !match);
       if (el instanceof HTMLElement) el.hidden = !match;
       if (match) visible++;
+    }
+    // A sub-header goes away when none of its topics match.
+    for (const head of host.querySelectorAll<HTMLElement>('[data-area-key].area-heading, [data-area-key].area-head')) {
+      const key = head.getAttribute('data-area-key');
+      const grid = head.closest('.topic-grid, .atlas-mobile-discipline');
+      const anyVisible = grid
+        ? [...grid.querySelectorAll<HTMLElement>(`[data-area-key="${key}"][data-search]`)].some(
+            (el) => !el.hidden && !el.classList.contains('is-dim'),
+          )
+        : false;
+      head.hidden = q.length > 0 && !anyVisible;
     }
     for (const group of host.querySelectorAll<HTMLElement | SVGElement>('.atlas-discipline, .discipline-group, .atlas-mobile-discipline')) {
       const anyVisible = [...group.querySelectorAll<HTMLElement | SVGElement>('[data-search]')].some((el) => !el.classList.contains('is-dim') && !(el instanceof HTMLElement && el.hidden));

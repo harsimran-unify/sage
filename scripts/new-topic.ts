@@ -2,17 +2,27 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 const args = process.argv.slice(2);
-const slug = (args[0] ?? '').trim().toLowerCase();
+const positional = args.filter((a) => !a.startsWith('--'));
+const flag = (name: string): string | undefined => {
+  const i = args.indexOf(`--${name}`);
+  const v = i >= 0 ? args[i + 1] : undefined;
+  return v && !v.startsWith('--') ? v : undefined;
+};
+const slug = (positional[0] ?? '').trim().toLowerCase();
 if (!slug || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
-  console.error('Usage: npm run new:topic -- <slug> ["Title"] [domain] [accent] [icon]');
+  console.error('Usage: npm run new:topic -- <slug> ["Title"] [territory] [accent] [icon] [--area id] [--motion domain]');
   console.error('  slug: lowercase-kebab-case');
-  console.error('  domain: system-design | philosophy | language | general');
+  console.error('  territory: id from content/taxonomy.json (default general; unknown ids auto-provision — npm run validate will warn)');
+  console.error('  --area: optional area id inside the territory (e.g. ai under technology)');
+  console.error('  --motion: animation temperament: system-design | philosophy | language | general (default general)');
   process.exit(1);
 }
-const title = args[1] ?? slug.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
-const domain = args[2] ?? 'general';
-const accent = args[3] ?? 'violet';
-const icon = args[4] ?? 'spark';
+const title = positional[1] ?? slug.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+const territory = positional[2] ?? 'general';
+const accent = positional[3] ?? 'violet';
+const icon = positional[4] ?? 'spark';
+const area = flag('area');
+const domain = flag('motion') ?? 'general';
 
 const root = path.join(process.cwd(), 'content', 'topics', slug);
 await mkdir(path.join(root, 'lessons'), { recursive: true });
@@ -23,6 +33,8 @@ const topic = {
   title,
   subtitle: `A short, step-through course about ${title.toLowerCase()}.`,
   domain,
+  territory,
+  ...(area ? { area } : {}),
   accent,
   icon,
   modules: [{ id: 'start', title: 'Getting started', lessons: ['first-lesson'] }],

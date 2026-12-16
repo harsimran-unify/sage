@@ -1,5 +1,6 @@
 import { getTopic, topicProgress } from '../content/registry';
 import { getProgress, getPracticeResults } from '../state/progress';
+import { areaFor, territoryFor } from '../atlas/taxonomy';
 import { escapeHtml, plural } from '../ui/dom';
 import { lessonHash, navigate, practiceHash } from '../router';
 
@@ -79,7 +80,7 @@ export function renderTopic(host: HTMLElement, slug: string): void {
         <a class="back-link" href="#/">← Atlas</a>
         <div class="topic-head__row">
           <div class="topic-head__copy">
-          <span class="eyebrow">${escapeHtml(topic.domain.replace('-', ' '))} · ${plural(lessons.length, 'lesson')} · ${totalMinutes} min</span>
+          <span class="eyebrow">${escapeHtml([territoryFor(topic).title, areaFor(topic)?.title].filter(Boolean).join(' · '))} · ${plural(lessons.length, 'lesson')} · ${totalMinutes} min</span>
             <h1>${escapeHtml(topic.title)}</h1>
             <p>${escapeHtml(topic.subtitle)}</p>
           </div>

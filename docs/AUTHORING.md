@@ -11,12 +11,15 @@ Start with the operator handbook `docs/ADDING-A-TOPIC.md` (planning, layout, mot
 ## 1. Create the folder
 
 ```bash
-npm run new:topic -- <slug> "Title" [domain] [accent] [icon]
+npm run new:topic -- <slug> "Title" [territory] [accent] [icon] [--area id] [--motion domain]
 # example:
-npm run new:topic -- philosophy "Philosophy" philosophy violet brain
+npm run new:topic -- philosophy "Philosophy" humanities violet brain
+# example with an area (shows as a labeled ring on the Atlas):
+npm run new:topic -- machine-learning "Machine Learning" technology teal spark --area ai --motion system-design
 ```
 
-Domains: `system-design`, `philosophy`, `language`, `general`.
+Territories come from `content/taxonomy.json` (`technology`, `linguistics`, `humanities`, `general` today; unknown ids auto-provision — `npm run validate` will remind you to define them).
+`--motion` (default `general`) picks the animation temperament: `system-design | philosophy | language | general`.
 Accent: `sand | green | violet | orange | blue | teal | rose | olive | slate | red | amber | gray | #hex`.
 Icon: `server, database, globe, bolt, lock, book, quote, idea, people, arrow, check, clock, search, chat, scale, leaf, gear, spark, waves, inbox, route, heart, brain`.
 
@@ -38,7 +41,8 @@ content/topics/<slug>/
   "id": "philosophy",
   "title": "Philosophy",
   "subtitle": "One sentence that tells the learner what this territory is.",
-  "domain": "philosophy",
+  "domain": "general",
+  "territory": "humanities",
   "accent": "violet",
   "icon": "brain",
   "modules": [
@@ -55,24 +59,23 @@ content/topics/<slug>/
 - There are no motion or card settings at topic level: `motion` lives on individual **steps** (see §3 and `docs/ANIMATION.md`), and `dock: "br"` lives on a standalone **card** entity (see §4).
 - Cards (`card`, `panel`, `quote`) are annotation surfaces. If several share a scene, run `npm run layout:cards` to move them into a right-hand rail; for a fixed bottom-right reference card use `"dock": "br"` on a standalone card (no links to it).
 
-### Disciplines (the big map territories)
+### Territory & area (the Atlas classification)
 
-The Atlas has two layers: a **discipline** (the big title) and **topics** inside it. By default `domain` picks the discipline:
+Classification is open vocabulary, defined in **`content/taxonomy.json`** — adding a territory or area never touches `src/`:
 
-| domain | discipline |
-|---|---|
-| `language` | Linguistics |
-| `system-design` | Technology |
-| `philosophy` | Humanities |
-| `general` | General |
+- `territory` (required, kebab-case): which big map blob the topic joins. Current ids: `technology`, `linguistics`, `humanities`, `general`.
+- `area` (optional, kebab-case): a labeled sub-region inside the territory. When a territory's topics declare two or more distinct areas, each area draws a dashed ring with a title pill on the Atlas map, and the topic list groups cards under the area name. Example: `"territory": "technology", "area": "ai"` puts Machine Learning inside a dashed **AI** ring in Technology.
+- Topics **without** an `area` sit unlabeled near the territory's label — a territory needs no areas at all.
+- An unknown `territory`/`area` id still renders (title-cased, auto-colored) and `npm run validate` warns, so a typo can never block content. Add the id to `content/taxonomy.json` to control its title, color and blurb; territory array order is the map's display order.
+- `domain` is **not** classification: it picks the motion temperament and stage skin (`system-design`, `philosophy`, `language`, `general` — see `docs/ANIMATION.md`). Use `general` unless the lesson scenes are genuinely system-shaped, philosophy-quiet, or language-quiet.
 
-So every new language topic with `"domain": "language"` lands inside **Linguistics** automatically. To create a new territory (e.g. Art & Media), add a `discipline` object to `topic.json`; the first topic creates the territory:
+To create a new territory (e.g. Art & Media), add a block to `content/taxonomy.json`:
 
 ```json
-"discipline": { "id": "art-media", "title": "Art & Media", "color": "rose", "blurb": "Images, sound and the things we make." }
+{ "id": "art-media", "title": "Art & Media", "color": "rose", "blurb": "Images, sound and the things we make.", "areas": [] }
 ```
 
-`color` is a palette name or a hex string. Topics sharing a `discipline.id` share the territory.
+`color` is a palette name or a hex string. Declare areas you plan to use even before any topic references them — unused areas render nothing.
 
 ## 3. Lesson
 
@@ -324,7 +327,7 @@ Tolerance defaults to a factor of two; set `tolerance` for an absolute range.
 ## 7. Commands
 
 ```bash
-npm run new:topic -- <slug> "Title" [domain] [accent] [icon]
+npm run new:topic -- <slug> "Title" [territory] [accent] [icon] [--area id] [--motion domain]
 npm run validate              # hard errors block; warnings are authoring hints
 npm run stats                 # density table for every topic
 npm run map:build             # regenerate the atlas layout

@@ -3,6 +3,7 @@
   "title": "Philosophy",
   "subtitle": "A compact, question-first introduction to the oldest kind of thinking.",
   "domain": "philosophy",
+  "territory": "humanities",
   "accent": "violet",
   "icon": "brain",
   "modules": [

@@ -1,0 +1,19 @@
+{
+  "id": "machine-learning",
+  "title": "Machine Learning",
+  "subtitle": "A short, step-through course about machine learning.",
+  "domain": "system-design",
+  "territory": "technology",
+  "area": "ai",
+  "accent": "teal",
+  "icon": "spark",
+  "modules": [
+    {
+      "id": "start",
+      "title": "Getting started",
+      "lessons": [
+        "first-lesson"
+      ]
+    }
+  ]
+}

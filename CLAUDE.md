@@ -11,7 +11,7 @@ If the user wants **another AI** to draft a topic's content, hand them **`docs/A
 ## Adding a topic (the repeatable workflow)
 
 1. Read `docs/ADDING-A-TOPIC.md`, `docs/AUTHORING.md`, `docs/ANIMATION.md` and `src/content/schema.ts`.
-2. `npm run new:topic -- <slug> "Title" [domain] [accent] [icon]`
+2. `npm run new:topic -- <slug> "Title" [territory] [accent] [icon] [--area id] [--motion domain]`
 3. Write original lessons and practice. Never copy text, diagrams, or code from another course.
 4. `npm run validate -- <slug>` until 0 errors; `npm run stats` and `npm run motion:report -- <slug>` to review density and flags.
 5. If cards crowd a scene, `npm run layout:cards -- <slug>` or mark a standalone reference card `"dock": "br"`; then `npm run layout:lesson -- <slug>` to even out spacing and make room in steps that add or remove nodes (dry-run first, review the moved ids, then add `--write`).
@@ -30,7 +30,7 @@ If the user wants **another AI** to draft a topic's content, hand them **`docs/A
 - Connectors draw straight when the direct line is clear; only a blocked line or explicit `via` waypoints gets a 90° route on the isometric grid. Put linked nodes on a shared x or y when you want a straight iso-axis link; there is no auto-bow.
 - Animation follows `docs/ANIMATION.md`: traffic only on system-design `problem`/`solution`/`technique`; philosophy/language are quiet; recaps are settled and quieter than the peak. When a step adds content outside the current frame, the camera makes room first and new nodes/links arrive after it.
 - `"motion": {focus, quiet, traffic}` on a **step** is the only motion override surface; `"dock": "br"` on a standalone card pins it bottom-right (the camera reserves that strip only on steps that have the card). Motion temperament is per-domain (profiles in `docs/ANIMATION.md`); semantic verbs are entity `teleport: true` and flow `burst: true`.
-- The Atlas is two-level: `topic.domain` maps to a discipline (language → Linguistics, system-design → Technology, philosophy → Humanities); a custom `discipline` object creates a new territory.
+- The Atlas classifies topics by open vocabulary: `topic.territory` (+ optional `topic.area`) points at entries in `content/taxonomy.json` — adding a territory or area is a content edit, never a `src/` edit. Unknown ids auto-provision (validator warns). Areas with 2+ groups draw dashed rings on the map and sub-headers in the list. `topic.domain` is motion temperament only, not classification.
 - Every link/flow/see link resolves.
 - Original prose only. Edit only your new topic folder; don't modify `src/`, `scripts/`, or other topics to make one topic work.
 
@@ -52,7 +52,7 @@ npm run map:build
 npm run layout:cards [slug]
 npm run layout:lesson [<slug>] [<lesson>] [--write]
 npm run motion:report [slug]
-npm run new:topic -- <slug> "Title" [domain] [accent] [icon]
+npm run new:topic -- <slug> "Title" [territory] [accent] [icon] [--area id] [--motion domain]
 npm test
 npm run test:e2e
 npm run screenshots

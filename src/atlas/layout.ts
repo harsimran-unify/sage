@@ -1,6 +1,6 @@
 import type { TopicEntry } from '../content/registry';
 import { COLORS } from '../engine/iso';
-import { disciplineFor, type Discipline } from './taxonomy';
+import { areaInTerritory, territoryFor, territoryOrder, type Area, type Territory } from './taxonomy';
 
 export interface AtlasTopic {
   entry: TopicEntry;
@@ -12,9 +12,21 @@ export interface AtlasTopic {
   dark: string;
 }
 
-export interface AtlasDiscipline {
+/** A labeled sub-region inside a territory: the topics sharing one `area` id,
+ *  with a dashed ring drawn around them. Only exists when a territory holds
+ *  more than one group (a lone group needs no ring). */
+export interface AtlasArea {
+  area: Area;
+  cx: number;
+  cy: number;
+  r: number;
+  seed: number;
+  topics: AtlasTopic[];
+}
+
+export interface AtlasTerritory {
   key: string;
-  discipline: Discipline;
+  territory: Territory;
   cx: number;
   cy: number;
   r: number;
@@ -22,6 +34,9 @@ export interface AtlasDiscipline {
   color: string;
   dark: string;
   topics: AtlasTopic[];
+  /** Topics with no `area` — they sit near the territory label with no ring. */
+  bare: AtlasTopic[];
+  areas: AtlasArea[];
   cells: { x: number; y: number; r: number; seed: number }[];
 }
 
@@ -172,21 +187,101 @@ export function wrapTitle(title: string, max = 16): string[] {
   return lines.slice(0, 2);
 }
 
-/**
- * Two-level atlas layout: disciplines are the large territories; topics are
- * smaller blobs nested inside. New topics join the territory of their domain.
- */
-export function layoutDisciplines(entries: TopicEntry[], width = 1600, height = 900): AtlasDiscipline[] {
-  const groups = new Map<string, { discipline: Discipline; entries: TopicEntry[] }>();
-  for (const entry of entries) {
-    const d = disciplineFor(entry.topic);
-    const group = groups.get(d.id) ?? { discipline: d, entries: [] };
-    group.entries.push(entry);
-    groups.set(d.id, group);
+/** Where topics sit inside one cluster (a territory when ungrouped, an area
+ *  ring otherwise). Grouped clusters are tighter so rings stay small. */
+function clusterOffsets(count: number, index: number, grouped: boolean): { ox: number; oy: number; tr: number } {
+  if (grouped) {
+    if (count === 1) return { ox: 0, oy: 6, tr: 82 };
+    if (count === 2) return index === 0 ? { ox: -46, oy: 12, tr: 64 } : { ox: 46, oy: 12, tr: 64 };
+    if (count === 3) {
+      const [ox, oy] = [
+        [0, -14],
+        [-52, 52],
+        [52, 52],
+      ][index];
+      return { ox, oy, tr: 56 };
+    }
+    const angle = (index / count) * Math.PI * 2 - Math.PI / 2;
+    return { ox: Math.cos(angle) * 62, oy: 8 + Math.sin(angle) * 52, tr: 52 };
   }
-  const list = [...groups.values()];
-  const order: Record<string, number> = { technology: 0, linguistics: 1, humanities: 2, general: 3 };
-  list.sort((a, b) => (order[a.discipline.id] ?? 9) - (order[b.discipline.id] ?? 9));
+  let ox = 0;
+  let oy = 34;
+  let tr = 105;
+  if (count === 2) {
+    ox = index === 0 ? -86 : 86;
+    tr = 92;
+  } else if (count === 3) {
+    const positions = [
+      [0, 10],
+      [-92, 82],
+      [92, 82],
+    ];
+    [ox, oy] = positions[index];
+    tr = 80;
+  } else if (count === 4) {
+    ox = index % 2 === 0 ? -82 : 82;
+    oy = index < 2 ? 0 : 100;
+    tr = 76;
+  } else if (count > 4) {
+    const angle = (index / count) * Math.PI * 2 - Math.PI / 2;
+    ox = Math.cos(angle) * 112;
+    oy = 34 + Math.sin(angle) * 82;
+    tr = 62;
+  }
+  return { ox, oy, tr };
+}
+
+/** Seed positions for the clusters inside a territory (territory-local coords). */
+function groupSlots(count: number): { x: number; y: number }[] {
+  if (count === 1) return [{ x: 0, y: 34 }];
+  if (count === 2)
+    return [
+      { x: -100, y: 40 },
+      { x: 100, y: 40 },
+    ];
+  if (count === 3)
+    return [
+      { x: 0, y: 6 },
+      { x: -106, y: 92 },
+      { x: 106, y: 92 },
+    ];
+  return Array.from({ length: count }, (_, i) => {
+    const angle = (i / count) * Math.PI * 2 - Math.PI / 2;
+    return { x: Math.cos(angle) * 118, y: 44 + Math.sin(angle) * 88 };
+  });
+}
+
+interface Group {
+  key: string;
+  entries: TopicEntry[];
+}
+
+/** Taxonomy order inside a territory: bare topics first, then declared areas
+ *  in file order, then unknown area ids alphabetically. */
+function areaSortKey(territory: Territory, id: string): [number, string] {
+  const i = territory.areas.findIndex((a) => a.id === id);
+  return [i === -1 ? 999 : i, id];
+}
+
+/**
+ * Territory atlas layout: territories are the large blobs; topics nest inside.
+ * When a territory's topics declare several `area` ids, each area becomes a
+ * labeled dashed sub-ring; topics without an area sit unlabeled near the
+ * territory label. A lone group renders exactly like the old two-level map.
+ */
+export function layoutTerritories(entries: TopicEntry[], width = 1600, height = 900): AtlasTerritory[] {
+  const groups = new Map<string, { territory: Territory; entries: TopicEntry[] }>();
+  for (const entry of entries) {
+    const t = territoryFor(entry.topic);
+    const group = groups.get(t.id) ?? { territory: t, entries: [] };
+    group.entries.push(entry);
+    groups.set(t.id, group);
+  }
+  const list = [...groups.values()].sort(
+    (a, b) =>
+      territoryOrder(a.territory.id) - territoryOrder(b.territory.id) ||
+      a.territory.id.localeCompare(b.territory.id),
+  );
   const n = list.length;
 
   const slots =
@@ -209,13 +304,35 @@ export function layoutDisciplines(entries: TopicEntry[], width = 1600, height = 
               return { x: width / 2 + Math.cos(angle) * radius, y: height / 2 + Math.sin(angle) * radius * 0.78 };
             });
 
-  const out: AtlasDiscipline[] = list.map((group, gi) => {
-    const color = atlasColor(group.discipline.color);
-    const dark = COLORS[group.discipline.color]?.dark ?? color;
-    const r = 200 + Math.min(75, (group.entries.length - 1) * 32);
-    const slot = slots[gi] ?? { x: width / 2, y: height / 2 };
+  const out: AtlasTerritory[] = list.map((group, gi) => {
+    const color = atlasColor(group.territory.color);
+    const dark = COLORS[group.territory.color]?.dark ?? color;
     const seed = 5000 + gi * 7919;
     const rand = mulberry32(seed);
+    const slot = slots[gi] ?? { x: width / 2, y: height / 2 };
+
+    // Partition the territory's topics: bare first, then areas in taxonomy order.
+    const byArea = new Map<string, TopicEntry[]>();
+    for (const entry of group.entries) {
+      const key = entry.topic.area ?? '';
+      const arr = byArea.get(key) ?? [];
+      arr.push(entry);
+      byArea.set(key, arr);
+    }
+    const areaKeys = [...byArea.keys()]
+      .filter((k) => k !== '')
+      .sort((a, b) => {
+        const [ka, ta] = areaSortKey(group.territory, a);
+        const [kb, tb] = areaSortKey(group.territory, b);
+        return ka - kb || ta.localeCompare(tb);
+      });
+    const orderedGroups: Group[] = [
+      { key: '', entries: byArea.get('') ?? [] },
+      ...areaKeys.map((id) => ({ key: id, entries: byArea.get(id) ?? [] })),
+    ].filter((g) => g.entries.length > 0);
+
+    const grouped = orderedGroups.length > 1;
+    const r = 200 + Math.min(75, (group.entries.length - 1) * 32) + (grouped ? 46 : 0);
     const cells = Array.from({ length: 16 + group.entries.length * 2 }, (_, ci) => {
       const angle = rand() * Math.PI * 2;
       const distance = (0.2 + rand() * 0.62) * r;
@@ -227,46 +344,94 @@ export function layoutDisciplines(entries: TopicEntry[], width = 1600, height = 
       };
     });
 
-    const topics: AtlasTopic[] = group.entries.map((entry, ti) => {
-      const count = group.entries.length;
-      let ox = 0;
-      let oy = 34;
-      let tr = 105;
-      if (count === 2) {
-        ox = ti === 0 ? -86 : 86;
-        tr = 92;
-      } else if (count === 3) {
-        const positions = [
-          [0, 10],
-          [-92, 82],
-          [92, 82],
-        ];
-        [ox, oy] = positions[ti];
-        tr = 80;
-      } else if (count === 4) {
-        ox = ti % 2 === 0 ? -82 : 82;
-        oy = ti < 2 ? 0 : 100;
-        tr = 76;
-      } else if (count > 4) {
-        const angle = (ti / count) * Math.PI * 2 - Math.PI / 2;
-        ox = Math.cos(angle) * 112;
-        oy = 34 + Math.sin(angle) * 82;
-        tr = 62;
+    const slotsIn = groupSlots(orderedGroups.length);
+    const bubbles: { cx: number; cy: number; r: number; area?: Area; topics: AtlasTopic[]; ringed: boolean }[] =
+      orderedGroups.map((sub, si) => {
+        const gc = slotsIn[si] ?? { x: 0, y: 34 };
+        const cluster: AtlasTopic[] = sub.entries.map((entry, ti) => {
+          const { ox, oy, tr } = clusterOffsets(sub.entries.length, ti, grouped);
+          return {
+            entry,
+            cx: slot.x + gc.x + ox,
+            cy: slot.y + gc.y + oy,
+            r: tr,
+            seed: seed + 101 + (si * 17 + ti) * 53,
+            color: atlasColor(entry.topic.accent),
+            dark: COLORS[entry.topic.accent]?.dark ?? atlasColor(entry.topic.accent),
+          };
+        });
+        const extent = Math.max(...cluster.map((t) => Math.hypot(t.cx - (slot.x + gc.x), t.cy - (slot.y + gc.y)) + t.r));
+        return {
+          cx: slot.x + gc.x,
+          cy: slot.y + gc.y,
+          r: extent + (sub.key ? 24 : 14),
+          area: sub.key ? areaInTerritory(group.territory, sub.key) : undefined,
+          topics: cluster,
+          ringed: Boolean(sub.key) && grouped,
+        };
+      });
+
+    // Relax bubble overlaps, then pull everything back inside the territory blob.
+    for (let iter = 0; iter < 80; iter++) {
+      for (let i = 0; i < bubbles.length; i++) {
+        for (let j = i + 1; j < bubbles.length; j++) {
+          const a = bubbles[i];
+          const b = bubbles[j];
+          const dx = b.cx - a.cx;
+          const dy = b.cy - a.cy;
+          const dist = Math.hypot(dx, dy) || 1;
+          const min = a.r + b.r + 16;
+          if (dist < min) {
+            const push = (min - dist) / 2;
+            const ux = dx / dist;
+            const uy = dy / dist;
+            for (const [bub, sx, sy] of [
+              [a, -1, -1],
+              [b, 1, 1],
+            ] as const) {
+              bub.cx += ux * push * sx;
+              bub.cy += uy * push * sy;
+              for (const t of bub.topics) {
+                t.cx += ux * push * sx;
+                t.cy += uy * push * sy;
+              }
+            }
+          }
+        }
       }
-      return {
-        entry,
-        cx: slot.x + ox,
-        cy: slot.y + oy,
-        r: tr,
-        seed: seed + 101 + ti * 53,
-        color: atlasColor(entry.topic.accent),
-        dark: COLORS[entry.topic.accent]?.dark ?? atlasColor(entry.topic.accent),
-      };
-    });
+      for (const bub of bubbles) {
+        const vx = bub.cx - slot.x;
+        const vy = bub.cy - slot.y;
+        const dist = Math.hypot(vx, vy) || 1;
+        const budget = r - 14;
+        if (dist + bub.r > budget) {
+          const pull = dist + bub.r - budget;
+          for (const t of bub.topics) {
+            t.cx -= (vx / dist) * pull;
+            t.cy -= (vy / dist) * pull;
+          }
+          bub.cx -= (vx / dist) * pull;
+          bub.cy -= (vy / dist) * pull;
+        }
+      }
+    }
+
+    const topics = bubbles.flatMap((b) => b.topics);
+    const bare = bubbles.filter((b) => !b.ringed).flatMap((b) => b.topics);
+    const areas: AtlasArea[] = bubbles
+      .filter((b) => b.ringed && b.area)
+      .map((b, ai) => ({
+        area: b.area as Area,
+        cx: b.cx,
+        cy: b.cy,
+        r: b.r,
+        seed: seed + 313 + ai * 97,
+        topics: b.topics,
+      }));
 
     return {
-      key: group.discipline.id,
-      discipline: group.discipline,
+      key: group.territory.id,
+      territory: group.territory,
       cx: slot.x,
       cy: slot.y,
       r,
@@ -274,6 +439,8 @@ export function layoutDisciplines(entries: TopicEntry[], width = 1600, height = 
       color,
       dark,
       topics,
+      bare,
+      areas,
       cells,
     };
   });

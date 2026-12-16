@@ -3,6 +3,8 @@
   "title": "German",
   "subtitle": "First steps for an English speaker: greet someone, name things, build a sentence and choose the right case.",
   "domain": "language",
+  "territory": "linguistics",
+  "area": "languages",
   "accent": "green",
   "icon": "book",
   "modules": [

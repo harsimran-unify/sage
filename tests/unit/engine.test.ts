@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { entityBounds, project, unionBounds } from '../../src/engine/iso';
-import { blobPath, layoutDisciplines, layoutTopics, mulberry32, wrapTitle } from '../../src/atlas/layout';
+import { blobPath, layoutTerritories, layoutTopics, mulberry32, wrapTitle } from '../../src/atlas/layout';
+import { areaFor, territoryFor } from '../../src/atlas/taxonomy';
 
 describe('isometric projection', () => {
   it('places the origin at 0,0', () => {
@@ -59,18 +60,18 @@ describe('atlas layout', () => {
   });
 });
 
-describe('two-level atlas', () => {
-  const entry = (slug: string, domain: string, extra: object = {}) => ({
+describe('territory atlas', () => {
+  const entry = (slug: string, territory: string, extra: object = {}) => ({
     slug,
-    topic: { id: slug, title: slug, subtitle: '', domain, accent: 'green', icon: 'book', modules: [], ...extra },
+    topic: { id: slug, title: slug, subtitle: '', domain: 'general', territory, accent: 'green', icon: 'book', modules: [], ...extra },
     lessons: [{}, {}],
     lessonById: new Map(),
     practice: [],
   });
 
-  it('groups topics under their discipline', () => {
-    const groups = layoutDisciplines(
-      [entry('german', 'language'), entry('spanish', 'language'), entry('system-design', 'system-design')] as never,
+  it('groups topics under their territory', () => {
+    const groups = layoutTerritories(
+      [entry('german', 'linguistics'), entry('spanish', 'linguistics'), entry('system-design', 'technology')] as never,
       1600,
       900,
     );
@@ -79,13 +80,61 @@ describe('two-level atlas', () => {
     expect(groups.find((g) => g.key === 'technology')?.topics[0].entry.slug).toBe('system-design');
   });
 
-  it('honours a custom discipline', () => {
-    const groups = layoutDisciplines(
-      [entry('painting', 'general', { discipline: { id: 'art-media', title: 'Art & Media', color: 'rose' } })] as never,
+  it('auto-provisions an unknown territory', () => {
+    const t = territoryFor({ territory: 'art-media' });
+    expect(t.id).toBe('art-media');
+    expect(t.title).toBe('Art Media');
+    expect(t.provisional).toBe(true);
+    const groups = layoutTerritories([entry('painting', 'art-media')] as never, 1600, 900);
+    expect(groups).toHaveLength(1);
+    expect(groups[0].territory.title).toBe('Art Media');
+  });
+
+  it('falls back to the General territory', () => {
+    expect(territoryFor({ territory: 'general' }).title).toBe('General');
+  });
+
+  it('resolves areas from the taxonomy and title-cases unknown ids', () => {
+    const defined = areaFor({ territory: 'technology', area: 'ai' });
+    expect(defined?.title).toBe('AI');
+    const unknown = areaFor({ territory: 'technology', area: 'quantum' });
+    expect(unknown?.title).toBe('Quantum');
+    expect(unknown?.provisional).toBe(true);
+    expect(areaFor({ territory: 'technology' })).toBeUndefined();
+  });
+
+  it('draws area rings only when a territory has several groups', () => {
+    const mixed = layoutTerritories(
+      [entry('machine-learning', 'technology', { area: 'ai' }), entry('system-design', 'technology', { area: 'systems' })] as never,
       1600,
       900,
     );
-    expect(groups).toHaveLength(1);
-    expect(groups[0].discipline.title).toBe('Art & Media');
+    const tech = mixed.find((g) => g.key === 'technology');
+    expect(tech?.areas).toHaveLength(2);
+    expect(tech?.bare).toHaveLength(0);
+    expect(tech?.areas.map((a) => a.area.title)).toEqual(['AI', 'Systems']);
+    // rings must stay inside the territory blob
+    for (const a of tech?.areas ?? []) {
+      expect(Math.hypot(a.cx - tech!.cx, a.cy - tech!.cy) + a.r).toBeLessThanOrEqual(tech!.r);
+    }
+
+    const single = layoutTerritories([entry('philosophy', 'humanities', { area: 'ethics' })] as never, 1600, 900);
+    expect(single[0].areas).toHaveLength(0);
+    expect(single[0].bare).toHaveLength(1);
+  });
+
+  it('separates bare topics from area rings', () => {
+    const groups = layoutTerritories(
+      [
+        entry('system-design', 'technology'),
+        entry('machine-learning', 'technology', { area: 'ai' }),
+      ] as never,
+      1600,
+      900,
+    );
+    const tech = groups.find((g) => g.key === 'technology');
+    expect(tech?.bare.map((t) => t.entry.slug)).toEqual(['system-design']);
+    expect(tech?.areas).toHaveLength(1);
+    expect(tech?.areas[0].topics.map((t) => t.entry.slug)).toEqual(['machine-learning']);
   });
 });

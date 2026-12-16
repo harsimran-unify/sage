@@ -1,6 +1,6 @@
 import { readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { layoutDisciplines } from '../src/atlas/layout';
+import { layoutTerritories } from '../src/atlas/layout';
 import type { TopicEntry } from '../src/content/registry';
 import { LessonSchema, TopicSchema } from '../src/content/schema';
 
@@ -30,18 +30,26 @@ for (const slug of dirs) {
   }
 }
 
-const disciplines = layoutDisciplines(entries, W, H);
+const territories = layoutTerritories(entries, W, H);
 const output = {
   width: W,
   height: H,
-  disciplines: disciplines.map((d) => ({
+  territories: territories.map((d) => ({
     key: d.key,
-    title: d.discipline.title,
+    title: d.territory.title,
     x: Number((d.cx / W).toFixed(5)),
     y: Number((d.cy / H).toFixed(5)),
     r: Number(d.r.toFixed(2)),
     seed: d.seed,
     color: d.color,
+    areas: d.areas.map((a) => ({
+      id: a.area.id,
+      title: a.area.title,
+      x: Number((a.cx / W).toFixed(5)),
+      y: Number((a.cy / H).toFixed(5)),
+      r: Number(a.r.toFixed(2)),
+      seed: a.seed,
+    })),
     topics: d.topics.map((t) => ({
       id: t.entry.slug,
       x: Number((t.cx / W).toFixed(5)),
@@ -53,7 +61,8 @@ const output = {
   })),
 };
 await writeFile(OUT, `${JSON.stringify(output, null, 2)}\n`, 'utf8');
-console.log(`Wrote ${OUT} with ${disciplines.length} disciplines:`);
-for (const d of disciplines) {
-  console.log(`  ${d.discipline.title.padEnd(14)} ${Math.round(d.cx)},${Math.round(d.cy)} r=${Math.round(d.r)} → ${d.topics.map((t) => t.entry.slug).join(', ')}`);
+console.log(`Wrote ${OUT} with ${territories.length} territories:`);
+for (const d of territories) {
+  const areas = d.areas.length ? ` [${d.areas.map((a) => `${a.area.title}: ${a.topics.map((t) => t.entry.slug).join(', ')}`).join(' | ')}]` : '';
+  console.log(`  ${d.territory.title.padEnd(14)} ${Math.round(d.cx)},${Math.round(d.cy)} r=${Math.round(d.r)} → ${d.bare.map((t) => t.entry.slug).join(', ')}${areas}`);
 }

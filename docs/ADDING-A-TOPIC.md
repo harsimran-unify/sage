@@ -13,7 +13,7 @@ This is the playbook for **another Claude chat** (or a human) adding a new topic
 3. `docs/ANIMATION.md` — the motion grammar and per-topic animation rules.
 4. `src/content/schema.ts` — the machine-readable contract. When in doubt, this wins.
 5. `content/topics/example/` — the minimal valid, hidden template topic.
-6. One real seed topic in the same domain: `content/topics/system-design/`, `philosophy/` or `german/`.
+6. One real seed topic in the same territory: `content/topics/system-design/`, `philosophy/` or `german/`.
 7. Only if the user wants an external AI to draft the content: `docs/AI-CONTENT-PROMPT.md` — the self-contained prompt + topic-brief template + follow-up prompts for another AI. Claude still validates, fixes and runs visual QA on whatever comes back.
 
 ### What Sage is
@@ -39,7 +39,7 @@ This is the playbook for **another Claude chat** (or a human) adding a new topic
 - Scope: default **4–6 lessons**, **3 modules** (2 + 2 + 2 or 2 + 2 + 1), unless the topic is tiny/huge.
 - Syllabus emphasis or any must-cover ideas.
 - Language: page shell is English; the subject can be a language (see German) or content can include non-English examples.
-- Whether to create a **new discipline** or use an existing one (see §2).
+- Which Atlas **territory** (and optional **area**) the topic belongs to (see §2); whether a new one must be added to `content/taxonomy.json` first.
 - Accent color (optional) and icon (optional; use the icon list in `AUTHORING.md`).
 - If anything is fact-sensitive (grammar, history, science, quotes), say which sources/consensus you will follow.
 
@@ -119,31 +119,27 @@ If you need a slower step-by-step review, capture transition frames at ~120, 260
 
 ---
 
-## 2. Topic & discipline
+## 2. Topic, territory & area
 
-Every topic belongs to a **discipline** (the big Atlas territory). By default `domain` picks it:
+Classification is **open vocabulary** defined in `content/taxonomy.json` — never in code. A topic.json sets:
 
-| `domain` value | Discipline territory |
-|---|---|
-| `system-design` | Technology |
-| `language` | Linguistics |
-| `philosophy` | Humanities |
-| `general` | General |
+- `"territory"` (required, kebab-case): the big Atlas blob it joins. Current ids: `technology`, `linguistics`, `humanities`, `general`. The territory array's order in the file is the map's display order.
+- `"area"` (optional, kebab-case): a labeled sub-region inside the territory. When a territory holds two or more areas, each draws a **dashed ring with a title pill** on the map and an **area sub-header** in the list below (e.g. Machine Learning → `technology` + `area: ai`). Topics without an `area` sit unlabeled near the territory's label.
+- `"domain"` (required) is **not** classification — it picks the motion temperament (`system-design | philosophy | language | general`, see `docs/ANIMATION.md`). Default to `general` for a new topic unless its scenes are genuinely system-shaped or philosophy/language-quiet.
 
-So a new language (Spanish, Japanese…) with `"domain": "language"` automatically joins **Linguistics** alongside German.
-
-For a brand-new territory, add an optional `discipline` object to `topic.json`; the first topic creates the territory and later topics with the same `discipline.id` join it:
+Unknown `territory`/`area` ids still render (title-cased, auto color) and `npm run validate` warns — a typo or a brand-new territory never blocks content. To define one properly, add a block to `content/taxonomy.json`:
 
 ```json
-"discipline": {
+{
   "id": "art-media",
   "title": "Art & Media",
   "color": "rose",
-  "blurb": "Images, sound and the things we make."
+  "blurb": "Images, sound and the things we make.",
+  "areas": [{ "id": "drawing", "title": "Drawing" }]
 }
 ```
 
-`color` accepts the palette names (`sand, green, violet, orange, blue, teal, rose, olive, slate, red, amber, gray`) or a hex string. `domain` must still be one of the four enum values; use `general` if none match, plus the custom `discipline`.
+`color` accepts the palette names (`sand, green, violet, orange, blue, teal, rose, olive, slate, red, amber, gray`) or a hex string. Declare areas before topics reference them; unused areas render nothing.
 
 ---
 
@@ -153,7 +149,7 @@ Run from the project root (`c:\Users\Harsimran.singh\Desktop\projects\sage`).
 
 ```bash
 # 1. Scaffold a valid topic (5-step lesson + 2-question quiz)
-npm run new:topic -- <slug> "Title" <domain> <accent> <icon>
+npm run new:topic -- <slug> "Title" <territory> <accent> <icon> [--area id] [--motion domain]
 
 # 2. Write/replace content
 #    content/topics/<slug>/topic.json
@@ -232,14 +228,20 @@ Full schemas: `src/content/schema.ts`. The important constraints:
   "title": "Macroeconomics",
   "subtitle": "One sentence on what the territory covers.",
   "domain": "general",
+  "territory": "economics",
   "accent": "sand",
   "icon": "scale",
-  "discipline": { "id": "economics", "title": "Economics", "color": "amber", "blurb": "How markets, money and choices move." },
   "modules": [
     { "id": "fundamentals", "title": "Fundamentals", "lessons": ["gdp-and-growth", "inflation"] },
     { "id": "policy", "title": "Policy", "lessons": ["interest-rates", "fiscal-policy"] }
   ]
 }
+```
+
+…and add the territory to `content/taxonomy.json` so it renders with the right title, color and blurb:
+
+```json
+{ "id": "economics", "title": "Economics", "color": "amber", "blurb": "How markets, money and choices move.", "areas": [] }
 ```
 
 - `id` equals folder name. `modules`: 3–8; 2–6 lessons each; first module 2+ lessons; every lesson file listed exactly once.
@@ -380,7 +382,7 @@ Run the dev server at 4173 and `npm run screenshots`, then inspect `screenshots/
 
 Per topic:
 
-- [ ] Atlas shows a new topic blob inside the right discipline (or custom territory); label and progress render; mobile tile works.
+- [ ] Atlas shows a new topic blob inside the right territory (inside its area ring if it has one); label and progress render; mobile tile groups under the right area head.
 - [ ] Topic page lists modules in order, correct lesson counts/minutes; Continue/Start works.
 - [ ] First lesson: stage fits, entities are large enough to read, no labels outside the stage, HUD chips fit in the header, dock card (if any) sits bottom-right and does not cover content.
 - [ ] Walk several transitions: the stage fills with the current step's content (no blank future slots); when content grows, the camera makes room smoothly before the new node/link is prominent; small value changes do not move the camera; links are straight or clearly 90° routed, with arrowheads; focus glow lands on the changed thing; no labels over card text.
@@ -411,7 +413,7 @@ Debugging checklist:
 - [ ] `npm run map:build` ran (Atlas positions current).
 - [ ] `npm run screenshots`: no console errors; screenshots inspected.
 - [ ] `npm test`, `npm run test:e2e`, `npm run build` pass.
-- [ ] Report to the user: topic name, discipline, module/lesson count, practice count, and any deliberate limitations (e.g. "German verb-second still swaps one tree rather than sliding word pills").
+- [ ] Report to the user: topic name, territory/area, module/lesson count, practice count, and any deliberate limitations (e.g. "German verb-second still swaps one tree rather than sliding word pills").
 
 ---
 
@@ -419,9 +421,9 @@ Debugging checklist:
 
 | Need | Do this |
 |---|---|
-| New topic skeleton | `npm run new:topic -- <slug> "Title" <domain> <accent> <icon>` |
+| New topic skeleton | `npm run new:topic -- <slug> "Title" <territory> <accent> <icon> [--area id] [--motion domain]` |
 | Add to Atlas | `npm run map:build` |
-| Put topic under a new territory | add `discipline` object in `topic.json` (§2) |
+| Put topic under a new territory or area | add it to `content/taxonomy.json`, then reference the id in `topic.json` (§2) |
 | Pin a reference card bottom-right | `"dock": "br"` on a standalone `card`/`panel`; the engine reserves space |
 | Fix card collisions | move cards apart, `dock`, or `npm run layout:cards -- <slug>` |
 | Fix crowded/sparse scenes, uneven gaps, or a node arriving into a pre-made hole | `npm run layout:lesson -- <slug> <lesson>` (dry-run first, review the moved ids) |

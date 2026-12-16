@@ -1,0 +1,37 @@
+{
+  "territories": [
+    {
+      "id": "technology",
+      "title": "Technology",
+      "color": "blue",
+      "blurb": "How systems are built, scaled and kept alive.",
+      "areas": [
+        { "id": "ai", "title": "AI" },
+        { "id": "systems", "title": "Systems" }
+      ]
+    },
+    {
+      "id": "linguistics",
+      "title": "Linguistics",
+      "color": "green",
+      "blurb": "Languages, grammar and the shape of speech.",
+      "areas": [
+        { "id": "languages", "title": "Languages" }
+      ]
+    },
+    {
+      "id": "humanities",
+      "title": "Humanities",
+      "color": "violet",
+      "blurb": "Questions about knowledge, value and the self.",
+      "areas": []
+    },
+    {
+      "id": "general",
+      "title": "General",
+      "color": "slate",
+      "blurb": "Everything else worth learning.",
+      "areas": []
+    }
+  ]
+}

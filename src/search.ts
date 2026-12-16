@@ -1,5 +1,6 @@
 import { topics } from './content/registry';
 import { getAtlasLast } from './state/progress';
+import { areaFor, territoryFor } from './atlas/taxonomy';
 import { escapeHtml } from './ui/dom';
 import { navigate } from './router';
 
@@ -22,12 +23,15 @@ function buildIndex(): Entry[] {
   if (index) return index;
   const out: Entry[] = [];
   for (const entry of topics) {
+    const territory = territoryFor(entry.topic);
+    const area = areaFor(entry.topic);
+    const place = area ? `${territory.title} · ${area.title}` : territory.title;
     out.push({
       kind: 'topic',
       title: entry.topic.title,
-      subtitle: `${entry.lessons.length} lessons · ${entry.topic.domain.replace('-', ' ')}`,
+      subtitle: `${entry.lessons.length} lessons · ${place}`,
       href: `#/t/${entry.slug}`,
-      text: `${entry.topic.title} ${entry.topic.subtitle} ${entry.topic.domain}`,
+      text: `${entry.topic.title} ${entry.topic.subtitle} ${place}`,
     });
     for (const lesson of entry.lessons) {
       out.push({
